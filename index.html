@@ -91,16 +91,30 @@
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">Meesho 2-Step Label Sorter</h1>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">Meesho 2-Step Label Sorter Pro</h1>
             <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
               100% Local &amp; Private
             </span>
           </div>
-          <p class="text-xs text-slate-500">Step 1: Top-Right Courier Split &bull; Step 2: A–Z SKU Sorting &amp; Deduplication</p>
+          <p class="text-xs text-slate-500">Top-Right Courier Split &bull; A–Z SKU Sort &bull; Multi-Qty Alert &bull; 4-in-1 A4 &bull; Scanner Verify</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3">
+        <button id="btn-open-scanner" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-xl transition cursor-pointer" title="Scan AWB Barcode to verify courier & prevent wrong handover">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+          </svg>
+          <span class="hidden md:inline">Barcode Verify</span>
+        </button>
+
+        <button id="btn-open-analytics" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer" title="View Daily Dispatch & Top SKUs Analytics">
+          <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          <span class="hidden md:inline">Daily Stats</span>
+        </button>
+
         <span id="license-status-pill" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
@@ -148,27 +162,56 @@
     <!-- Settings & Upload Panel -->
     <section id="upload-section" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-8 space-y-6">
       <!-- Warehouse Output Options -->
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
-        <div>
-          <h2 class="text-base font-bold text-slate-900">Warehouse Output Preferences</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Choose your printer format before uploading (or switch anytime).</p>
+      <div class="space-y-4 pb-5 border-b border-slate-100">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Warehouse Output &amp; Smart Filters</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Configure paper-saver layout, payment filter (COD/Prepaid), and multi-qty alerts.</p>
+          </div>
+
+          <!-- Payment Mode Filter (COD vs Prepaid Split) -->
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 self-start" role="group" aria-label="Payment Mode Filter">
+            <button type="button" class="pay-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-xs transition cursor-pointer" data-pay="ALL">
+              All (Prepaid + COD)
+            </button>
+            <button type="button" class="pay-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer" data-pay="PREPAID">
+              Prepaid Only
+            </button>
+            <button type="button" class="pay-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer" data-pay="COD">
+              COD Only
+            </button>
+          </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3">
-          <!-- Optional ValmoPlus Separation Toggle -->
-          <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 cursor-pointer select-none hover:bg-slate-100/70 transition">
-            <input id="chk-separate-valmoplus" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
-            <span>Keep ValmoPlus separate</span>
-          </label>
-
-          <!-- Page Format Selector -->
-          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Label Size Option">
-            <button type="button" id="opt-full" class="size-option-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-xs transition cursor-pointer" data-mode="full">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <!-- Page Format Selector (Includes 4-Labels-Per-A4 Paper Saver & Hide Invoice) -->
+          <div class="inline-flex flex-wrap rounded-xl bg-slate-100 p-1 border border-slate-200 gap-1" role="group" aria-label="Label Size Option">
+            <button type="button" id="opt-full" class="size-option-btn px-3 py-2 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-xs transition cursor-pointer" data-mode="full">
               Original A4 (Label + Invoice)
             </button>
-            <button type="button" id="opt-thermal" class="size-option-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer" data-mode="thermal">
-              4x6 Thermal Crop (Top Label Only)
+            <button type="button" id="opt-no-invoice" class="size-option-btn px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer" data-mode="no-invoice">
+              A4 Label Only (Hide Invoice)
             </button>
+            <button type="button" id="opt-4in1" class="size-option-btn px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer" data-mode="4in1">
+              4 Labels / A4 (75% Paper Saver)
+            </button>
+            <button type="button" id="opt-thermal" class="size-option-btn px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer" data-mode="thermal">
+              4x6 Thermal Crop
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Prioritize Multi-Qty (Qty > 1) Toggle -->
+            <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-50/80 border border-amber-200 text-xs font-semibold text-amber-900 cursor-pointer select-none hover:bg-amber-100/70 transition">
+              <input id="chk-prioritize-multiqty" type="checkbox" class="w-4 h-4 rounded border-amber-400 text-amber-600 focus:ring-amber-500 cursor-pointer" />
+              <span>Put Multi-Qty (2+) First</span>
+            </label>
+
+            <!-- Optional ValmoPlus Separation Toggle -->
+            <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 cursor-pointer select-none hover:bg-slate-100/70 transition">
+              <input id="chk-separate-valmoplus" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
+              <span>Keep ValmoPlus separate</span>
+            </label>
           </div>
         </div>
       </div>
@@ -252,29 +295,33 @@
     <section id="results-section" class="hidden space-y-6">
 
       <!-- Global Summary & Bulk Actions Bar -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <!-- KPI Metrics -->
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3.5 flex-1">
-            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100">
-              <p class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Unique Labels</p>
-              <p id="stat-total-labels" class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">0</p>
+          <div class="grid grid-cols-2 sm:grid-cols-6 gap-3 flex-1">
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+              <p class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Unique Labels</p>
+              <p id="stat-total-labels" class="text-xl font-extrabold text-slate-900 mt-1 tabular-nums">0</p>
             </div>
-            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100">
-              <p class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Couriers</p>
-              <p id="stat-total-couriers" class="text-2xl font-extrabold text-indigo-600 mt-1 tabular-nums">0</p>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+              <p class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Couriers</p>
+              <p id="stat-total-couriers" class="text-xl font-extrabold text-indigo-600 mt-1 tabular-nums">0</p>
             </div>
-            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100">
-              <p class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Unique SKUs</p>
-              <p id="stat-total-skus" class="text-2xl font-extrabold text-emerald-600 mt-1 tabular-nums">0</p>
+            <div class="bg-amber-50/70 rounded-xl p-3 border border-amber-200/70">
+              <p class="text-[10px] font-semibold text-amber-800 uppercase tracking-wider">Multi-Qty (2+)</p>
+              <p id="stat-multi-qty" class="text-xl font-extrabold text-amber-700 mt-1 tabular-nums">0</p>
             </div>
-            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100">
-              <p class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Duplicates Blocked</p>
-              <p id="stat-duplicates-removed" class="text-2xl font-extrabold text-amber-600 mt-1 tabular-nums">0</p>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+              <p class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Prepaid / COD</p>
+              <p id="stat-prepaid-cod" class="text-sm font-extrabold text-slate-800 mt-2 tabular-nums">0 / 0</p>
             </div>
-            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100 col-span-2 sm:col-span-1">
-              <p class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Output Mode</p>
-              <p id="stat-output-mode" class="text-sm font-bold text-slate-800 mt-2">Original A4</p>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+              <p class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Dupes Blocked</p>
+              <p id="stat-duplicates-removed" class="text-xl font-extrabold text-rose-600 mt-1 tabular-nums">0</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+              <p class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Layout Mode</p>
+              <p id="stat-output-mode" class="text-xs font-bold text-slate-800 mt-2">Original A4</p>
             </div>
           </div>
 
@@ -291,7 +338,7 @@
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" />
               </svg>
-              <span>Download All Separately</span>
+              <span>Download Separately</span>
             </button>
 
             <button id="btn-open-manifest" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-semibold transition cursor-pointer">
@@ -340,6 +387,64 @@
         <button id="btn-confirm-reprint" type="button" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold cursor-pointer">
           Print Again Anyway
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature 6: Barcode / AWB Dispatch Scanner Verification Modal -->
+  <div id="scanner-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full p-6 space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">Barcode / AWB Dispatch Verifier</h3>
+          <p class="text-xs text-slate-500">Scan packet barcode before handing to courier rider (Prevents wrong handover &amp; double dispatch)</p>
+        </div>
+        <button id="btn-close-scanner" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-2">
+        <label for="scanner-input" class="block text-xs font-bold text-slate-700">Scan Barcode or Type AWB / Order No. &amp; Press Enter</label>
+        <input id="scanner-input" type="text" placeholder="e.g. SF4676844371FPL or 361467114298754371_1" class="w-full px-4 py-3 rounded-xl border-2 border-indigo-400 font-mono text-sm uppercase focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      </div>
+
+      <div id="scanner-result-box" class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center space-y-1">
+        <p class="text-xs font-semibold text-slate-500">Waiting for barcode scan...</p>
+        <p class="text-[11px] text-slate-400">Upload a label PDF first, then scan packets here during rider handover.</p>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-slate-600 bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200">
+        <span>Verified Handovers This Session:</span>
+        <strong id="scanner-verified-count" class="text-indigo-700 font-extrabold">0 Packets</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature 5: Daily Dispatch History & Top Demand SKUs Modal -->
+  <div id="analytics-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">Daily Dispatch Tracker &amp; Top Selling SKUs</h3>
+          <p class="text-xs text-slate-500">Automatic warehouse dispatch summary saved locally on this PC</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-clear-analytics" type="button" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold cursor-pointer">
+            Reset Today
+          </button>
+          <button id="btn-close-analytics" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="analytics-body" class="p-6 overflow-y-auto space-y-5 text-xs">
+        <!-- Populated dynamically -->
       </div>
     </div>
   </div>
@@ -445,9 +550,13 @@
 
     const state = {
       files: [],               // Array of { name: string, arrayBuffer: ArrayBuffer }
-      outputMode: 'full',      // 'full' (Original A4) | 'thermal' (4x6 top crop)
+      outputMode: 'full',      // 'full' | 'no-invoice' | '4in1' | 'thermal'
+      paymentFilter: 'ALL',    // 'ALL' | 'PREPAID' | 'COD'
+      prioritizeMultiQty: false,
       separateValmoPlus: false,
       groupedPartners: [],     // Array of partner group objects after processing
+      allExtractedRecords: [], // Full deduplicated records for AWB scanner lookup
+      scannedHandovers: new Set(),
       duplicatesRemoved: 0,    // Count of duplicate labels automatically removed
       printHistory: {},        // { [courierName]: { count: number, lastPrintedAt: string } }
       pendingReprintIdx: null, // Index awaiting duplicate-print confirmation
@@ -458,235 +567,86 @@
     };
 
     // PUBLIC VERIFICATION KEY ONLY (100% Safe on Public GitHub — Cannot generate keys!)
-    // Replace this object with the Public Key copied from your private seller-admin-keygen.html
-    const SELLER_PUBLIC_KEY_JWK = {"crv":"P-256","ext":true,"key_ops":["verify"],"kty":"EC","x":"Zb3IAr54ZI3HP0DrmytaMleG4qo8bx2WDJZxHOoafg4","y":"fWiykU4YSnN5gytq0bmd4FF_hdTWz5Wpfm4poN58Mgs"};
-
-    const COURIER_META = {
-      'Valmo':       { badgeBg: 'bg-purple-50',  badgeText: 'text-purple-700',  badgeBorder: 'border-purple-200', dot: 'bg-purple-600',  priority: 1 },
-      'ValmoPlus':   { badgeBg: 'bg-fuchsia-50', badgeText: 'text-fuchsia-700', badgeBorder: 'border-fuchsia-200',dot: 'bg-fuchsia-600', priority: 2 },
-      'Shadowfax':   { badgeBg: 'bg-amber-50',   badgeText: 'text-amber-800',   badgeBorder: 'border-amber-200',  dot: 'bg-amber-500',   priority: 3 },
-      'Delhivery':   { badgeBg: 'bg-rose-50',    badgeText: 'text-rose-700',    badgeBorder: 'border-rose-200',   dot: 'bg-rose-600',    priority: 4 },
-      'XpressBees':  { badgeBg: 'bg-sky-50',     badgeText: 'text-sky-700',     badgeBorder: 'border-sky-200',    dot: 'bg-sky-600',     priority: 5 },
-      'EcomExpress': { badgeBg: 'bg-blue-50',    badgeText: 'text-blue-700',    badgeBorder: 'border-blue-200',   dot: 'bg-blue-600',    priority: 6 },
-      'PocketShip':  { badgeBg: 'bg-teal-50',    badgeText: 'text-teal-700',    badgeBorder: 'border-teal-200',   dot: 'bg-teal-600',    priority: 7 },
-      'DTDC':        { badgeBg: 'bg-indigo-50',  badgeText: 'text-indigo-700',  badgeBorder: 'border-indigo-200', dot: 'bg-indigo-600',  priority: 8 },
-      'BlueDart':    { badgeBg: 'bg-cyan-50',    badgeText: 'text-cyan-700',    badgeBorder: 'border-cyan-200',   dot: 'bg-cyan-600',    priority: 9 },
-      'Ekart':       { badgeBg: 'bg-yellow-50',  badgeText: 'text-yellow-800',  badgeBorder: 'border-yellow-200', dot: 'bg-yellow-500',  priority: 10 },
-      'Amazon':      { badgeBg: 'bg-orange-50',  badgeText: 'text-orange-700',  badgeBorder: 'border-orange-200', dot: 'bg-orange-600',  priority: 11 },
-    };
-
-    function getCourierStyle(name) {
-      return COURIER_META[name] || {
-        badgeBg: 'bg-emerald-50',
-        badgeText: 'text-emerald-700',
-        badgeBorder: 'border-emerald-200',
-        dot: 'bg-emerald-600',
-        priority: 50
-      };
-    }
-
-    // =========================================================================
-    // 2. DOM REFERENCES & UI HELPERS
-    // =========================================================================
-    const els = {
-      dropZone: document.getElementById('drop-zone'),
-      fileInput: document.getElementById('file-input'),
-      selectedFilesBar: document.getElementById('selected-files-bar'),
-      selectedFilesLabel: document.getElementById('selected-files-label'),
-      btnAddMore: document.getElementById('btn-add-more'),
-      btnReset: document.getElementById('btn-reset'),
+// ... existing code ... -->
       chkSeparateValmoPlus: document.getElementById('chk-separate-valmoplus'),
+      chkPrioritizeMultiQty: document.getElementById('chk-prioritize-multiqty'),
+      payFilterBtns: document.querySelectorAll('.pay-filter-btn'),
       sizeOptionBtns: document.querySelectorAll('.size-option-btn'),
       progressSection: document.getElementById('progress-section'),
-      progressTitle: document.getElementById('progress-title'),
-      progressSubtitle: document.getElementById('progress-subtitle'),
-      progressPercent: document.getElementById('progress-percent'),
-      progressBar: document.getElementById('progress-bar'),
-      progressDetail: document.getElementById('progress-detail'),
-      progressSpeed: document.getElementById('progress-speed'),
-      toastContainer: document.getElementById('toast-container'),
-      toastIcon: document.getElementById('toast-icon'),
-      toastTitle: document.getElementById('toast-title'),
-      toastMessage: document.getElementById('toast-message'),
-      toastClose: document.getElementById('toast-close'),
-      resultsSection: document.getElementById('results-section'),
+// ... existing code ... -->
       statTotalLabels: document.getElementById('stat-total-labels'),
       statTotalCouriers: document.getElementById('stat-total-couriers'),
-      statTotalSkus: document.getElementById('stat-total-skus'),
+      statMultiQty: document.getElementById('stat-multi-qty'),
+      statPrepaidCod: document.getElementById('stat-prepaid-cod'),
       statDuplicatesRemoved: document.getElementById('stat-duplicates-removed'),
       statOutputMode: document.getElementById('stat-output-mode'),
       courierCardsGrid: document.getElementById('courier-cards-grid'),
-      btnDownloadZip: document.getElementById('btn-download-zip'),
-      btnDownloadAllSeparate: document.getElementById('btn-download-all-separate'),
-      btnOpenManifest: document.getElementById('btn-open-manifest'),
-      manifestModal: document.getElementById('manifest-modal'),
-      btnCloseManifest: document.getElementById('btn-close-manifest'),
-      btnPrintManifest: document.getElementById('btn-print-manifest'),
-      printManifestArea: document.getElementById('print-manifest-area'),
-      reprintConfirmModal: document.getElementById('reprint-confirm-modal'),
-      reprintConfirmText: document.getElementById('reprint-confirm-text'),
+// ... existing code ... -->
       btnCancelReprint: document.getElementById('btn-cancel-reprint'),
       btnConfirmReprint: document.getElementById('btn-confirm-reprint'),
       hiddenPrintFrame: document.getElementById('hidden-print-frame'),
+      btnOpenScanner: document.getElementById('btn-open-scanner'),
+      scannerModal: document.getElementById('scanner-modal'),
+      btnCloseScanner: document.getElementById('btn-close-scanner'),
+      scannerInput: document.getElementById('scanner-input'),
+      scannerResultBox: document.getElementById('scanner-result-box'),
+      scannerVerifiedCount: document.getElementById('scanner-verified-count'),
+      btnOpenAnalytics: document.getElementById('btn-open-analytics'),
+      analyticsModal: document.getElementById('analytics-modal'),
+      btnCloseAnalytics: document.getElementById('btn-close-analytics'),
+      btnClearAnalytics: document.getElementById('btn-clear-analytics'),
+      analyticsBody: document.getElementById('analytics-body'),
     };
 
     function showToast(type, title, message) {
-      const styles = {
-        error:   { box: 'bg-rose-50 border-rose-200 text-rose-900', icon: '⚠️' },
-        warning: { box: 'bg-amber-50 border-amber-200 text-amber-900', icon: '⚡' },
-        success: { box: 'bg-emerald-50 border-emerald-200 text-emerald-900', icon: '✅' },
-      };
-      const s = styles[type] || styles.warning;
-      els.toastContainer.className = `rounded-2xl border p-4 flex items-start justify-between gap-3 ${s.box}`;
-      els.toastIcon.textContent = s.icon;
-      els.toastTitle.textContent = title;
-      els.toastMessage.textContent = message;
-      els.toastContainer.classList.remove('hidden');
-    }
-
-    function hideToast() {
-      els.toastContainer.classList.add('hidden');
-    }
-
-    els.toastClose.addEventListener('click', hideToast);
-
-    function updateProgress(pct, title, detail, speedText = '') {
-      const clamped = Math.max(0, Math.min(100, Math.round(pct)));
-      els.progressSection.classList.remove('hidden');
-      els.progressBar.style.width = `${clamped}%`;
-      els.progressPercent.textContent = `${clamped}%`;
-      if (title) els.progressTitle.textContent = title;
-      if (detail) els.progressDetail.textContent = detail;
-      els.progressSpeed.textContent = speedText;
-    }
-
-    // =========================================================================
-    // 3. TOP-RIGHT COORDINATE COURIER DETECTION, SKU & DEDUPLICATION ENGINE
-    // =========================================================================
-
-    function normalizeTopRightCourier(rawHeader, separateValmoPlus) {
-      const cleaned = rawHeader
-        .replace(/Prepaid:\s*Do\s*not\s*collect\s*cash/gi, '')
-        .replace(/COD:\s*Collect\s*cash.*$/gi, '')
-        .replace(/\bPickup\b/gi, '')
-        .replace(/Destination\s*Code.*$/gi, '')
-        .replace(/Return\s*Code.*$/gi, '')
-        .replace(/STORE\s*PICKUP/gi, '')
-        .replace(/WK\d+-[A-Z0-9-]*/gi, '')
-        .replace(/[-–—:|]+/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-
-      const low = cleaned.toLowerCase();
-
-      if (/valmo\s*plus/.test(low)) return separateValmoPlus ? 'ValmoPlus' : 'Valmo';
-      if (/valmo/.test(low)) return 'Valmo';
-      if (/shadow\s*fax/.test(low)) return 'Shadowfax';
-      if (/delhivery/.test(low)) return 'Delhivery';
-      if (/xpress\s*bees|express\s*bees/.test(low)) return 'XpressBees';
-      if (/ecom\s*express/.test(low)) return 'EcomExpress';
-      if (/pocket\s*ship/.test(low)) return 'PocketShip';
-      if (/dtdc/.test(low)) return 'DTDC';
-      if (/blue\s*dart/.test(low)) return 'BlueDart';
-      if (/ekart/.test(low)) return 'Ekart';
-      if (/amazon/.test(low)) return 'Amazon';
-
-      // Dynamic fallback: if any new partner name appears in the top-right box, use it directly
-      const words = cleaned.split(' ').filter(w => /^[A-Za-z][A-Za-z0-9&.-]*$/.test(w));
-      if (words.length > 0) {
-        return words.slice(0, 2).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('');
-      }
-      return 'Courier';
-    }
-
-    /**
-     * Extracts Courier Partner (strictly from the Top-Right slot), SKU, and
-     * Unique Order/AWB key (for automatic duplicate prevention).
-     */
-    function extractLabelMetadata(textContent, viewport, separateValmoPlus) {
-      const items = [];
-      const w = viewport.width || 595;
-      const h = viewport.height || 842;
-
-      for (const item of textContent.items) {
-        const str = (item.str || '').trim();
-        if (!str) continue;
-        const tx = item.transform || [1, 0, 0, 1, 0, 0];
-        items.push({
-          str,
-          x: tx[4],
-          y: tx[5],
-          fontSize: Math.abs(tx[0]) || 10,
-        });
-      }
-
-      // Sort top-to-bottom, left-to-right
-      items.sort((a, b) => {
-        if (Math.abs(b.y - a.y) > 3) return b.y - a.y;
-        return a.x - b.x;
-      });
-
-      // 1. TOP-RIGHT COURIER SLOT: x >= 41% width, y between 86% and 95.5% height
-      const topRightItems = items.filter(
-        it => it.x >= w * 0.41 && it.y >= h * 0.86 && it.y <= h * 0.955
-      );
-      let topRightText = topRightItems.map(it => it.str).join(' ');
-
-      if (!topRightText.trim()) {
-        const widerTopRight = items.filter(
-          it => it.x >= w * 0.41 && it.y >= h * 0.80 && it.y <= h * 0.96
-        );
-        topRightText = widerTopRight.map(it => it.str).join(' ');
-      }
-
-      const courier = normalizeTopRightCourier(topRightText, separateValmoPlus);
-
-      // 2. SKU EXTRACTION (Product Details -> SKU column on left x < 35% width)
-      let sku = 'ZZZ-NO-SKU';
-      const skuHeader = items.find(it => it.str === 'SKU' && it.x < w * 0.30);
-      const taxInvoiceHeader = items.find(it => /TAX\s*INVOICE/i.test(it.str));
-
-      if (skuHeader) {
-        const minY = taxInvoiceHeader ? taxInvoiceHeader.y + 4 : skuHeader.y - 80;
-        const maxY = skuHeader.y - 3;
-        const skuColItems = items.filter(
-          it => it.x < w * 0.35 && it.y < maxY && it.y > minY
-        );
-        if (skuColItems.length > 0) {
-          const extractedSku = skuColItems
-            .map(it => it.str)
-            .join(' ')
-            .replace(/\s+/g, ' ')
-            .trim();
-          if (extractedSku) {
-            sku = extractedSku;
-          }
-        }
-      } else {
-        const fullText = items.map(it => it.str).join(' ');
-        const skuMatch = fullText.match(/Product\s+Details[\s\S]{0,160}?\bSKU\b\s+Size\s+Qty\s+Color\s+Order\s*No\.?\s+([A-Za-z0-9._\-()/]+(?:\s+[A-Za-z0-9._\-()/]+){0,3}?)(?=\s+(?:Free\s*Size|XS|S|M|L|XL|XXL|XXXL|\d+\s*(?:XL|ML|GM|KG|PCS)|One\s*Size|\d{1,3}\s+(?:NA|Black|White|Red|Blue|Green|Yellow|Pink|Multi)))/i);
-        if (skuMatch && skuMatch[1]) {
-          sku = skuMatch[1].trim();
-        }
-      }
-
+// ... existing code ... -->
       // 3. UNIQUE ORDER / AWB KEY FOR DUPLICATE LABEL PREVENTION
       const fullText = items.map(it => it.str).join(' ');
       let uniqueOrderKey = '';
+      let orderNo = '';
+      let awbCode = '';
+
       const orderNoMatch = fullText.match(/\b(\d{14,22}_\d+)\b/);
       if (orderNoMatch) {
-        uniqueOrderKey = `ORD:${orderNoMatch[1]}`;
-      } else {
-        // Fallback: extract AWB barcode string in right label region
-        const awbCandidate = items.find(
-          it => it.x >= w * 0.45 && it.y >= h * 0.60 && it.y <= h * 0.85 && /^[A-Z0-9]{10,22}$/.test(it.str)
+        orderNo = orderNoMatch[1];
+        uniqueOrderKey = `ORD:${orderNo}`;
+      }
+
+      const awbCandidate = items.find(
+        it => it.x >= w * 0.45 && it.y >= h * 0.60 && it.y <= h * 0.85 && /^[A-Z0-9]{10,22}$/.test(it.str)
+      );
+      if (awbCandidate) {
+        awbCode = awbCandidate.str;
+        if (!uniqueOrderKey) uniqueOrderKey = `AWB:${awbCode}`;
+      }
+
+      // 4. PAYMENT TYPE DETECTION (COD vs PREPAID from top-right black banner)
+      const topBannerText = items
+        .filter(it => it.y >= h * 0.93)
+        .map(it => it.str)
+        .join(' ');
+      const paymentType = /\bCOD\b|Collect\s*cash/i.test(topBannerText) ? 'COD' : 'PREPAID';
+
+      // 5. ITEM QUANTITY EXTRACTION (Detects Qty > 1 multi-item orders)
+      let qty = 1;
+      const qtyHeader = items.find(it => it.str === 'Qty' && it.x >= w * 0.35 && it.x <= w * 0.65);
+      if (qtyHeader) {
+        const minY = taxInvoiceHeader ? taxInvoiceHeader.y + 4 : qtyHeader.y - 80;
+        const maxY = qtyHeader.y - 3;
+        const qtyItem = items.find(
+          it => Math.abs(it.x - qtyHeader.x) < 35 && it.y < maxY && it.y > minY && /^\d{1,3}$/.test(it.str)
         );
-        if (awbCandidate) {
-          uniqueOrderKey = `AWB:${awbCandidate.str}`;
+        if (qtyItem) {
+          qty = Math.max(1, parseInt(qtyItem.str, 10) || 1);
+        }
+      } else {
+        const inlineQtyMatch = fullText.match(/\b(?:Free\s*Size|XS|S|M|L|XL|XXL|XXXL|One\s*Size)\s+(\d{1,2})\s+(?:NA|[A-Za-z]+)\s+\d{14,22}_\d+/i);
+        if (inlineQtyMatch) {
+          qty = Math.max(1, parseInt(inlineQtyMatch[1], 10) || 1);
         }
       }
 
-      return { courier, sku, uniqueOrderKey };
+      return { courier, sku, uniqueOrderKey, orderNo, awbCode, paymentType, qty };
     }
 
     // =========================================================================
@@ -749,25 +709,29 @@
             const page = await docEntry.pdfJsDoc.getPage(pageNum);
             const viewport = page.getViewport({ scale: 1.0 });
             const textContent = await page.getTextContent();
-            const { courier, sku, uniqueOrderKey } = extractLabelMetadata(
+            const meta = extractLabelMetadata(
               textContent,
               viewport,
               state.separateValmoPlus
             );
 
             // Prevent duplicate labels from entering the output PDFs
-            if (uniqueOrderKey && seenOrderKeys.has(uniqueOrderKey)) {
+            if (meta.uniqueOrderKey && seenOrderKeys.has(meta.uniqueOrderKey)) {
               duplicatesRemoved++;
             } else {
-              if (uniqueOrderKey) {
-                seenOrderKeys.add(uniqueOrderKey);
+              if (meta.uniqueOrderKey) {
+                seenOrderKeys.add(meta.uniqueOrderKey);
               }
               extractedRecords.push({
                 docIdx,
                 pageIndex: pageNum - 1,
                 originalOrder: processedCount,
-                courier,
-                sku,
+                courier: meta.courier,
+                sku: meta.sku,
+                orderNo: meta.orderNo,
+                awbCode: meta.awbCode,
+                paymentType: meta.paymentType,
+                qty: meta.qty,
               });
             }
 
@@ -777,7 +741,7 @@
               const elapsedSec = ((performance.now() - startTime) / 1000).toFixed(1);
               updateProgress(
                 pct,
-                'Step 1 & 2: Detecting Top-Right Couriers & SKUs...',
+                'Step 1 & 2: Detecting Couriers, SKUs, Qty & COD/Prepaid...',
                 `Analyzed ${processedCount} of ${totalPages} labels (${duplicatesRemoved} duplicates skipped)`,
                 `${elapsedSec}s elapsed`
               );
@@ -787,10 +751,18 @@
         }
 
         state.duplicatesRemoved = duplicatesRemoved;
+        state.allExtractedRecords = extractedRecords;
+        recordDailyAnalytics(extractedRecords);
+
+        // Apply Payment Filter (ALL / PREPAID / COD)
+        const filteredRecords = extractedRecords.filter(rec => {
+          if (state.paymentFilter === 'ALL') return true;
+          return rec.paymentType === state.paymentFilter;
+        });
 
         // Group records by Courier Partner
         const partnerMap = new Map();
-        for (const rec of extractedRecords) {
+        for (const rec of filteredRecords) {
           if (!partnerMap.has(rec.courier)) {
             partnerMap.set(rec.courier, []);
           }
@@ -810,24 +782,47 @@
 
         const groupedResults = [];
         let builtPages = 0;
-        const uniqueProcessedPages = extractedRecords.length;
+        const uniqueProcessedPages = filteredRecords.length;
 
         for (let pIdx = 0; pIdx < sortedPartnerNames.length; pIdx++) {
           const courierName = sortedPartnerNames[pIdx];
           const records = partnerMap.get(courierName);
 
-          // Step 2: Sort A-Z by SKU (stable sort)
+          // Step 2: Sort by Multi-Qty (if toggled) then A-Z by SKU
           records.sort((a, b) => {
+            if (state.prioritizeMultiQty) {
+              const aMulti = a.qty > 1 ? 0 : 1;
+              const bMulti = b.qty > 1 ? 0 : 1;
+              if (aMulti !== bMulti) return aMulti - bMulti;
+            }
             const cmp = a.sku.localeCompare(b.sku, undefined, { numeric: true, sensitivity: 'base' });
             if (cmp !== 0) return cmp;
             return a.originalOrder - b.originalOrder;
           });
 
           const skuCountsMap = new Map();
+          let prepaidCount = 0;
+          let codCount = 0;
+          let multiQtyCount = 0;
+
           for (const r of records) {
-            skuCountsMap.set(r.sku, (skuCountsMap.get(r.sku) || 0) + 1);
+            if (r.paymentType === 'COD') codCount++;
+            else prepaidCount++;
+            if (r.qty > 1) multiQtyCount++;
+
+            const prev = skuCountsMap.get(r.sku) || { count: 0, totalPieces: 0, hasMultiQty: false };
+            prev.count += 1;
+            prev.totalPieces += r.qty;
+            if (r.qty > 1) prev.hasMultiQty = true;
+            skuCountsMap.set(r.sku, prev);
           }
-          const skuBreakdown = Array.from(skuCountsMap.entries()).map(([sku, count]) => ({ sku, count }));
+
+          const skuBreakdown = Array.from(skuCountsMap.entries()).map(([sku, info]) => ({
+            sku,
+            count: info.count,
+            totalPieces: info.totalPieces,
+            hasMultiQty: info.hasMultiQty,
+          }));
 
           const outPdf = await PDFLib.PDFDocument.create();
           const pagesByDoc = new Map();
@@ -848,37 +843,91 @@
             });
           }
 
-          for (let i = 0; i < copiedPagesOrdered.length; i++) {
-            const page = copiedPagesOrdered[i];
-            if (state.outputMode === 'thermal') {
-              const { width, height } = page.getSize();
-              const cropBottom = height * 0.515;
-              const cropHeight = height - cropBottom;
-              page.setCropBox(0, cropBottom, width, cropHeight);
-              page.setMediaBox(0, cropBottom, width, cropHeight);
-            }
-            outPdf.addPage(page);
+          if (state.outputMode === '4in1') {
+            // Feature 3: 4 Labels Per A4 Sheet (2x2 Grid — 75% Paper & Ink Saver)
+            const A4_W = 595.28;
+            const A4_H = 841.89;
+            const cellW = A4_W / 2;
+            const cellH = A4_H / 2;
+            const slots = [
+              { x: 0,     y: cellH }, // Top-Left
+              { x: cellW, y: cellH }, // Top-Right
+              { x: 0,     y: 0 },     // Bottom-Left
+              { x: cellW, y: 0 },     // Bottom-Right
+            ];
 
-            builtPages++;
-            if (builtPages % 40 === 0 || builtPages === uniqueProcessedPages) {
-              const pct = 60 + (builtPages / uniqueProcessedPages) * 38;
-              updateProgress(
-                pct,
-                `Generating Sorted PDF for ${courierName}...`,
-                `Assembled ${builtPages} of ${uniqueProcessedPages} sorted labels`
-              );
-              await new Promise(r => setTimeout(r, 0));
+            for (let i = 0; i < copiedPagesOrdered.length; i += 4) {
+              const sheet = outPdf.addPage([A4_W, A4_H]);
+              for (let s = 0; s < 4 && (i + s) < copiedPagesOrdered.length; s++) {
+                const srcPage = copiedPagesOrdered[i + s];
+                const { width, height } = srcPage.getSize();
+                // Embed top label region (above Tax Invoice) cleanly into 2x2 cell
+                const embedded = await outPdf.embedPage(srcPage, {
+                  left: 0,
+                  bottom: height * 0.50,
+                  right: width,
+                  top: height,
+                });
+                const scale = Math.min((cellW - 16) / embedded.width, (cellH - 16) / embedded.height);
+                const drawW = embedded.width * scale;
+                const drawH = embedded.height * scale;
+                const slot = slots[s];
+                sheet.drawPage(embedded, {
+                  x: slot.x + (cellW - drawW) / 2,
+                  y: slot.y + (cellH - drawH) / 2,
+                  width: drawW,
+                  height: drawH,
+                });
+                builtPages++;
+              }
+              if (builtPages % 40 === 0 || builtPages >= uniqueProcessedPages) {
+                const pct = 60 + (builtPages / Math.max(1, uniqueProcessedPages)) * 38;
+                updateProgress(pct, `Creating 4-in-1 A4 Paper-Saver PDF for ${courierName}...`, `Assembled ${builtPages} of ${uniqueProcessedPages} labels`);
+                await new Promise(r => setTimeout(r, 0));
+              }
+            }
+          } else {
+            for (let i = 0; i < copiedPagesOrdered.length; i++) {
+              const page = copiedPagesOrdered[i];
+              if (state.outputMode === 'thermal' || state.outputMode === 'no-invoice') {
+                const { width, height } = page.getSize();
+                const cropBottom = height * 0.515;
+                const cropHeight = height - cropBottom;
+                page.setCropBox(0, cropBottom, width, cropHeight);
+                page.setMediaBox(0, cropBottom, width, cropHeight);
+              }
+              outPdf.addPage(page);
+
+              builtPages++;
+              if (builtPages % 40 === 0 || builtPages === uniqueProcessedPages) {
+                const pct = 60 + (builtPages / Math.max(1, uniqueProcessedPages)) * 38;
+                updateProgress(
+                  pct,
+                  `Generating Sorted PDF for ${courierName}...`,
+                  `Assembled ${builtPages} of ${uniqueProcessedPages} sorted labels`
+                );
+                await new Promise(r => setTimeout(r, 0));
+              }
             }
           }
 
           const pdfBytes = await outPdf.save();
-          const modeSuffix = state.outputMode === 'thermal' ? '_4x6' : '';
-          const outputFileName = `${baseFileName}_${courierName}_SKU_Sorted${modeSuffix}.pdf`;
+          const modeSuffixMap = {
+            'full': '',
+            'no-invoice': '_NoInvoice',
+            '4in1': '_4in1_A4',
+            'thermal': '_4x6'
+          };
+          const paySuffix = state.paymentFilter === 'ALL' ? '' : `_${state.paymentFilter}`;
+          const outputFileName = `${baseFileName}_${courierName}${paySuffix}_SKU_Sorted${modeSuffixMap[state.outputMode] || ''}.pdf`;
 
           groupedResults.push({
             courier: courierName,
             totalLabels: records.length,
             uniqueSkus: skuBreakdown.length,
+            prepaidCount,
+            codCount,
+            multiQtyCount,
             skuBreakdown,
             pdfBytes,
             outputFileName,
@@ -922,96 +971,40 @@
     // =========================================================================
     // 5. DASHBOARD RENDERING, DIRECT PRINTING & DOUBLE-PRINT PREVENTION
     // =========================================================================
-    function triggerBlobDownload(bytes, filename, mimeType = 'application/pdf') {
-      const blob = new Blob([bytes], { type: mimeType });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 10000);
-    }
-
-    function executeCourierPrint(idx) {
-      const group = state.groupedPartners[idx];
-      if (!group) return;
-
-      const statusBadge = document.getElementById(`print-status-badge-${idx}`);
-      if (statusBadge) {
-        statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200';
-        statusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span><span>Opening Printer...</span>`;
-      }
-
-      const blob = new Blob([group.pdfBytes], { type: 'application/pdf' });
-      const pdfUrl = URL.createObjectURL(blob);
-
-      const frame = els.hiddenPrintFrame;
-      frame.onload = () => {
-        try {
-          frame.contentWindow.focus();
-          frame.contentWindow.print();
-        } catch (err) {
-          window.open(pdfUrl, '_blank');
-        }
-
-        const prev = state.printHistory[group.courier] || { count: 0 };
-        const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        state.printHistory[group.courier] = {
-          count: prev.count + 1,
-          lastPrintedAt: nowStr,
-        };
-        renderDashboard();
-      };
-
-      frame.src = pdfUrl;
-    }
-
-    function handleCourierPrintRequest(idx) {
-      const group = state.groupedPartners[idx];
-      if (!group) return;
-
-      const history = state.printHistory[group.courier];
-      if (history && history.count > 0) {
-        state.pendingReprintIdx = idx;
-        els.reprintConfirmText.innerHTML = `You have already printed <strong>${escapeHtml(group.courier)}</strong> (${group.totalLabels} labels) <strong>${history.count} time(s)</strong> (last at ${escapeHtml(history.lastPrintedAt)}).<br><br>Are you sure you want to print it again?`;
-        els.reprintConfirmModal.classList.remove('hidden');
-        return;
-      }
-
-      executeCourierPrint(idx);
-    }
-
-    els.btnCancelReprint.addEventListener('click', () => {
-      state.pendingReprintIdx = null;
-      els.reprintConfirmModal.classList.add('hidden');
-    });
-
-    els.btnConfirmReprint.addEventListener('click', () => {
-      const idx = state.pendingReprintIdx;
-      state.pendingReprintIdx = null;
-      els.reprintConfirmModal.classList.add('hidden');
-      if (idx !== null) {
-        executeCourierPrint(idx);
-      }
-    });
-
+// ... existing code ... -->
     function renderDashboard() {
       const groups = state.groupedPartners;
-      if (!groups || groups.length === 0) return;
+      if (!groups) return;
 
       const totalLabels = groups.reduce((acc, g) => acc + g.totalLabels, 0);
-      const allUniqueSkus = new Set();
-      groups.forEach(g => g.skuBreakdown.forEach(item => allUniqueSkus.add(item.sku)));
+      const totalMultiQty = groups.reduce((acc, g) => acc + g.multiQtyCount, 0);
+      const totalPrepaid = groups.reduce((acc, g) => acc + g.prepaidCount, 0);
+      const totalCod = groups.reduce((acc, g) => acc + g.codCount, 0);
+
+      const modeNames = {
+        'full': 'Original A4',
+        'no-invoice': 'A4 (No Invoice)',
+        '4in1': '4 Labels / A4',
+        'thermal': '4x6 Thermal'
+      };
 
       els.statTotalLabels.textContent = totalLabels.toLocaleString();
       els.statTotalCouriers.textContent = groups.length;
-      els.statTotalSkus.textContent = allUniqueSkus.size.toLocaleString();
+      els.statMultiQty.textContent = totalMultiQty.toLocaleString();
+      els.statPrepaidCod.textContent = `${totalPrepaid} / ${totalCod}`;
       els.statDuplicatesRemoved.textContent = state.duplicatesRemoved.toLocaleString();
-      els.statOutputMode.textContent = state.outputMode === 'thermal' ? '4x6 Thermal Crop' : 'Original A4';
+      els.statOutputMode.textContent = modeNames[state.outputMode] || 'Original A4';
 
       els.courierCardsGrid.innerHTML = '';
+
+      if (groups.length === 0) {
+        els.courierCardsGrid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+            No labels matched the selected filter (<strong>${escapeHtml(state.paymentFilter)}</strong>). Switch back to <strong>All (Prepaid + COD)</strong> above.
+          </div>`;
+        els.resultsSection.classList.remove('hidden');
+        return;
+      }
 
       groups.forEach((group, idx) => {
         const style = getCourierStyle(group.courier);
@@ -1024,8 +1017,11 @@
         const skuRowsHtml = group.skuBreakdown
           .map(
             (item) => `
-            <tr class="border-b border-slate-100 last:border-0 hover:bg-slate-50/80">
-              <td class="py-2 px-3 font-mono text-xs text-slate-800 break-all">${escapeHtml(item.sku)}</td>
+            <tr class="border-b border-slate-100 last:border-0 ${item.hasMultiQty ? 'bg-amber-50/60 hover:bg-amber-50' : 'hover:bg-slate-50/80'}">
+              <td class="py-2 px-3 font-mono text-xs text-slate-800 break-all">
+                ${escapeHtml(item.sku)}
+                ${item.hasMultiQty ? `<span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-200 text-amber-900">⚠️ Multi-Qty (${item.totalPieces} pcs)</span>` : ''}
+              </td>
               <td class="py-2 px-3 text-right font-bold text-xs text-slate-900 tabular-nums">${item.count}</td>
             </tr>`
           )
@@ -1040,6 +1036,10 @@
                <span class="w-2 h-2 rounded-full bg-slate-400"></span>
                <span>Not Printed Yet</span>
              </span>`;
+
+        const multiQtyBadgeHtml = group.multiQtyCount > 0
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">⚠️ ${group.multiQtyCount} Multi-Qty</span>`
+          : '';
 
         const printBtnClass = isPrinted
           ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
@@ -1056,6 +1056,7 @@
                     ${escapeHtml(group.courier)}
                   </span>
                   ${printBadgeHtml}
+                  ${multiQtyBadgeHtml}
                 </div>
                 <p class="text-[11px] text-slate-400 font-mono truncate max-w-[260px]" title="${escapeHtml(group.outputFileName)}">
                   ${escapeHtml(group.outputFileName)}
@@ -1080,15 +1081,19 @@
               </div>
             </div>
 
-            <!-- Stats Row -->
-            <div class="grid grid-cols-2 gap-3">
-              <div class="bg-slate-50 rounded-xl px-3.5 py-2.5 border border-slate-100">
-                <span class="text-[11px] text-slate-500 font-medium">Total Labels</span>
-                <p class="text-xl font-extrabold text-slate-900 tabular-nums">${group.totalLabels}</p>
+            <!-- Stats Row (Labels, Unique SKUs, Prepaid vs COD) -->
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="bg-slate-50 rounded-xl px-3 py-2.5 border border-slate-100">
+                <span class="text-[10px] text-slate-500 font-semibold uppercase">Total Labels</span>
+                <p class="text-lg font-extrabold text-slate-900 tabular-nums">${group.totalLabels}</p>
               </div>
-              <div class="bg-slate-50 rounded-xl px-3.5 py-2.5 border border-slate-100">
-                <span class="text-[11px] text-slate-500 font-medium">Unique SKUs</span>
-                <p class="text-xl font-extrabold text-indigo-600 tabular-nums">${group.uniqueSkus}</p>
+              <div class="bg-slate-50 rounded-xl px-3 py-2.5 border border-slate-100">
+                <span class="text-[10px] text-slate-500 font-semibold uppercase">Unique SKUs</span>
+                <p class="text-lg font-extrabold text-indigo-600 tabular-nums">${group.uniqueSkus}</p>
+              </div>
+              <div class="bg-slate-50 rounded-xl px-3 py-2.5 border border-slate-100">
+                <span class="text-[10px] text-slate-500 font-semibold uppercase">Prepaid / COD</span>
+                <p class="text-sm font-extrabold text-slate-800 mt-1 tabular-nums">${group.prepaidCount} / ${group.codCount}</p>
               </div>
             </div>
 
@@ -1301,9 +1306,9 @@
 
         els.sizeOptionBtns.forEach(b => {
           if (b.getAttribute('data-mode') === mode) {
-            b.className = 'size-option-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-xs transition cursor-pointer';
+            b.className = 'size-option-btn px-3 py-2 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-xs transition cursor-pointer';
           } else {
-            b.className = 'size-option-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+            b.className = 'size-option-btn px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
           }
         });
 
@@ -1313,6 +1318,33 @@
       });
     });
 
+    els.payFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pay = btn.getAttribute('data-pay');
+        if (state.paymentFilter === pay) return;
+        state.paymentFilter = pay;
+
+        els.payFilterBtns.forEach(b => {
+          if (b.getAttribute('data-pay') === pay) {
+            b.className = 'pay-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-xs transition cursor-pointer';
+          } else {
+            b.className = 'pay-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+          }
+        });
+
+        if (state.files.length > 0 && !state.isProcessing) {
+          processAllFiles();
+        }
+      });
+    });
+
+    els.chkPrioritizeMultiQty.addEventListener('change', () => {
+      state.prioritizeMultiQty = els.chkPrioritizeMultiQty.checked;
+      if (state.files.length > 0 && !state.isProcessing) {
+        processAllFiles();
+      }
+    });
+
     els.chkSeparateValmoPlus.addEventListener('change', () => {
       state.separateValmoPlus = els.chkSeparateValmoPlus.checked;
       if (state.files.length > 0 && !state.isProcessing) {
@@ -1320,11 +1352,161 @@
       }
     });
 
+    // =========================================================================
+    // 7B. FEATURE 5 & 6: BARCODE SCANNER VERIFIER & DAILY DISPATCH ANALYTICS
+    // =========================================================================
+    const ANALYTICS_STORAGE_KEY = 'meesho_daily_dispatch_analytics_v1';
+
+    function getTodayDateKey() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function loadAnalyticsData() {
+      try {
+        const raw = localStorage.getItem(ANALYTICS_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (parsed && parsed.date === getTodayDateKey()) {
+          return parsed;
+        }
+      } catch (e) {}
+      return { date: getTodayDateKey(), totalDispatched: 0, couriers: {}, skus: {} };
+    }
+
+    function recordDailyAnalytics(records) {
+      const data = loadAnalyticsData();
+      for (const r of records) {
+        data.totalDispatched += 1;
+        data.couriers[r.courier] = (data.couriers[r.courier] || 0) + 1;
+        data.skus[r.sku] = (data.skus[r.sku] || 0) + r.qty;
+      }
+      try {
+        localStorage.setItem(ANALYTICS_STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function renderAnalyticsModal() {
+      const data = loadAnalyticsData();
+      const courierEntries = Object.entries(data.couriers).sort((a, b) => b[1] - a[1]);
+      const topSkus = Object.entries(data.skus).sort((a, b) => b[1] - a[1]).slice(0, 15);
+
+      const courierHtml = courierEntries.length
+        ? courierEntries.map(([c, cnt]) => `
+            <div class="flex items-center justify-between py-2 px-3 bg-slate-50 rounded-lg border border-slate-100">
+              <span class="font-bold text-slate-800">${escapeHtml(c)}</span>
+              <span class="font-extrabold text-indigo-700">${cnt} Labels</span>
+            </div>`).join('')
+        : '<p class="text-slate-400">No batches processed today yet.</p>';
+
+      const skuHtml = topSkus.length
+        ? topSkus.map(([sku, qty], idx) => `
+            <tr class="border-b border-slate-100">
+              <td class="py-2 px-3 text-slate-500">${idx + 1}</td>
+              <td class="py-2 px-3 font-mono font-semibold text-slate-900">${escapeHtml(sku)}</td>
+              <td class="py-2 px-3 text-right font-extrabold text-emerald-700">${qty} pcs</td>
+            </tr>`).join('')
+        : '<tr><td colspan="3" class="py-4 text-center text-slate-400">No SKU data yet.</td></tr>';
+
+      els.analyticsBody.innerHTML = `
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4">
+            <p class="text-[11px] font-bold uppercase text-indigo-700">Today's Total Labels (${escapeHtml(data.date)})</p>
+            <p class="text-2xl font-extrabold text-indigo-950 mt-1">${data.totalDispatched.toLocaleString()}</p>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-4">
+            <p class="text-[11px] font-bold uppercase text-emerald-700">Active Couriers Today</p>
+            <p class="text-2xl font-extrabold text-emerald-950 mt-1">${courierEntries.length}</p>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <h4 class="font-bold text-slate-900">Courier Share Today</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${courierHtml}</div>
+        </div>
+        <div class="space-y-2">
+          <h4 class="font-bold text-slate-900">Top High-Demand SKUs (Restock Priority)</h4>
+          <div class="border border-slate-200 rounded-xl overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-slate-50 border-b border-slate-200 text-[10px] uppercase text-slate-500">
+                <tr>
+                  <th class="py-2 px-3 w-10">#</th>
+                  <th class="py-2 px-3">SKU Code</th>
+                  <th class="py-2 px-3 text-right">Total Pieces</th>
+                </tr>
+              </thead>
+              <tbody>${skuHtml}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    els.btnOpenAnalytics.addEventListener('click', () => {
+      renderAnalyticsModal();
+      els.analyticsModal.classList.remove('hidden');
+    });
+    els.btnCloseAnalytics.addEventListener('click', () => els.analyticsModal.classList.add('hidden'));
+    els.btnClearAnalytics.addEventListener('click', () => {
+      try { localStorage.removeItem(ANALYTICS_STORAGE_KEY); } catch (e) {}
+      renderAnalyticsModal();
+    });
+
+    // Barcode Scanner Verifier Handlers
+    els.btnOpenScanner.addEventListener('click', () => {
+      els.scannerModal.classList.remove('hidden');
+      setTimeout(() => els.scannerInput.focus(), 50);
+    });
+    els.btnCloseScanner.addEventListener('click', () => els.scannerModal.classList.add('hidden'));
+
+    els.scannerInput.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      const query = els.scannerInput.value.trim().toUpperCase();
+      els.scannerInput.value = '';
+      if (!query) return;
+
+      if (!state.allExtractedRecords || state.allExtractedRecords.length === 0) {
+        els.scannerResultBox.className = 'rounded-xl border border-amber-200 bg-amber-50 p-4 text-center space-y-1';
+        els.scannerResultBox.innerHTML = `<p class="text-xs font-bold text-amber-900">No PDF Loaded Yet!</p><p class="text-[11px] text-amber-700">Please upload today's Meesho PDF first so the scanner can verify packets.</p>`;
+        return;
+      }
+
+      const found = state.allExtractedRecords.find(
+        r => (r.awbCode && r.awbCode.toUpperCase() === query) || (r.orderNo && r.orderNo.toUpperCase() === query)
+      );
+
+      if (!found) {
+        els.scannerResultBox.className = 'rounded-xl border-2 border-rose-300 bg-rose-50 p-4 text-center space-y-1';
+        els.scannerResultBox.innerHTML = `
+          <p class="text-sm font-extrabold text-rose-800">❌ NOT FOUND IN TODAY'S BATCH</p>
+          <p class="text-xs text-rose-700">Code <strong>${escapeHtml(query)}</strong> does not match any loaded label.</p>`;
+        return;
+      }
+
+      const scanId = found.awbCode || found.orderNo;
+      if (state.scannedHandovers.has(scanId)) {
+        els.scannerResultBox.className = 'rounded-xl border-2 border-amber-400 bg-amber-50 p-4 text-center space-y-1';
+        els.scannerResultBox.innerHTML = `
+          <p class="text-sm font-extrabold text-amber-900">⚠️ ALREADY SCANNED! (DOUBLE HANDOVER ALERT)</p>
+          <p class="text-xs text-amber-800">Courier: <strong>${escapeHtml(found.courier)}</strong> &bull; SKU: <strong>${escapeHtml(found.sku)}</strong></p>`;
+        return;
+      }
+
+      state.scannedHandovers.add(scanId);
+      els.scannerVerifiedCount.textContent = `${state.scannedHandovers.size} Packets`;
+      els.scannerResultBox.className = 'rounded-xl border-2 border-emerald-400 bg-emerald-50 p-4 text-center space-y-1.5';
+      els.scannerResultBox.innerHTML = `
+        <p class="text-base font-extrabold text-emerald-800">✅ HANDOVER TO: ${escapeHtml(found.courier.toUpperCase())}</p>
+        <p class="text-xs font-semibold text-emerald-900">SKU: <span class="font-mono">${escapeHtml(found.sku)}</span> &bull; Qty: <strong>${found.qty}</strong> &bull; ${escapeHtml(found.paymentType)}</p>
+        ${found.qty > 1 ? `<p class="text-xs font-extrabold text-amber-800 bg-amber-200/80 rounded-lg py-1 px-2 inline-block">⚠️ CHECK PACKET: MULTI-QTY (${found.qty} ITEMS)</p>` : ''}`;
+    });
+
     els.btnReset.addEventListener('click', () => {
       state.files = [];
       state.groupedPartners = [];
+      state.allExtractedRecords = [];
+      state.scannedHandovers.clear();
       state.duplicatesRemoved = 0;
       state.printHistory = {};
+      els.scannerVerifiedCount.textContent = '0 Packets';
       els.selectedFilesBar.classList.add('hidden');
       els.resultsSection.classList.add('hidden');
       els.btnReset.classList.add('hidden');
@@ -1332,173 +1514,4 @@
     });
 
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    // =========================================================================
-    // 8. ANTI-SHARE DEVICE FINGERPRINT & CRYPTOGRAPHIC LICENSE KEY SYSTEM
-    // =========================================================================
-    // 8. ANTI-SHARE DEVICE FINGERPRINT & ECDSA P-256 PUBLIC-KEY VERIFICATION
-    // =========================================================================
-    async function sha256Hex(message) {
-      const msgBuffer = new TextEncoder().encode(message);
-      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
-    }
-
-    function b64UrlToBuf(b64url) {
-      const b64 = b64url.replace(/-/g, '+').replace(/_/g, '/');
-      const pad = b64.length % 4 === 0 ? '' : '='.repeat(4 - (b64.length % 4));
-      const bin = atob(b64 + pad);
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return bytes.buffer;
-    }
-
-    async function computeDeviceId() {
-      const fingerprintParts = [
-        navigator.userAgent || '',
-        navigator.language || '',
-        navigator.platform || '',
-        String(navigator.hardwareConcurrency || ''),
-        `${screen.width}x${screen.height}x${screen.colorDepth}`,
-        Intl.DateTimeFormat().resolvedOptions().timeZone || ''
-      ].join('|');
-
-      const fullHash = await sha256Hex(fingerprintParts);
-      return `DEV-${fullHash.slice(0, 4)}-${fullHash.slice(4, 8)}`;
-    }
-
-    async function verifyLicenseKey(rawKey, deviceId) {
-      const trimmed = rawKey.trim();
-      const match = trimmed.match(/^MSH2-(\d{8})-([A-Za-z0-9\-_]+)$/);
-      if (!match) {
-        return { valid: false, reason: 'Invalid key format. Please paste the exact License Key sent by the seller.' };
-      }
-
-      const expiryStr = match[1];
-      const sigB64Url = match[2];
-      const payload = `${deviceId.trim().toUpperCase()}|${expiryStr}`;
-
-      try {
-        const publicKey = await crypto.subtle.importKey(
-          'jwk',
-          SELLER_PUBLIC_KEY_JWK,
-          { name: 'ECDSA', namedCurve: 'P-256' },
-          false,
-          ['verify']
-        );
-
-        const isAuthentic = await crypto.subtle.verify(
-          { name: 'ECDSA', hash: { name: 'SHA-256' } },
-          publicKey,
-          b64UrlToBuf(sigB64Url),
-          new TextEncoder().encode(payload)
-        );
-
-        if (!isAuthentic) {
-          return {
-            valid: false,
-            reason: 'Invalid License Key or this key belongs to a different Device ID.'
-          };
-        }
-      } catch (err) {
-        return {
-          valid: false,
-          reason: 'License verification error. Please ensure SELLER_PUBLIC_KEY_JWK is configured.'
-        };
-      }
-
-      const yyyy = Number(expiryStr.slice(0, 4));
-      const mm = Number(expiryStr.slice(4, 6)) - 1;
-      const dd = Number(expiryStr.slice(6, 8));
-      const expiryDate = new Date(yyyy, mm, dd, 23, 59, 59);
-      if (new Date() > expiryDate) {
-        return {
-          valid: false,
-          reason: `This License Key expired on ${expiryStr.slice(6, 8)}/${expiryStr.slice(4, 6)}/${expiryStr.slice(0, 4)}. Please renew.`
-        };
-      }
-
-      return {
-        valid: true,
-        expiryFormatted: `${expiryStr.slice(6, 8)}/${expiryStr.slice(4, 6)}/${expiryStr.slice(0, 4)}`
-      };
-    }
-
-    function copyTextSafely(text, btnEl, defaultLabel) {
-      const temp = document.createElement('textarea');
-      temp.value = text;
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand('copy');
-      document.body.removeChild(temp);
-      if (btnEl) {
-        btnEl.textContent = 'Copied!';
-        setTimeout(() => { btnEl.textContent = defaultLabel; }, 1500);
-      }
-    }
-
-    async function initLicenseGate() {
-      state.deviceId = await computeDeviceId();
-      const devDisplay = document.getElementById('display-device-id');
-      if (devDisplay) devDisplay.textContent = state.deviceId;
-
-      const gateModal = document.getElementById('license-gate-modal');
-      const keyInput = document.getElementById('input-license-key');
-      const errMsg = document.getElementById('license-error-msg');
-      const statusText = document.getElementById('license-status-text');
-
-      try {
-        const savedKey = window.localStorage.getItem('meesho_sorter_ecdsa_key');
-        if (savedKey) {
-          const check = await verifyLicenseKey(savedKey, state.deviceId);
-          if (check.valid) {
-            state.licenseMode = 'licensed';
-            state.licenseExpiry = check.expiryFormatted;
-            gateModal.classList.add('hidden');
-            if (statusText) statusText.textContent = `Active till ${check.expiryFormatted}`;
-          }
-        }
-      } catch (e) {}
-
-      document.getElementById('btn-copy-device-id').addEventListener('click', (e) => {
-        copyTextSafely(state.deviceId, e.currentTarget, 'Copy ID');
-      });
-
-      document.getElementById('btn-activate-license').addEventListener('click', async () => {
-        errMsg.classList.add('hidden');
-        const check = await verifyLicenseKey(keyInput.value, state.deviceId);
-        if (!check.valid) {
-          errMsg.textContent = check.reason;
-          errMsg.classList.remove('hidden');
-          return;
-        }
-        state.licenseMode = 'licensed';
-        state.licenseExpiry = check.expiryFormatted;
-        try {
-          window.localStorage.setItem('meesho_sorter_ecdsa_key', keyInput.value.trim());
-        } catch (e) {}
-        gateModal.classList.add('hidden');
-        if (statusText) statusText.textContent = `Active till ${check.expiryFormatted}`;
-        showToast('success', 'License Activated!', `Full unlimited access unlocked for this device until ${check.expiryFormatted}.`);
-      });
-
-      document.getElementById('btn-demo-trial').addEventListener('click', () => {
-        state.licenseMode = 'demo';
-        gateModal.classList.add('hidden');
-        if (statusText) statusText.textContent = 'Free Demo (Max 15 Labels)';
-        showToast('success', 'Free Demo Mode Enabled', 'You can test up to 15 labels per batch. Activate a License Key for unlimited labels.');
-      });
-    }
-
-    initLicenseGate();
-  </script>
-</body>
-</html>
+// ... existing code ... -->
