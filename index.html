@@ -108,6 +108,13 @@
           <span class="hidden md:inline">Barcode Verify</span>
         </button>
 
+        <button id="btn-open-sales" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition cursor-pointer" title="View Total Orders & Sales Revenue Dashboard">
+          <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span class="hidden md:inline">Sales Dashboard</span>
+        </button>
+
         <button id="btn-open-analytics" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer" title="View Daily Dispatch & Top SKUs Analytics">
           <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
@@ -300,8 +307,12 @@
           <!-- KPI Metrics -->
           <div class="grid grid-cols-2 sm:grid-cols-6 gap-3 flex-1">
             <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
-              <p class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Unique Labels</p>
+              <p class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Unique Orders</p>
               <p id="stat-total-labels" class="text-xl font-extrabold text-slate-900 mt-1 tabular-nums">0</p>
+            </div>
+            <div class="bg-emerald-50/80 rounded-xl p-3 border border-emerald-200/80">
+              <p class="text-[10px] font-semibold text-emerald-800 uppercase tracking-wider">Total Sales</p>
+              <p id="stat-total-sales" class="text-xl font-extrabold text-emerald-700 mt-1 tabular-nums">₹0</p>
             </div>
             <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
               <p class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Couriers</p>
@@ -319,11 +330,8 @@
               <p class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Dupes Blocked</p>
               <p id="stat-duplicates-removed" class="text-xl font-extrabold text-rose-600 mt-1 tabular-nums">0</p>
             </div>
-            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
-              <p class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Layout Mode</p>
-              <p id="stat-output-mode" class="text-xs font-bold text-slate-800 mt-2">Original A4</p>
-            </div>
           </div>
+          <span id="stat-output-mode" class="hidden">Original A4</span>
 
           <!-- Bulk Action Buttons -->
           <div class="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -449,6 +457,37 @@
     </div>
   </div>
 
+  <!-- Sales Dashboard Modal (Orders & Invoice Total Amount Analytics) -->
+  <div id="sales-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-emerald-50/50">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Meesho Sales &amp; Orders Dashboard</h3>
+          <p class="text-xs text-slate-500">Extracted directly from Tax Invoice <strong>Total (Rs.)</strong> column across your labels</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="inline-flex rounded-xl bg-slate-200/80 p-1 text-xs font-semibold">
+            <button type="button" id="sales-tab-batch" class="sales-tab-btn px-3 py-1.5 rounded-lg bg-white text-emerald-700 shadow-xs cursor-pointer">
+              Current Batch
+            </button>
+            <button type="button" id="sales-tab-today" class="sales-tab-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer">
+              Today's Total
+            </button>
+          </div>
+          <button id="btn-close-sales" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/60 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="sales-dashboard-body" class="p-6 overflow-y-auto space-y-6 text-xs">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
   <!-- Printable Picking Manifest Modal -->
   <div id="manifest-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden">
@@ -568,7 +607,13 @@
 
     // PUBLIC VERIFICATION KEY ONLY (100% Safe on Public GitHub — Cannot generate keys!)
     // Replace with your Public Key from seller-admin-keygen.html
-    const SELLER_PUBLIC_KEY_JWK = {"crv":"P-256","ext":true,"key_ops":["verify"],"kty":"EC","x":"7uBX6Zn4htMlGo4iVha8uDh1jIvmho-stihqqN7LAKA","y":"AFhdnnQODyS-PStbpoyRO7YJfxNqevDSmun-bXS4twQ"};
+    const SELLER_PUBLIC_KEY_JWK = {
+      kty: 'EC',
+      crv: 'P-256',
+      x: 'f83OJ3D2xF1Bg8vub9tLe1gHMzV76e8Tus9uPHvRVEU',
+      y: 'x_FEzRu9m36HLN_tue659LNpXW6pCyStikYjKIWI5a0',
+      ext: true
+    };
 
     // =========================================================================
     // 2. DOM ELEMENT REFERENCES & UI HELPERS
@@ -598,6 +643,7 @@
       toastClose: document.getElementById('toast-close'),
       resultsSection: document.getElementById('results-section'),
       statTotalLabels: document.getElementById('stat-total-labels'),
+      statTotalSales: document.getElementById('stat-total-sales'),
       statTotalCouriers: document.getElementById('stat-total-couriers'),
       statMultiQty: document.getElementById('stat-multi-qty'),
       statPrepaidCod: document.getElementById('stat-prepaid-cod'),
@@ -627,6 +673,12 @@
       btnCloseAnalytics: document.getElementById('btn-close-analytics'),
       btnClearAnalytics: document.getElementById('btn-clear-analytics'),
       analyticsBody: document.getElementById('analytics-body'),
+      btnOpenSales: document.getElementById('btn-open-sales'),
+      salesModal: document.getElementById('sales-modal'),
+      btnCloseSales: document.getElementById('btn-close-sales'),
+      salesTabBatch: document.getElementById('sales-tab-batch'),
+      salesTabToday: document.getElementById('sales-tab-today'),
+      salesDashboardBody: document.getElementById('sales-dashboard-body'),
     };
 
     function showToast(type, title, message) {
@@ -808,7 +860,31 @@
         }
       }
 
-      return { courier, sku, uniqueOrderKey, orderNo, awbCode, paymentType, qty };
+      // 6. INVOICE TOTAL AMOUNT EXTRACTION (Bottom-right "Total" row: e.g. Rs.214.03)
+      let totalAmount = 0;
+      const totalLabelsOnPage = items.filter(it => /^Total$/i.test(it.str) && it.x < w * 0.25 && it.y < h * 0.45);
+      if (totalLabelsOnPage.length > 0) {
+        const totalRow = totalLabelsOnPage.sort((a, b) => a.y - b.y)[0];
+        const rowAmounts = items
+          .filter(it => Math.abs(it.y - totalRow.y) <= 8 && it.x > w * 0.70 && /Rs\.?\s*[\d,]+(?:\.\d+)?/i.test(it.str))
+          .sort((a, b) => b.x - a.x); // Rightmost value on the Total row
+        if (rowAmounts.length > 0) {
+          const numMatch = rowAmounts[0].str.match(/Rs\.?\s*([\d,]+(?:\.\d+)?)/i);
+          if (numMatch) {
+            totalAmount = parseFloat(numMatch[1].replace(/,/g, '')) || 0;
+          }
+        }
+      }
+
+      // Fallback regex if coordinate row didn't match
+      if (totalAmount === 0) {
+        const fallbackTotalMatch = fullText.match(/\bTotal\s+Rs\.?\s*[\d,]+(?:\.\d+)?\s+Rs\.?\s*([\d,]+(?:\.\d+)?)/i);
+        if (fallbackTotalMatch) {
+          totalAmount = parseFloat(fallbackTotalMatch[1].replace(/,/g, '')) || 0;
+        }
+      }
+
+      return { courier, sku, uniqueOrderKey, orderNo, awbCode, paymentType, qty, totalAmount };
     }
 
     // =========================================================================
@@ -894,6 +970,7 @@
                 awbCode: meta.awbCode,
                 paymentType: meta.paymentType,
                 qty: meta.qty,
+                totalAmount: meta.totalAmount,
               });
             }
 
@@ -966,15 +1043,18 @@
           let prepaidCount = 0;
           let codCount = 0;
           let multiQtyCount = 0;
+          let courierSalesTotal = 0;
 
           for (const r of records) {
             if (r.paymentType === 'COD') codCount++;
             else prepaidCount++;
             if (r.qty > 1) multiQtyCount++;
+            courierSalesTotal += (r.totalAmount || 0);
 
-            const prev = skuCountsMap.get(r.sku) || { count: 0, totalPieces: 0, hasMultiQty: false };
+            const prev = skuCountsMap.get(r.sku) || { count: 0, totalPieces: 0, totalSales: 0, hasMultiQty: false };
             prev.count += 1;
             prev.totalPieces += r.qty;
+            prev.totalSales += (r.totalAmount || 0);
             if (r.qty > 1) prev.hasMultiQty = true;
             skuCountsMap.set(r.sku, prev);
           }
@@ -983,6 +1063,7 @@
             sku,
             count: info.count,
             totalPieces: info.totalPieces,
+            totalSales: info.totalSales,
             hasMultiQty: info.hasMultiQty,
           }));
 
@@ -1089,6 +1170,7 @@
             prepaidCount,
             codCount,
             multiQtyCount,
+            totalSales: courierSalesTotal,
             skuBreakdown,
             pdfBytes,
             outputFileName,
@@ -1219,6 +1301,7 @@
       if (!groups) return;
 
       const totalLabels = groups.reduce((acc, g) => acc + g.totalLabels, 0);
+      const totalSales = groups.reduce((acc, g) => acc + (g.totalSales || 0), 0);
       const totalMultiQty = groups.reduce((acc, g) => acc + g.multiQtyCount, 0);
       const totalPrepaid = groups.reduce((acc, g) => acc + g.prepaidCount, 0);
       const totalCod = groups.reduce((acc, g) => acc + g.codCount, 0);
@@ -1231,6 +1314,7 @@
       };
 
       els.statTotalLabels.textContent = totalLabels.toLocaleString();
+      if (els.statTotalSales) els.statTotalSales.textContent = `₹${totalSales.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
       els.statTotalCouriers.textContent = groups.length;
       els.statMultiQty.textContent = totalMultiQty.toLocaleString();
       els.statPrepaidCod.textContent = `${totalPrepaid} / ${totalCod}`;
@@ -1264,6 +1348,7 @@
                 ${escapeHtml(item.sku)}
                 ${item.hasMultiQty ? `<span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-200 text-amber-900">⚠️ Multi-Qty (${item.totalPieces} pcs)</span>` : ''}
               </td>
+              <td class="py-2 px-3 text-right font-semibold text-xs text-emerald-700 tabular-nums">₹${(item.totalSales || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 })}</td>
               <td class="py-2 px-3 text-right font-bold text-xs text-slate-900 tabular-nums">${item.count}</td>
             </tr>`
           )
@@ -1322,16 +1407,15 @@
                 </button>
               </div>
             </div>
-
-            <!-- Stats Row (Labels, Unique SKUs, Prepaid vs COD) -->
+            <!-- Stats Row (Labels, Sales Amount, Prepaid vs COD) -->
             <div class="grid grid-cols-3 gap-2.5">
               <div class="bg-slate-50 rounded-xl px-3 py-2.5 border border-slate-100">
-                <span class="text-[10px] text-slate-500 font-semibold uppercase">Total Labels</span>
-                <p class="text-lg font-extrabold text-slate-900 tabular-nums">${group.totalLabels}</p>
+                <span class="text-[10px] text-slate-500 font-semibold uppercase">Orders / SKUs</span>
+                <p class="text-base font-extrabold text-slate-900 tabular-nums">${group.totalLabels} <span class="text-xs font-semibold text-indigo-600">(${group.uniqueSkus} SKU)</span></p>
               </div>
-              <div class="bg-slate-50 rounded-xl px-3 py-2.5 border border-slate-100">
-                <span class="text-[10px] text-slate-500 font-semibold uppercase">Unique SKUs</span>
-                <p class="text-lg font-extrabold text-indigo-600 tabular-nums">${group.uniqueSkus}</p>
+              <div class="bg-emerald-50/70 rounded-xl px-3 py-2.5 border border-emerald-200/70">
+                <span class="text-[10px] text-emerald-800 font-semibold uppercase">Sales Amount</span>
+                <p class="text-base font-extrabold text-emerald-700 tabular-nums">₹${(group.totalSales || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 })}</p>
               </div>
               <div class="bg-slate-50 rounded-xl px-3 py-2.5 border border-slate-100">
                 <span class="text-[10px] text-slate-500 font-semibold uppercase">Prepaid / COD</span>
@@ -1342,7 +1426,7 @@
             <!-- Collapsible SKU Breakdown -->
             <details class="group/details border border-slate-200 rounded-xl overflow-hidden bg-slate-50/50" open>
               <summary class="px-3.5 py-2.5 text-xs font-semibold text-slate-700 flex items-center justify-between cursor-pointer select-none hover:bg-slate-100/70">
-                <span>SKU-Wise Quantity Breakdown (A–Z)</span>
+                <span>SKU-Wise Quantity &amp; Sales Breakdown (A–Z)</span>
                 <svg class="w-4 h-4 text-slate-400 group-open/details:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
@@ -1352,6 +1436,7 @@
                   <thead class="bg-slate-50 sticky top-0 text-[10px] uppercase tracking-wider text-slate-500 border-b border-slate-200">
                     <tr>
                       <th class="py-1.5 px-3 font-semibold">SKU Code (Sorted A–Z)</th>
+                      <th class="py-1.5 px-3 text-right font-semibold">Sales</th>
                       <th class="py-1.5 px-3 text-right font-semibold">Labels</th>
                     </tr>
                   </thead>
@@ -1608,82 +1693,242 @@
         const raw = localStorage.getItem(ANALYTICS_STORAGE_KEY);
         const parsed = raw ? JSON.parse(raw) : null;
         if (parsed && parsed.date === getTodayDateKey()) {
-          return parsed;
+          return {
+            date: parsed.date,
+            totalDispatched: parsed.totalDispatched || 0,
+            totalSales: parsed.totalSales || 0,
+            prepaidOrders: parsed.prepaidOrders || 0,
+            codOrders: parsed.codOrders || 0,
+            prepaidSales: parsed.prepaidSales || 0,
+            codSales: parsed.codSales || 0,
+            couriers: parsed.couriers || {},
+            courierSales: parsed.courierSales || {},
+            skus: parsed.skus || {},
+            skuSales: parsed.skuSales || {},
+          };
         }
       } catch (e) {}
-      return { date: getTodayDateKey(), totalDispatched: 0, couriers: {}, skus: {} };
+      return {
+        date: getTodayDateKey(),
+        totalDispatched: 0,
+        totalSales: 0,
+        prepaidOrders: 0,
+        codOrders: 0,
+        prepaidSales: 0,
+        codSales: 0,
+        couriers: {},
+        courierSales: {},
+        skus: {},
+        skuSales: {},
+      };
     }
 
     function recordDailyAnalytics(records) {
       const data = loadAnalyticsData();
       for (const r of records) {
+        const amt = r.totalAmount || 0;
         data.totalDispatched += 1;
+        data.totalSales += amt;
+        if (r.paymentType === 'COD') {
+          data.codOrders += 1;
+          data.codSales += amt;
+        } else {
+          data.prepaidOrders += 1;
+          data.prepaidSales += amt;
+        }
         data.couriers[r.courier] = (data.couriers[r.courier] || 0) + 1;
+        data.courierSales[r.courier] = (data.courierSales[r.courier] || 0) + amt;
         data.skus[r.sku] = (data.skus[r.sku] || 0) + r.qty;
+        data.skuSales[r.sku] = (data.skuSales[r.sku] || 0) + amt;
       }
       try {
         localStorage.setItem(ANALYTICS_STORAGE_KEY, JSON.stringify(data));
       } catch (e) {}
     }
 
-    function renderAnalyticsModal() {
-      const data = loadAnalyticsData();
-      const courierEntries = Object.entries(data.couriers).sort((a, b) => b[1] - a[1]);
-      const topSkus = Object.entries(data.skus).sort((a, b) => b[1] - a[1]).slice(0, 15);
+    function formatINR(num) {
+      return '₹' + (Number(num) || 0).toLocaleString('en-IN', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+    }
 
-      const courierHtml = courierEntries.length
-        ? courierEntries.map(([c, cnt]) => `
-            <div class="flex items-center justify-between py-2 px-3 bg-slate-50 rounded-lg border border-slate-100">
-              <span class="font-bold text-slate-800">${escapeHtml(c)}</span>
-              <span class="font-extrabold text-indigo-700">${cnt} Labels</span>
-            </div>`).join('')
-        : '<p class="text-slate-400">No batches processed today yet.</p>';
+    function renderSalesDashboard(mode = 'batch') {
+      let totalOrders = 0;
+      let totalRevenue = 0;
+      let prepaidOrders = 0;
+      let codOrders = 0;
+      let prepaidSales = 0;
+      let codSales = 0;
+      let courierRows = [];
+      let skuRows = [];
 
-      const skuHtml = topSkus.length
-        ? topSkus.map(([sku, qty], idx) => `
-            <tr class="border-b border-slate-100">
-              <td class="py-2 px-3 text-slate-500">${idx + 1}</td>
-              <td class="py-2 px-3 font-mono font-semibold text-slate-900">${escapeHtml(sku)}</td>
-              <td class="py-2 px-3 text-right font-extrabold text-emerald-700">${qty} pcs</td>
+      if (mode === 'today') {
+        const today = loadAnalyticsData();
+        totalOrders = today.totalDispatched;
+        totalRevenue = today.totalSales;
+        prepaidOrders = today.prepaidOrders;
+        codOrders = today.codOrders;
+        prepaidSales = today.prepaidSales;
+        codSales = today.codSales;
+
+        courierRows = Object.keys(today.couriers)
+          .map(c => ({
+            courier: c,
+            orders: today.couriers[c] || 0,
+            sales: today.courierSales[c] || 0,
+          }))
+          .sort((a, b) => b.sales - a.sales);
+
+        skuRows = Object.keys(today.skus)
+          .map(sku => ({
+            sku,
+            pieces: today.skus[sku] || 0,
+            sales: today.skuSales[sku] || 0,
+          }))
+          .sort((a, b) => b.sales - a.sales);
+      } else {
+        const recs = state.allExtractedRecords || [];
+        const cMap = new Map();
+        const sMap = new Map();
+
+        for (const r of recs) {
+          const amt = r.totalAmount || 0;
+          totalOrders += 1;
+          totalRevenue += amt;
+          if (r.paymentType === 'COD') {
+            codOrders += 1;
+            codSales += amt;
+          } else {
+            prepaidOrders += 1;
+            prepaidSales += amt;
+          }
+
+          const cPrev = cMap.get(r.courier) || { courier: r.courier, orders: 0, sales: 0 };
+          cPrev.orders += 1;
+          cPrev.sales += amt;
+          cMap.set(r.courier, cPrev);
+
+          const sPrev = sMap.get(r.sku) || { sku: r.sku, pieces: 0, sales: 0 };
+          sPrev.pieces += r.qty;
+          sPrev.sales += amt;
+          sMap.set(r.sku, sPrev);
+        }
+
+        courierRows = Array.from(cMap.values()).sort((a, b) => b.sales - a.sales);
+        skuRows = Array.from(sMap.values()).sort((a, b) => b.sales - a.sales);
+      }
+
+      const avgOrderValue = totalOrders > 0 ? totalRevenue / totalOrders : 0;
+
+      const courierTableHtml = courierRows.length
+        ? courierRows.map(row => `
+            <tr class="border-b border-slate-100 last:border-0 hover:bg-slate-50">
+              <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(row.courier)}</td>
+              <td class="py-2.5 px-3 text-right font-semibold text-slate-700 tabular-nums">${row.orders}</td>
+              <td class="py-2.5 px-3 text-right font-extrabold text-emerald-700 tabular-nums">${formatINR(row.sales)}</td>
             </tr>`).join('')
-        : '<tr><td colspan="3" class="py-4 text-center text-slate-400">No SKU data yet.</td></tr>';
+        : '<tr><td colspan="3" class="py-5 text-center text-slate-400">Upload a Meesho PDF to view courier sales breakdown.</td></tr>';
 
-      els.analyticsBody.innerHTML = `
-        <div class="grid grid-cols-2 gap-3">
-          <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4">
-            <p class="text-[11px] font-bold uppercase text-indigo-700">Today's Total Labels (${escapeHtml(data.date)})</p>
-            <p class="text-2xl font-extrabold text-indigo-950 mt-1">${data.totalDispatched.toLocaleString()}</p>
+      const skuTableHtml = skuRows.length
+        ? skuRows.map((row, idx) => `
+            <tr class="border-b border-slate-100 last:border-0 hover:bg-slate-50">
+              <td class="py-2 px-3 text-slate-400">${idx + 1}</td>
+              <td class="py-2 px-3 font-mono font-semibold text-slate-900">${escapeHtml(row.sku)}</td>
+              <td class="py-2 px-3 text-right font-semibold text-slate-700 tabular-nums">${row.pieces} pcs</td>
+              <td class="py-2 px-3 text-right font-extrabold text-emerald-700 tabular-nums">${formatINR(row.sales)}</td>
+            </tr>`).join('')
+        : '<tr><td colspan="4" class="py-5 text-center text-slate-400">No SKU sales data yet.</td></tr>';
+
+      els.salesDashboardBody.innerHTML = `
+        <!-- Top Revenue KPI Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Total Sales Revenue</p>
+            <p class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1 tabular-nums">${formatINR(totalRevenue)}</p>
+            <p class="text-[11px] text-emerald-700 mt-0.5">From Invoice Total (Rs.)</p>
           </div>
-          <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-4">
-            <p class="text-[11px] font-bold uppercase text-emerald-700">Active Couriers Today</p>
-            <p class="text-2xl font-extrabold text-emerald-950 mt-1">${courierEntries.length}</p>
+
+          <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-800">Total Orders</p>
+            <p class="text-xl sm:text-2xl font-extrabold text-indigo-950 mt-1 tabular-nums">${totalOrders.toLocaleString()}</p>
+            <p class="text-[11px] text-indigo-700 mt-0.5">Avg Order: <strong>${formatINR(avgOrderValue)}</strong></p>
+          </div>
+
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-sky-800">Prepaid Sales</p>
+            <p class="text-lg sm:text-xl font-extrabold text-sky-950 mt-1 tabular-nums">${formatINR(prepaidSales)}</p>
+            <p class="text-[11px] text-sky-700 mt-0.5">${prepaidOrders} Prepaid Orders</p>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-amber-800">COD Sales</p>
+            <p class="text-lg sm:text-xl font-extrabold text-amber-950 mt-1 tabular-nums">${formatINR(codSales)}</p>
+            <p class="text-[11px] text-amber-700 mt-0.5">${codOrders} COD Orders</p>
           </div>
         </div>
-        <div class="space-y-2">
-          <h4 class="font-bold text-slate-900">Courier Share Today</h4>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${courierHtml}</div>
-        </div>
-        <div class="space-y-2">
-          <h4 class="font-bold text-slate-900">Top High-Demand SKUs (Restock Priority)</h4>
-          <div class="border border-slate-200 rounded-xl overflow-hidden">
-            <table class="w-full text-left border-collapse">
-              <thead class="bg-slate-50 border-b border-slate-200 text-[10px] uppercase text-slate-500">
-                <tr>
-                  <th class="py-2 px-3 w-10">#</th>
-                  <th class="py-2 px-3">SKU Code</th>
-                  <th class="py-2 px-3 text-right">Total Pieces</th>
-                </tr>
-              </thead>
-              <tbody>${skuHtml}</tbody>
-            </table>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Courier-Wise Sales Table -->
+          <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white">
+            <div class="bg-slate-50 px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+              <h4 class="font-extrabold text-slate-900 text-xs uppercase tracking-wider">Courier-Wise Orders &amp; Sales</h4>
+              <span class="text-[11px] text-slate-500">${courierRows.length} Partners</span>
+            </div>
+            <div class="max-h-64 overflow-y-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-slate-50 sticky top-0 border-b border-slate-200 text-[10px] uppercase text-slate-500">
+                  <tr>
+                    <th class="py-2 px-3">Courier</th>
+                    <th class="py-2 px-3 text-right">Orders</th>
+                    <th class="py-2 px-3 text-right">Sales Amount</th>
+                  </tr>
+                </thead>
+                <tbody>${courierTableHtml}</tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Top Revenue Generating SKUs -->
+          <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white">
+            <div class="bg-slate-50 px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+              <h4 class="font-extrabold text-slate-900 text-xs uppercase tracking-wider">SKU-Wise Sales Revenue (Highest First)</h4>
+              <span class="text-[11px] text-slate-500">${skuRows.length} SKUs</span>
+            </div>
+            <div class="max-h-64 overflow-y-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-slate-50 sticky top-0 border-b border-slate-200 text-[10px] uppercase text-slate-500">
+                  <tr>
+                    <th class="py-2 px-3 w-8">#</th>
+                    <th class="py-2 px-3">SKU Code</th>
+                    <th class="py-2 px-3 text-right">Units</th>
+                    <th class="py-2 px-3 text-right">Total Sales</th>
+                  </tr>
+                </thead>
+                <tbody>${skuTableHtml}</tbody>
+              </table>
+            </div>
           </div>
         </div>
       `;
     }
 
-    els.btnOpenAnalytics.addEventListener('click', () => {
-      renderAnalyticsModal();
-      els.analyticsModal.classList.remove('hidden');
+    els.btnOpenSales.addEventListener('click', () => {
+      els.salesTabBatch.className = 'sales-tab-btn px-3 py-1.5 rounded-lg bg-white text-emerald-700 shadow-xs cursor-pointer';
+      els.salesTabToday.className = 'sales-tab-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer';
+      renderSalesDashboard('batch');
+      els.salesModal.classList.remove('hidden');
+    });
+    els.btnCloseSales.addEventListener('click', () => els.salesModal.classList.add('hidden'));
+    els.salesTabBatch.addEventListener('click', () => {
+      els.salesTabBatch.className = 'sales-tab-btn px-3 py-1.5 rounded-lg bg-white text-emerald-700 shadow-xs cursor-pointer';
+      els.salesTabToday.className = 'sales-tab-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer';
+      renderSalesDashboard('batch');
+    });
+    els.salesTabToday.addEventListener('click', () => {
+      els.salesTabToday.className = 'sales-tab-btn px-3 py-1.5 rounded-lg bg-white text-emerald-700 shadow-xs cursor-pointer';
+      els.salesTabBatch.className = 'sales-tab-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer';
+      renderSalesDashboard('today');
     });
     els.btnCloseAnalytics.addEventListener('click', () => els.analyticsModal.classList.add('hidden'));
     els.btnClearAnalytics.addEventListener('click', () => {
