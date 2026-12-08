@@ -107,12 +107,6 @@
           </svg>
           <span id="license-status-text">Locked</span>
         </span>
-        <button id="btn-admin-keygen" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer" title="Seller Admin: Generate Customer License Keys">
-          <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-          </svg>
-          <span class="hidden md:inline">Seller Key Generator</span>
-        </button>
         <button id="btn-reset" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 transition cursor-pointer">
           <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -394,9 +388,6 @@
             <p class="text-xs text-slate-500">1 Device = 1 Paid License Key (Anti-Share Protected)</p>
           </div>
         </div>
-        <button type="button" id="btn-gate-open-admin" class="text-[11px] font-semibold text-indigo-600 hover:underline cursor-pointer shrink-0">
-          Seller Admin
-        </button>
       </div>
 
       <!-- Customer's Unique Device ID Box -->
@@ -419,7 +410,7 @@
       <!-- License Key Input -->
       <div class="space-y-2">
         <label for="input-license-key" class="block text-xs font-bold text-slate-700">Enter License Key</label>
-        <input id="input-license-key" type="text" placeholder="MSH-YYYYMMDD-XXXX-XXXX-XXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-xs sm:text-sm uppercase focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <input id="input-license-key" type="text" placeholder="MSH2-YYYYMMDD-..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         <p id="license-error-msg" class="hidden text-xs font-semibold text-rose-600"></p>
       </div>
 
@@ -430,71 +421,6 @@
         <button type="button" id="btn-demo-trial" class="py-3 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer" title="Preview with 15-label trial limit">
           Free Demo
         </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Seller Admin Key Generator Modal (Protected by  Seller PIN) -->
-  <div id="admin-keygen-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full p-6 space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <div>
-          <h3 class="text-base font-extrabold text-slate-900">Seller License Key Generator</h3>
-          <p class="text-xs text-slate-500">Generate device-locked keys for paying customers</p>
-        </div>
-        <button type="button" id="btn-close-admin" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Step 1: Master Secret / PIN -->
-      <div class="space-y-1.5">
-        <label class="block text-xs font-bold text-slate-700">Master Seller Secret PIN (Change in code before hosting!)</label>
-        <input id="admin-master-secret" type="password" placeholder="20130222727" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" />
-      </div>
-
-      <!-- Step 2: Customer's Device ID -->
-      <div class="space-y-1.5">
-        <label class="block text-xs font-bold text-slate-700">Customer's Device ID</label>
-        <div class="flex gap-2">
-          <input id="admin-target-device" type="text" placeholder="e.g. DEV-A1B2-C3D4" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono uppercase" />
-          <button type="button" id="btn-fill-my-device" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 cursor-pointer">
-            This PC
-          </button>
-        </div>
-      </div>
-
-      <!-- Step 3: Validity Plan -->
-      <div class="grid grid-cols-2 gap-3">
-        <div class="space-y-1.5">
-          <label class="block text-xs font-bold text-slate-700">Plan Validity</label>
-          <select id="admin-plan-days" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white">
-            <option value="30">30 Days (Monthly)</option>
-            <option value="90">90 Days (Quarterly)</option>
-            <option value="365" selected>365 Days (1 Year)</option>
-            <option value="3650">Lifetime (10 Years)</option>
-          </select>
-        </div>
-        <div class="space-y-1.5">
-          <label class="block text-xs font-bold text-slate-700">Buyer Name (Note)</label>
-          <input id="admin-buyer-name" type="text" placeholder="e.g. Rahul Traders" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-        </div>
-      </div>
-
-      <button type="button" id="btn-generate-customer-key" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">
-        Generate Device-Locked Key
-      </button>
-
-      <div id="generated-key-box" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 space-y-2">
-        <p class="text-[11px] font-bold text-emerald-800">Send this Key to Customer (WhatsApp / Email):</p>
-        <div class="flex items-center gap-2">
-          <code id="generated-key-output" class="flex-1 text-xs font-mono font-extrabold text-emerald-950 break-all select-all"></code>
-          <button type="button" id="btn-copy-generated-key" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold cursor-pointer shrink-0">
-            Copy Key
-          </button>
-        </div>
       </div>
     </div>
   </div>
@@ -531,8 +457,9 @@
       licenseExpiry: null,
     };
 
-    // IMPORTANT FOR SELLER: Change this secret PIN before hosting/selling your app!
-    const MASTER_SELLER_SECRET = 'MEESHO-Devika-2026';
+    // PUBLIC VERIFICATION KEY ONLY (100% Safe on Public GitHub — Cannot generate keys!)
+    // Replace this object with the Public Key copied from your private seller-admin-keygen.html
+    const SELLER_PUBLIC_KEY_JWK = {"kty":"EC","crv":"P-256","x":"REPLACE_WITH_YOUR_PUBLIC_KEY_X","y":"REPLACE_WITH_YOUR_PUBLIC_KEY_Y","ext":true};
 
     const COURIER_META = {
       'Valmo':       { badgeBg: 'bg-purple-50',  badgeText: 'text-purple-700',  badgeBorder: 'border-purple-200', dot: 'bg-purple-600',  priority: 1 },
@@ -1416,11 +1343,22 @@
     // =========================================================================
     // 8. ANTI-SHARE DEVICE FINGERPRINT & CRYPTOGRAPHIC LICENSE KEY SYSTEM
     // =========================================================================
+    // 8. ANTI-SHARE DEVICE FINGERPRINT & ECDSA P-256 PUBLIC-KEY VERIFICATION
+    // =========================================================================
     async function sha256Hex(message) {
       const msgBuffer = new TextEncoder().encode(message);
       const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
       const hashArray = Array.from(new Uint8Array(hashBuffer));
       return hashArray.map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+    }
+
+    function b64UrlToBuf(b64url) {
+      const b64 = b64url.replace(/-/g, '+').replace(/_/g, '/');
+      const pad = b64.length % 4 === 0 ? '' : '='.repeat(4 - (b64.length % 4));
+      const bin = atob(b64 + pad);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes.buffer;
     }
 
     async function computeDeviceId() {
@@ -1437,27 +1375,43 @@
       return `DEV-${fullHash.slice(0, 4)}-${fullHash.slice(4, 8)}`;
     }
 
-    async function generateSignedKey(secret, deviceId, expiryYyyymmdd) {
-      const cleanDev = deviceId.trim().toUpperCase();
-      const cleanExp = String(expiryYyyymmdd).trim();
-      const sigHash = await sha256Hex(`${secret.trim()}::${cleanDev}::${cleanExp}`);
-      const sig = sigHash.slice(0, 12);
-      return `MSH-${cleanExp}-${sig.slice(0, 4)}-${sig.slice(4, 8)}-${sig.slice(8, 12)}`;
-    }
-
     async function verifyLicenseKey(rawKey, deviceId) {
-      const normalized = rawKey.trim().toUpperCase();
-      const match = normalized.match(/^MSH-(\d{8})-([A-F0-9]{4})-([A-F0-9]{4})-([A-F0-9]{4})$/);
+      const trimmed = rawKey.trim();
+      const match = trimmed.match(/^MSH2-(\d{8})-([A-Za-z0-9\-_]+)$/);
       if (!match) {
-        return { valid: false, reason: 'Invalid key format. Expected MSH-YYYYMMDD-XXXX-XXXX-XXXX.' };
+        return { valid: false, reason: 'Invalid key format. Please paste the exact License Key sent by the seller.' };
       }
 
       const expiryStr = match[1];
-      const expectedKey = await generateSignedKey(MASTER_SELLER_SECRET, deviceId, expiryStr);
-      if (normalized !== expectedKey) {
+      const sigB64Url = match[2];
+      const payload = `${deviceId.trim().toUpperCase()}|${expiryStr}`;
+
+      try {
+        const publicKey = await crypto.subtle.importKey(
+          'jwk',
+          SELLER_PUBLIC_KEY_JWK,
+          { name: 'ECDSA', namedCurve: 'P-256' },
+          false,
+          ['verify']
+        );
+
+        const isAuthentic = await crypto.subtle.verify(
+          { name: 'ECDSA', hash: { name: 'SHA-256' } },
+          publicKey,
+          b64UrlToBuf(sigB64Url),
+          new TextEncoder().encode(payload)
+        );
+
+        if (!isAuthentic) {
+          return {
+            valid: false,
+            reason: 'Invalid License Key or this key belongs to a different Device ID.'
+          };
+        }
+      } catch (err) {
         return {
           valid: false,
-          reason: 'This License Key is invalid or belongs to a different Device ID.'
+          reason: 'License verification error. Please ensure SELLER_PUBLIC_KEY_JWK is configured.'
         };
       }
 
@@ -1502,7 +1456,7 @@
       const statusText = document.getElementById('license-status-text');
 
       try {
-        const savedKey = window.localStorage.getItem('meesho_sorter_license_key');
+        const savedKey = window.localStorage.getItem('meesho_sorter_ecdsa_key');
         if (savedKey) {
           const check = await verifyLicenseKey(savedKey, state.deviceId);
           if (check.valid) {
@@ -1529,7 +1483,7 @@
         state.licenseMode = 'licensed';
         state.licenseExpiry = check.expiryFormatted;
         try {
-          window.localStorage.setItem('meesho_sorter_license_key', keyInput.value.trim().toUpperCase());
+          window.localStorage.setItem('meesho_sorter_ecdsa_key', keyInput.value.trim());
         } catch (e) {}
         gateModal.classList.add('hidden');
         if (statusText) statusText.textContent = `Active till ${check.expiryFormatted}`;
@@ -1541,47 +1495,6 @@
         gateModal.classList.add('hidden');
         if (statusText) statusText.textContent = 'Free Demo (Max 15 Labels)';
         showToast('success', 'Free Demo Mode Enabled', 'You can test up to 15 labels per batch. Activate a License Key for unlimited labels.');
-      });
-
-      // Seller Admin Key Generator Modal Handlers
-      const adminModal = document.getElementById('admin-keygen-modal');
-      const openAdmin = () => adminModal.classList.remove('hidden');
-      document.getElementById('btn-admin-keygen').addEventListener('click', openAdmin);
-      document.getElementById('btn-gate-open-admin').addEventListener('click', openAdmin);
-      document.getElementById('btn-close-admin').addEventListener('click', () => adminModal.classList.add('hidden'));
-
-      document.getElementById('btn-fill-my-device').addEventListener('click', () => {
-        document.getElementById('admin-target-device').value = state.deviceId;
-      });
-
-      document.getElementById('btn-generate-customer-key').addEventListener('click', async () => {
-        const secret = document.getElementById('admin-master-secret').value.trim();
-        const targetDev = document.getElementById('admin-target-device').value.trim().toUpperCase();
-        const days = Number(document.getElementById('admin-plan-days').value || 365);
-
-        if (secret !== MASTER_SELLER_SECRET) {
-          showToast('error', 'Wrong Master Secret PIN', 'Please enter the exact MASTER_SELLER_SECRET set in your code.');
-          return;
-        }
-        if (!/^DEV-[A-F0-9]{4}-[A-F0-9]{4}$/.test(targetDev)) {
-          showToast('error', 'Invalid Device ID', 'Customer Device ID must look like DEV-XXXX-XXXX.');
-          return;
-        }
-
-        const expDate = new Date();
-        expDate.setDate(expDate.getDate() + days);
-        const yyyy = expDate.getFullYear();
-        const mm = String(expDate.getMonth() + 1).padStart(2, '0');
-        const dd = String(expDate.getDate()).padStart(2, '0');
-
-        const generatedKey = await generateSignedKey(secret, targetDev, `${yyyy}${mm}${dd}`);
-        document.getElementById('generated-key-output').textContent = generatedKey;
-        document.getElementById('generated-key-box').classList.remove('hidden');
-      });
-
-      document.getElementById('btn-copy-generated-key').addEventListener('click', (e) => {
-        const keyTxt = document.getElementById('generated-key-output').textContent;
-        copyTextSafely(keyTxt, e.currentTarget, 'Copy Key');
       });
     }
 
