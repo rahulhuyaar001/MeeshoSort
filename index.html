@@ -42,7 +42,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
   <style>
-    /* Custom scrollbar and subtle transitions */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -97,11 +96,23 @@
               100% Local &amp; Private
             </span>
           </div>
-          <p class="text-xs text-slate-500">Step 1: Courier Partner Split &bull; Step 2: A–Z SKU Sorting</p>
+          <p class="text-xs text-slate-500">Step 1: Top-Right Courier Split &bull; Step 2: A–Z SKU Sorting &amp; Deduplication</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3">
+        <span id="license-status-pill" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+          </svg>
+          <span id="license-status-text">Locked</span>
+        </span>
+        <button id="btn-admin-keygen" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer" title="Seller Admin: Generate Customer License Keys">
+          <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span class="hidden md:inline">Seller Key Generator</span>
+        </button>
         <button id="btn-reset" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 transition cursor-pointer">
           <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -121,21 +132,21 @@
         <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0">1</span>
         <div>
           <p class="text-xs font-semibold text-slate-900">Upload Label PDF(s)</p>
-          <p class="text-[11px] text-slate-500">Single or bulk Meesho PDFs (500+ pages)</p>
+          <p class="text-[11px] text-slate-500">Auto-removes duplicate Order / AWB labels</p>
         </div>
       </div>
       <div class="flex items-center gap-3">
         <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0">2</span>
         <div>
-          <p class="text-xs font-semibold text-slate-900">Auto Courier Detection</p>
+          <p class="text-xs font-semibold text-slate-900">Top-Right Courier Split</p>
           <p class="text-[11px] text-slate-500">Valmo, Shadowfax, Delhivery, XpressBees...</p>
         </div>
       </div>
       <div class="flex items-center gap-3">
         <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0">3</span>
         <div>
-          <p class="text-xs font-semibold text-slate-900">SKU A–Z Sort &amp; Export</p>
-          <p class="text-[11px] text-slate-500">1 sorted PDF per courier + picking list</p>
+          <p class="text-xs font-semibold text-slate-900">SKU A–Z Sort &amp; Safe Print</p>
+          <p class="text-[11px] text-slate-500">1-click Print + Printed status tracking</p>
         </div>
       </div>
     </div>
@@ -146,7 +157,7 @@
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
         <div>
           <h2 class="text-base font-bold text-slate-900">Warehouse Output Preferences</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Choose your printer format before uploading (or re-generate anytime).</p>
+          <p class="text-xs text-slate-500 mt-0.5">Choose your printer format before uploading (or switch anytime).</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-3">
@@ -184,12 +195,12 @@
         </p>
         <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11px] text-slate-500">
           <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Supports Multiple PDFs</span>
+          <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Zero Duplicate Labels</span>
           <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Handles 500+ Pages Fast</span>
-          <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Zero Server Upload</span>
         </div>
       </div>
 
-      <!-- Selected Files List (before or during processing) -->
+      <!-- Selected Files List -->
       <div id="selected-files-bar" class="hidden flex-wrap items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3">
         <div class="flex items-center gap-2 text-xs text-slate-700 font-medium">
           <svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -215,7 +226,7 @@
           </div>
           <div>
             <h3 id="progress-title" class="text-sm font-bold text-slate-900">Analyzing Shipping Labels...</h3>
-            <p id="progress-subtitle" class="text-xs text-slate-500">Extracting courier partner &amp; SKU details</p>
+            <p id="progress-subtitle" class="text-xs text-slate-500">Reading top-right courier header &amp; SKU details</p>
           </div>
         </div>
         <span id="progress-percent" class="text-sm font-extrabold text-indigo-600 tabular-nums">0%</span>
@@ -250,13 +261,13 @@
       <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <!-- KPI Metrics -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 flex-1">
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3.5 flex-1">
             <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100">
-              <p class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Total Labels</p>
+              <p class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Unique Labels</p>
               <p id="stat-total-labels" class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">0</p>
             </div>
             <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100">
-              <p class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Courier Partners</p>
+              <p class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Couriers</p>
               <p id="stat-total-couriers" class="text-2xl font-extrabold text-indigo-600 mt-1 tabular-nums">0</p>
             </div>
             <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100">
@@ -264,6 +275,10 @@
               <p id="stat-total-skus" class="text-2xl font-extrabold text-emerald-600 mt-1 tabular-nums">0</p>
             </div>
             <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100">
+              <p class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Duplicates Blocked</p>
+              <p id="stat-duplicates-removed" class="text-2xl font-extrabold text-amber-600 mt-1 tabular-nums">0</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100 col-span-2 sm:col-span-1">
               <p class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Output Mode</p>
               <p id="stat-output-mode" class="text-sm font-bold text-slate-800 mt-2">Original A4</p>
             </div>
@@ -287,7 +302,7 @@
 
             <button id="btn-open-manifest" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-semibold transition cursor-pointer">
               <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 012-2h2a2 2 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
               </svg>
               <span>Picking Manifest</span>
             </button>
@@ -297,9 +312,9 @@
 
       <!-- Courier Partner Cards Grid -->
       <div>
-        <div class="flex items-center justify-between mb-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <h2 class="text-base font-bold text-slate-900">Courier-Wise Sorted PDFs (A–Z by SKU)</h2>
-          <span class="text-xs text-slate-500">Click any card's SKU breakdown to inspect quantities</span>
+          <span class="text-xs text-slate-500">Use <strong>Print PDF</strong> on each card — Print Status prevents accidental double printing</span>
         </div>
         <div id="courier-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <!-- Cards injected dynamically -->
@@ -309,6 +324,31 @@
     </section>
 
   </main>
+
+  <!-- Double-Print Prevention Confirmation Modal -->
+  <div id="reprint-confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-amber-200 shadow-2xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Already Printed Warning!</h3>
+          <p id="reprint-confirm-text" class="text-xs text-slate-600 mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="btn-cancel-reprint" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">
+          Cancel (Do Not Reprint)
+        </button>
+        <button id="btn-confirm-reprint" type="button" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold cursor-pointer">
+          Print Again Anyway
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Printable Picking Manifest Modal -->
   <div id="manifest-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
@@ -339,6 +379,129 @@
     </div>
   </div>
 
+  <!-- License Activation Gate Modal (Locks app until valid Device-Bound Key is entered) -->
+  <div id="license-gate-modal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full p-6 sm:p-7 space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Activate Software License</h2>
+            <p class="text-xs text-slate-500">1 Device = 1 Paid License Key (Anti-Share Protected)</p>
+          </div>
+        </div>
+        <button type="button" id="btn-gate-open-admin" class="text-[11px] font-semibold text-indigo-600 hover:underline cursor-pointer shrink-0">
+          Seller Admin
+        </button>
+      </div>
+
+      <!-- Customer's Unique Device ID Box -->
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Your Device ID (Send to Seller)</span>
+          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Hardware Locked</span>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <code id="display-device-id" class="text-sm font-mono font-extrabold text-slate-900 tracking-wider select-all">DEV-LOADING...</code>
+          <button type="button" id="btn-copy-device-id" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer shrink-0">
+            Copy ID
+          </button>
+        </div>
+        <p class="text-[11px] text-slate-500 leading-relaxed">
+          Even if someone forwards this link/file, a key generated for this Device ID will <strong>not</strong> work on any other computer.
+        </p>
+      </div>
+
+      <!-- License Key Input -->
+      <div class="space-y-2">
+        <label for="input-license-key" class="block text-xs font-bold text-slate-700">Enter License Key</label>
+        <input id="input-license-key" type="text" placeholder="MSH-YYYYMMDD-XXXX-XXXX-XXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-xs sm:text-sm uppercase focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <p id="license-error-msg" class="hidden text-xs font-semibold text-rose-600"></p>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button type="button" id="btn-activate-license" class="flex-1 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm cursor-pointer">
+          Verify &amp; Unlock Tool
+        </button>
+        <button type="button" id="btn-demo-trial" class="py-3 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer" title="Preview with 15-label trial limit">
+          Free Demo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Seller Admin Key Generator Modal (Protected by Master Seller PIN) -->
+  <div id="admin-keygen-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">Seller License Key Generator</h3>
+          <p class="text-xs text-slate-500">Generate device-locked keys for paying customers</p>
+        </div>
+        <button type="button" id="btn-close-admin" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Step 1: Master Secret / PIN -->
+      <div class="space-y-1.5">
+        <label class="block text-xs font-bold text-slate-700">Master Seller Secret PIN (Change in code before hosting!)</label>
+        <input id="admin-master-secret" type="password" placeholder="Enter Master Secret PIN" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" />
+      </div>
+
+      <!-- Step 2: Customer's Device ID -->
+      <div class="space-y-1.5">
+        <label class="block text-xs font-bold text-slate-700">Customer's Device ID</label>
+        <div class="flex gap-2">
+          <input id="admin-target-device" type="text" placeholder="e.g. DEV-A1B2-C3D4" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono uppercase" />
+          <button type="button" id="btn-fill-my-device" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 cursor-pointer">
+            This PC
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3: Validity Plan -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="space-y-1.5">
+          <label class="block text-xs font-bold text-slate-700">Plan Validity</label>
+          <select id="admin-plan-days" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white">
+            <option value="30">30 Days (Monthly)</option>
+            <option value="90">90 Days (Quarterly)</option>
+            <option value="365" selected>365 Days (1 Year)</option>
+            <option value="3650">Lifetime (10 Years)</option>
+          </select>
+        </div>
+        <div class="space-y-1.5">
+          <label class="block text-xs font-bold text-slate-700">Buyer Name (Note)</label>
+          <input id="admin-buyer-name" type="text" placeholder="e.g. Rahul Traders" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+        </div>
+      </div>
+
+      <button type="button" id="btn-generate-customer-key" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">
+        Generate Device-Locked Key
+      </button>
+
+      <div id="generated-key-box" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 space-y-2">
+        <p class="text-[11px] font-bold text-emerald-800">Send this Key to Customer (WhatsApp / Email):</p>
+        <div class="flex items-center gap-2">
+          <code id="generated-key-output" class="flex-1 text-xs font-mono font-extrabold text-emerald-950 break-all select-all"></code>
+          <button type="button" id="btn-copy-generated-key" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold cursor-pointer shrink-0">
+            Copy Key
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Iframe for Direct Silent PDF Printing -->
+  <iframe id="hidden-print-frame" class="hidden" title="Direct Label Print Frame"></iframe>
+
   <!-- Footer -->
   <footer class="border-t border-slate-200 bg-white py-4 mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
@@ -363,33 +526,50 @@
       printHistory: {},        // { [courierName]: { count: number, lastPrintedAt: string } }
       pendingReprintIdx: null, // Index awaiting duplicate-print confirmation
       isProcessing: false,
+      deviceId: '',
+      licenseMode: 'locked',   // 'locked' | 'demo' | 'licensed'
+      licenseExpiry: null,
     };
 
-    // Courier visual badge styling
-    const COURIER_STYLES = {
-      'Valmo':        { bg: 'bg-violet-50', text: 'text-violet-700', border: 'border-violet-200', dot: 'bg-violet-600' },
-      'ValmoPlus':    { bg: 'bg-purple-50', text: 'text-purple-700', border: 'border-purple-200', dot: 'bg-purple-600' },
-      'Shadowfax':    { bg: 'bg-amber-50',  text: 'text-amber-700',  border: 'border-amber-200',  dot: 'bg-amber-500' },
-      'Delhivery':    { bg: 'bg-rose-50',   text: 'text-rose-700',   border: 'border-rose-200',   dot: 'bg-rose-600' },
-      'XpressBees':   { bg: 'bg-sky-50',    text: 'text-sky-700',    border: 'border-sky-200',    dot: 'bg-sky-600' },
-      'EcomExpress':  { bg: 'bg-blue-50',   text: 'text-blue-700',   border: 'border-blue-200',   dot: 'bg-blue-600' },
-      'DTDC':         { bg: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-200', dot: 'bg-indigo-600' },
-      'PocketShip':   { bg: 'bg-teal-50',   text: 'text-teal-700',   border: 'border-teal-200',   dot: 'bg-teal-600' },
-      'BlueDart':     { bg: 'bg-cyan-50',   text: 'text-cyan-700',   border: 'border-cyan-200',   dot: 'bg-cyan-600' },
-      'Ekart':        { bg: 'bg-lime-50',   text: 'text-lime-700',   border: 'border-lime-200',   dot: 'bg-lime-600' },
-      'Amazon':       { bg: 'bg-orange-50', text: 'text-orange-700', border: 'border-orange-200', dot: 'bg-orange-500' },
-      'Default':      { bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200', dot: 'bg-emerald-600' },
+    // IMPORTANT FOR SELLER: Change this secret PIN before hosting/selling your app!
+    const MASTER_SELLER_SECRET = 'MEESHO-ADMIN-2026';
+
+    const COURIER_META = {
+      'Valmo':       { badgeBg: 'bg-purple-50',  badgeText: 'text-purple-700',  badgeBorder: 'border-purple-200', dot: 'bg-purple-600',  priority: 1 },
+      'ValmoPlus':   { badgeBg: 'bg-fuchsia-50', badgeText: 'text-fuchsia-700', badgeBorder: 'border-fuchsia-200',dot: 'bg-fuchsia-600', priority: 2 },
+      'Shadowfax':   { badgeBg: 'bg-amber-50',   badgeText: 'text-amber-800',   badgeBorder: 'border-amber-200',  dot: 'bg-amber-500',   priority: 3 },
+      'Delhivery':   { badgeBg: 'bg-rose-50',    badgeText: 'text-rose-700',    badgeBorder: 'border-rose-200',   dot: 'bg-rose-600',    priority: 4 },
+      'XpressBees':  { badgeBg: 'bg-sky-50',     badgeText: 'text-sky-700',     badgeBorder: 'border-sky-200',    dot: 'bg-sky-600',     priority: 5 },
+      'EcomExpress': { badgeBg: 'bg-blue-50',    badgeText: 'text-blue-700',    badgeBorder: 'border-blue-200',   dot: 'bg-blue-600',    priority: 6 },
+      'PocketShip':  { badgeBg: 'bg-teal-50',    badgeText: 'text-teal-700',    badgeBorder: 'border-teal-200',   dot: 'bg-teal-600',    priority: 7 },
+      'DTDC':        { badgeBg: 'bg-indigo-50',  badgeText: 'text-indigo-700',  badgeBorder: 'border-indigo-200', dot: 'bg-indigo-600',  priority: 8 },
+      'BlueDart':    { badgeBg: 'bg-cyan-50',    badgeText: 'text-cyan-700',    badgeBorder: 'border-cyan-200',   dot: 'bg-cyan-600',    priority: 9 },
+      'Ekart':       { badgeBg: 'bg-yellow-50',  badgeText: 'text-yellow-800',  badgeBorder: 'border-yellow-200', dot: 'bg-yellow-500',  priority: 10 },
+      'Amazon':      { badgeBg: 'bg-orange-50',  badgeText: 'text-orange-700',  badgeBorder: 'border-orange-200', dot: 'bg-orange-600',  priority: 11 },
     };
 
-    // DOM References
-    const dom = {
+    function getCourierStyle(name) {
+      return COURIER_META[name] || {
+        badgeBg: 'bg-emerald-50',
+        badgeText: 'text-emerald-700',
+        badgeBorder: 'border-emerald-200',
+        dot: 'bg-emerald-600',
+        priority: 50
+      };
+    }
+
+    // =========================================================================
+    // 2. DOM REFERENCES & UI HELPERS
+    // =========================================================================
+    const els = {
       dropZone: document.getElementById('drop-zone'),
       fileInput: document.getElementById('file-input'),
-      chkSeparateValmoPlus: document.getElementById('chk-separate-valmoplus'),
       selectedFilesBar: document.getElementById('selected-files-bar'),
       selectedFilesLabel: document.getElementById('selected-files-label'),
       btnAddMore: document.getElementById('btn-add-more'),
       btnReset: document.getElementById('btn-reset'),
+      chkSeparateValmoPlus: document.getElementById('chk-separate-valmoplus'),
+      sizeOptionBtns: document.querySelectorAll('.size-option-btn'),
       progressSection: document.getElementById('progress-section'),
       progressTitle: document.getElementById('progress-title'),
       progressSubtitle: document.getElementById('progress-subtitle'),
@@ -406,386 +586,218 @@
       statTotalLabels: document.getElementById('stat-total-labels'),
       statTotalCouriers: document.getElementById('stat-total-couriers'),
       statTotalSkus: document.getElementById('stat-total-skus'),
+      statDuplicatesRemoved: document.getElementById('stat-duplicates-removed'),
       statOutputMode: document.getElementById('stat-output-mode'),
       courierCardsGrid: document.getElementById('courier-cards-grid'),
       btnDownloadZip: document.getElementById('btn-download-zip'),
       btnDownloadAllSeparate: document.getElementById('btn-download-all-separate'),
       btnOpenManifest: document.getElementById('btn-open-manifest'),
       manifestModal: document.getElementById('manifest-modal'),
-      printManifestArea: document.getElementById('print-manifest-area'),
-      btnPrintManifest: document.getElementById('btn-print-manifest'),
       btnCloseManifest: document.getElementById('btn-close-manifest'),
+      btnPrintManifest: document.getElementById('btn-print-manifest'),
+      printManifestArea: document.getElementById('print-manifest-area'),
+      reprintConfirmModal: document.getElementById('reprint-confirm-modal'),
+      reprintConfirmText: document.getElementById('reprint-confirm-text'),
+      btnCancelReprint: document.getElementById('btn-cancel-reprint'),
+      btnConfirmReprint: document.getElementById('btn-confirm-reprint'),
+      hiddenPrintFrame: document.getElementById('hidden-print-frame'),
     };
 
-    // =========================================================================
-    // 2. TOP-RIGHT COORDINATE-BASED COURIER EXTRACTION (NO "OTHER" BUCKET)
-    // =========================================================================
-    /**
-     * Strictly inspects text items inside the top-right courier box of Meesho labels:
-     * x >= width * 0.41 AND 0.86 * height <= y <= 0.955 * height
-     * (right below the black Prepaid/COD strip at ~96% height, excluding left-side Customer Address).
-     */
-    function detectTopRightCourier(items, viewport, separateValmoPlus = false) {
-      const width = viewport.width || 595.28;
-      const height = viewport.height || 841.89;
-
-      // Primary top-right courier box (below Prepaid/COD strip, above Pickup / Destination Code)
-      const minX = width * 0.41;
-      const minY = height * 0.86;
-      const maxY = height * 0.955;
-
-      const filterAndGroupLines = (yLow, yHigh) => {
-        const boxItems = items
-          .filter(it => it.str && it.str.trim().length > 0)
-          .map(it => ({
-            str: it.str,
-            x: it.transform[4],
-            y: it.transform[5],
-            width: it.width || 0
-          }))
-          .filter(it => it.x >= minX && it.y >= yLow && it.y <= yHigh)
-          .sort((a, b) => {
-            if (Math.abs(b.y - a.y) > 3.5) return b.y - a.y;
-            return a.x - b.x;
-          });
-
-        const grouped = [];
-        let cur = [];
-        let lastY = null;
-        for (const it of boxItems) {
-          if (lastY === null || Math.abs(it.y - lastY) <= 3.5) {
-            cur.push(it);
-          } else {
-            cur.sort((a, b) => a.x - b.x);
-            grouped.push(joinLineItems(cur));
-            cur = [it];
-          }
-          lastY = it.y;
-        }
-        if (cur.length > 0) {
-          cur.sort((a, b) => a.x - b.x);
-          grouped.push(joinLineItems(cur));
-        }
-        return grouped.filter(Boolean);
+    function showToast(type, title, message) {
+      const styles = {
+        error:   { box: 'bg-rose-50 border-rose-200 text-rose-900', icon: '⚠️' },
+        warning: { box: 'bg-amber-50 border-amber-200 text-amber-900', icon: '⚡' },
+        success: { box: 'bg-emerald-50 border-emerald-200 text-emerald-900', icon: '✅' },
       };
+      const s = styles[type] || styles.warning;
+      els.toastContainer.className = `rounded-2xl border p-4 flex items-start justify-between gap-3 ${s.box}`;
+      els.toastIcon.textContent = s.icon;
+      els.toastTitle.textContent = title;
+      els.toastMessage.textContent = message;
+      els.toastContainer.classList.remove('hidden');
+    }
 
-      let topRightLines = filterAndGroupLines(minY, maxY);
+    function hideToast() {
+      els.toastContainer.classList.add('hidden');
+    }
 
-      // Slightly widen vertical window only if template shifted slightly, still strictly right-column top
-      if (topRightLines.length === 0) {
-        topRightLines = filterAndGroupLines(height * 0.82, height * 0.965);
-      }
+    els.toastClose.addEventListener('click', hideToast);
 
-      const rawHeaderText = topRightLines.join(' ');
-
-      // Handle Valmo / ValmoPlus grouping preference
-      if (/\bvalmo\s*plus\b/i.test(rawHeaderText) || /\bvalmoplus\b/i.test(rawHeaderText)) {
-        return separateValmoPlus ? 'ValmoPlus' : 'Valmo';
-      }
-      if (/\bvalmo\b/i.test(rawHeaderText)) {
-        return 'Valmo';
-      }
-
-      // Canonical Courier Partners printed in the top-right box
-      const canonicalMatchers = [
-        { name: 'Shadowfax',   regex: /\bshadowfax\b/i },
-        { name: 'Delhivery',   regex: /\bdelhivery\b/i },
-        { name: 'XpressBees',  regex: /\b(xpress\s*bees|xpressbees)\b/i },
-        { name: 'EcomExpress', regex: /\b(ecom\s*express|ecomexpress)\b/i },
-        { name: 'PocketShip',  regex: /\b(pocket\s*ship|pocketship)\b/i },
-        { name: 'DTDC',        regex: /\bdtdc\b/i },
-        { name: 'BlueDart',    regex: /\b(blue\s*dart|bluedart)\b/i },
-        { name: 'Ekart',       regex: /\bekart\b/i },
-        { name: 'Amazon',      regex: /\bamazon\b/i },
-      ];
-
-      for (const m of canonicalMatchers) {
-        if (m.regex.test(rawHeaderText)) {
-          return m.name;
-        }
-      }
-
-      // Dynamic Fallback: Extract exact top-most partner name printed in that top-right box
-      for (const line of topRightLines) {
-        let candidate = line
-          .replace(/^(prepaid|cod)\s*:?\s*(do not collect cash|collect cash.*)?/i, '')
-          .replace(/\b(store\s*pickup|pickup|destination\s*code|return\s*code)\b.*$/i, '')
-          .replace(/^[\s\-:|]+|[\s\-:|]+$/g, '')
-          .trim();
-
-        // Skip empty lines or pure routing/AWB codes
-        if (!candidate) continue;
-        if (/^(pickup|destination code|return code|prepaid|cod)$/i.test(candidate)) continue;
-        if (/^[A-Z0-9_,-]+$/.test(candidate) && /\d/.test(candidate)) continue;
-
-        // Title-case cleanly while preserving acronyms
-        return candidate
-          .split(/\s+/)
-          .map(w => (w === w.toUpperCase() && w.length <= 5 ? w : w.charAt(0).toUpperCase() + w.slice(1)))
-          .join(' ');
-      }
-
-      return 'Unlabeled Courier';
+    function updateProgress(pct, title, detail, speedText = '') {
+      const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+      els.progressSection.classList.remove('hidden');
+      els.progressBar.style.width = `${clamped}%`;
+      els.progressPercent.textContent = `${clamped}%`;
+      if (title) els.progressTitle.textContent = title;
+      if (detail) els.progressDetail.textContent = detail;
+      els.progressSpeed.textContent = speedText;
     }
 
     // =========================================================================
-    // 3. COORDINATE-ACCURATE SKU EXTRACTION (LEFT COLUMN OF PRODUCT DETAILS)
+    // 3. TOP-RIGHT COORDINATE COURIER DETECTION, SKU & DEDUPLICATION ENGINE
     // =========================================================================
-    /**
-     * Extracts SKU from Product Details (x < width * 0.35, vertically between "SKU" header and "TAX INVOICE").
-     * Supports multi-word, hyphenated, and spaced SKUs (e.g., "dark_pencil D1", "DZ-K-(B26)", "24_crayon").
-     */
-    function extractCoordinateSKU(items, viewport, fullText, lines) {
-      const width = viewport.width || 595.28;
 
-      const positioned = items
-        .filter(it => it.str && it.str.trim().length > 0)
-        .map(it => ({
-          str: it.str.trim(),
-          x: it.transform[4],
-          y: it.transform[5],
-          width: it.width || 0
-        }));
+    function normalizeTopRightCourier(rawHeader, separateValmoPlus) {
+      const cleaned = rawHeader
+        .replace(/Prepaid:\s*Do\s*not\s*collect\s*cash/gi, '')
+        .replace(/COD:\s*Collect\s*cash.*$/gi, '')
+        .replace(/\bPickup\b/gi, '')
+        .replace(/Destination\s*Code.*$/gi, '')
+        .replace(/Return\s*Code.*$/gi, '')
+        .replace(/STORE\s*PICKUP/gi, '')
+        .replace(/WK\d+-[A-Z0-9-]*/gi, '')
+        .replace(/[-–—:|]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
 
-      // Locate "SKU" column header in the left portion of Product Details
-      const skuHeaders = positioned
-        .filter(it => /^sku$/i.test(it.str) && it.x < width * 0.25)
-        .sort((a, b) => b.y - a.y);
+      const low = cleaned.toLowerCase();
 
-      // Locate "TAX INVOICE" boundary below Product Details
-      const taxInvoices = positioned
-        .filter(it => /tax\s*invoice/i.test(it.str))
-        .sort((a, b) => b.y - a.y);
+      if (/valmo\s*plus/.test(low)) return separateValmoPlus ? 'ValmoPlus' : 'Valmo';
+      if (/valmo/.test(low)) return 'Valmo';
+      if (/shadow\s*fax/.test(low)) return 'Shadowfax';
+      if (/delhivery/.test(low)) return 'Delhivery';
+      if (/xpress\s*bees|express\s*bees/.test(low)) return 'XpressBees';
+      if (/ecom\s*express/.test(low)) return 'EcomExpress';
+      if (/pocket\s*ship/.test(low)) return 'PocketShip';
+      if (/dtdc/.test(low)) return 'DTDC';
+      if (/blue\s*dart/.test(low)) return 'BlueDart';
+      if (/ekart/.test(low)) return 'Ekart';
+      if (/amazon/.test(low)) return 'Amazon';
 
-      if (skuHeaders.length > 0) {
-        const skuHeader = skuHeaders[0];
-        const lowerBoundY =
-          taxInvoices.find(t => t.y < skuHeader.y)?.y ?? (skuHeader.y - 110);
-
-        // Collect all items strictly inside the SKU column (x < width * 0.35) between SKU header and TAX INVOICE
-        const skuCellItems = positioned
-          .filter(
-            it =>
-              it.x < width * 0.35 &&
-              it.y < skuHeader.y - 2 &&
-              it.y > lowerBoundY + 2 &&
-              !/^product\s*details$/i.test(it.str)
-          )
-          .sort((a, b) => {
-            if (Math.abs(b.y - a.y) > 3.5) return b.y - a.y;
-            return a.x - b.x;
-          });
-
-        if (skuCellItems.length > 0) {
-          // Group items into lines (in case a long SKU wraps onto a 2nd line)
-          const skuLines = [];
-          let cur = [];
-          let lastY = null;
-          for (const it of skuCellItems) {
-            if (lastY === null || Math.abs(it.y - lastY) <= 3.5) {
-              cur.push(it);
-            } else {
-              cur.sort((a, b) => a.x - b.x);
-              skuLines.push(joinLineItems(cur));
-              cur = [it];
-            }
-            lastY = it.y;
-          }
-          if (cur.length > 0) {
-            cur.sort((a, b) => a.x - b.x);
-            skuLines.push(joinLineItems(cur));
-          }
-
-          const combined = skuLines.join(' ').replace(/\s+/g, ' ').trim();
-          if (combined) return combined;
-        }
+      // Dynamic fallback: if any new partner name appears in the top-right box, use it directly
+      const words = cleaned.split(' ').filter(w => /^[A-Za-z][A-Za-z0-9&.-]*$/.test(w));
+      if (words.length > 0) {
+        return words.slice(0, 2).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('');
       }
-
-      // Fallback text-based extraction if coordinate anchors were non-standard
-      return extractFallbackTextSKU(fullText, lines);
-    }
-
-    function extractFallbackTextSKU(fullText, lines) {
-      let pdLineIdx = lines.findIndex(l => /product\s*details/i.test(l));
-      const searchLines = pdLineIdx !== -1 ? lines.slice(pdLineIdx) : lines;
-
-      let headerIdx = -1;
-      for (let i = 0; i < searchLines.length; i++) {
-        const l = searchLines[i];
-        if (/\bsku\b/i.test(l) && (/\bsize\b/i.test(l) || /\bqty\b/i.test(l) || /\border\s*no/i.test(l))) {
-          headerIdx = i;
-          break;
-        }
-      }
-
-      if (headerIdx !== -1 && headerIdx + 1 < searchLines.length) {
-        const firstRow = searchLines[headerIdx + 1].trim();
-        const orderNoMatch = firstRow.match(/^(.*?)\s+([A-Za-z0-9.\-\/]+)\s+(\d{1,3})\s+([A-Za-z0-9\s,&\-\/]+?)\s+(\d{12,}(?:_\d+)?)$/);
-        if (orderNoMatch && orderNoMatch[1].trim()) {
-          return orderNoMatch[1].replace(/\s+/g, ' ').trim();
-        }
-        const sizeSplitMatch = firstRow.match(
-          /^(.+?)\s+(?:Free\s*Size|XXS|XS|S|M|L|XL|XXL|XXXL|2XL|3XL|4XL|5XL|6XL|\d{1,2}\s*(?:-\s*\d{1,2})?\s*(?:Yrs|Years|Months|M)?)\s+\d{1,3}\b/i
-        );
-        if (sizeSplitMatch && sizeSplitMatch[1].trim()) {
-          return sizeSplitMatch[1].replace(/\s+/g, ' ').trim();
-        }
-      }
-
-      const textAfterHeader = fullText.match(/SKU\s+Size\s+Qty\s+Color\s+Order\s*No\.?\s*([^\n\r]+)/i);
-      if (textAfterHeader && textAfterHeader[1]) {
-        const row = textAfterHeader[1].trim();
-        const m = row.match(/^(.+?)\s+(?:Free\s*Size|XXS|XS|S|M|L|XL|XXL|XXXL|2XL|3XL|4XL|5XL|[0-9]{1,2})\s+\d+/i);
-        if (m) return m[1].replace(/\s+/g, ' ').trim();
-        return row.split(/\s+/)[0];
-      }
-
-      return 'UNKNOWN-SKU';
+      return 'Courier';
     }
 
     /**
-     * Extracts unique Order No. or AWB tracking ID from a label so duplicate labels
-     * (either inside the same PDF or when uploading overlapping PDFs) are never printed twice.
+     * Extracts Courier Partner (strictly from the Top-Right slot), SKU, and
+     * Unique Order/AWB key (for automatic duplicate prevention).
      */
-    function extractUniqueLabelKey(fullText, courier, sku) {
-      // 1. Primary: Meesho Sub-Order / Order No. (e.g., 361467114298754371_1 or Purchase Order No.)
-      const subOrderMatch = fullText.match(/\b(\d{15,22}_\d+)\b/);
-      if (subOrderMatch) {
-        return `ORD_${subOrderMatch[1]}`;
-      }
+    function extractLabelMetadata(textContent, viewport, separateValmoPlus) {
+      const items = [];
+      const w = viewport.width || 595;
+      const h = viewport.height || 842;
 
-      // 2. Secondary: Purchase Order No. (15-22 digits)
-      const poMatch = fullText.match(/Purchase\s*Order\s*No\.?\s*:?\s*(\d{15,22})/i);
-      if (poMatch) {
-        return `PO_${poMatch[1]}_${sku}`;
-      }
-
-      // 3. Tertiary: Courier AWB barcode string (e.g., SF4676844371FPL, M0158..., etc.)
-      const awbMatch = fullText.match(/\b([A-Z]{1,4}\d{9,16}[A-Z0-9]{0,4})\b/);
-      if (awbMatch && !/^\d+$/.test(awbMatch[1])) {
-        return `AWB_${awbMatch[1]}`;
-      }
-
-      // 4. Fallback: Invoice No. + Courier + SKU
-      const invMatch = fullText.match(/Invoice\s*No\.?\s*:?\s*([A-Za-z0-9\-]{6,20})/i);
-      if (invMatch) {
-        return `INV_${invMatch[1]}_${courier}_${sku}`;
-      }
-
-      return null;
-    }
-
-    function cleanSKU(raw) {
-      if (!raw) return 'UNKNOWN-SKU';
-      const cleaned = raw.replace(/\s+/g, ' ').trim();
-      return cleaned.length > 0 ? cleaned : 'UNKNOWN-SKU';
-    }
-
-    // =========================================================================
-    // 4. PDF TEXT RECONSTRUCTION & PARSING PIPELINE
-    // =========================================================================
-    /**
-     * Reconstructs reading-order lines from PDF.js textContent items using Y/X coordinates.
-     */
-    function reconstructLinesFromTextItems(items) {
-      if (!items || items.length === 0) return { fullText: '', lines: [] };
-
-      // Sort top-to-bottom (descending Y in PDF coordinate space), then left-to-right (ascending X)
-      const sorted = items
-        .filter(item => item.str && item.str.trim().length > 0)
-        .map(item => ({
-          str: item.str,
-          x: item.transform[4],
-          y: item.transform[5],
-          width: item.width || 0
-        }))
-        .sort((a, b) => {
-          if (Math.abs(b.y - a.y) > 3.5) {
-            return b.y - a.y;
-          }
-          return a.x - b.x;
+      for (const item of textContent.items) {
+        const str = (item.str || '').trim();
+        if (!str) continue;
+        const tx = item.transform || [1, 0, 0, 1, 0, 0];
+        items.push({
+          str,
+          x: tx[4],
+          y: tx[5],
+          fontSize: Math.abs(tx[0]) || 10,
         });
-
-      const lines = [];
-      let currentLine = [];
-      let lastY = null;
-
-      for (const item of sorted) {
-        if (lastY === null || Math.abs(item.y - lastY) <= 3.5) {
-          currentLine.push(item);
-        } else {
-          currentLine.sort((a, b) => a.x - b.x);
-          lines.push(joinLineItems(currentLine));
-          currentLine = [item];
-        }
-        lastY = item.y;
       }
 
-      if (currentLine.length > 0) {
-        currentLine.sort((a, b) => a.x - b.x);
-        lines.push(joinLineItems(currentLine));
+      // Sort top-to-bottom, left-to-right
+      items.sort((a, b) => {
+        if (Math.abs(b.y - a.y) > 3) return b.y - a.y;
+        return a.x - b.x;
+      });
+
+      // 1. TOP-RIGHT COURIER SLOT: x >= 41% width, y between 86% and 95.5% height
+      const topRightItems = items.filter(
+        it => it.x >= w * 0.41 && it.y >= h * 0.86 && it.y <= h * 0.955
+      );
+      let topRightText = topRightItems.map(it => it.str).join(' ');
+
+      if (!topRightText.trim()) {
+        const widerTopRight = items.filter(
+          it => it.x >= w * 0.41 && it.y >= h * 0.80 && it.y <= h * 0.96
+        );
+        topRightText = widerTopRight.map(it => it.str).join(' ');
       }
 
-      return {
-        fullText: lines.join('\n'),
-        lines
-      };
-    }
+      const courier = normalizeTopRightCourier(topRightText, separateValmoPlus);
 
-    function joinLineItems(lineItems) {
-      let result = '';
-      let prevEnd = null;
-      for (const item of lineItems) {
-        if (prevEnd !== null) {
-          const gap = item.x - prevEnd;
-          // Insert space if items aren't directly touching
-          if (gap > 1.5 && !result.endsWith(' ') && !item.str.startsWith(' ')) {
-            result += ' ';
+      // 2. SKU EXTRACTION (Product Details -> SKU column on left x < 35% width)
+      let sku = 'ZZZ-NO-SKU';
+      const skuHeader = items.find(it => it.str === 'SKU' && it.x < w * 0.30);
+      const taxInvoiceHeader = items.find(it => /TAX\s*INVOICE/i.test(it.str));
+
+      if (skuHeader) {
+        const minY = taxInvoiceHeader ? taxInvoiceHeader.y + 4 : skuHeader.y - 80;
+        const maxY = skuHeader.y - 3;
+        const skuColItems = items.filter(
+          it => it.x < w * 0.35 && it.y < maxY && it.y > minY
+        );
+        if (skuColItems.length > 0) {
+          const extractedSku = skuColItems
+            .map(it => it.str)
+            .join(' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+          if (extractedSku) {
+            sku = extractedSku;
           }
         }
-        result += item.str;
-        prevEnd = item.x + item.width;
+      } else {
+        const fullText = items.map(it => it.str).join(' ');
+        const skuMatch = fullText.match(/Product\s+Details[\s\S]{0,160}?\bSKU\b\s+Size\s+Qty\s+Color\s+Order\s*No\.?\s+([A-Za-z0-9._\-()/]+(?:\s+[A-Za-z0-9._\-()/]+){0,3}?)(?=\s+(?:Free\s*Size|XS|S|M|L|XL|XXL|XXXL|\d+\s*(?:XL|ML|GM|KG|PCS)|One\s*Size|\d{1,3}\s+(?:NA|Black|White|Red|Blue|Green|Yellow|Pink|Multi)))/i);
+        if (skuMatch && skuMatch[1]) {
+          sku = skuMatch[1].trim();
+        }
       }
-      return result.trim();
+
+      // 3. UNIQUE ORDER / AWB KEY FOR DUPLICATE LABEL PREVENTION
+      const fullText = items.map(it => it.str).join(' ');
+      let uniqueOrderKey = '';
+      const orderNoMatch = fullText.match(/\b(\d{14,22}_\d+)\b/);
+      if (orderNoMatch) {
+        uniqueOrderKey = `ORD:${orderNoMatch[1]}`;
+      } else {
+        // Fallback: extract AWB barcode string in right label region
+        const awbCandidate = items.find(
+          it => it.x >= w * 0.45 && it.y >= h * 0.60 && it.y <= h * 0.85 && /^[A-Z0-9]{10,22}$/.test(it.str)
+        );
+        if (awbCandidate) {
+          uniqueOrderKey = `AWB:${awbCandidate.str}`;
+        }
+      }
+
+      return { courier, sku, uniqueOrderKey };
     }
 
-    /**
-     * Main 2-Step Pipeline:
-     * Step 1: Parse all uploaded PDFs page-by-page -> detect Courier & SKU -> Group by Courier
-     * Step 2: Sort each Courier group alphabetically by SKU (A-Z, case-insensitive, stable)
-     * Step 3: Build one sorted PDF per Courier using pdf-lib
-     */
+    // =========================================================================
+    // 4. MAIN PROCESSING PIPELINE (CHUNKED FOR 500+ PAGES + DEDUPLICATION)
+    // =========================================================================
     async function processAllFiles() {
       if (state.files.length === 0 || state.isProcessing) return;
 
+      if (state.licenseMode === 'locked') {
+        showToast('error', 'Software Locked', 'Please enter a valid Device-Locked License Key to use this tool.');
+        return;
+      }
+
       state.isProcessing = true;
       hideToast();
-      dom.resultsSection.classList.add('hidden');
-      dom.progressSection.classList.remove('hidden');
-      updateProgress(2, 'Loading PDF documents...', 'Initializing PDF.js & pdf-lib');
+      els.resultsSection.classList.add('hidden');
 
       const startTime = performance.now();
 
       try {
-        // Load all PDFs into PDF.js (for text) and pdf-lib (for fast page copying)
+        updateProgress(2, 'Loading PDF files...', 'Initializing PDF.js and pdf-lib documents');
+
         const loadedDocs = [];
         let totalPages = 0;
 
         for (let fIdx = 0; fIdx < state.files.length; fIdx++) {
           const fileObj = state.files[fIdx];
-          // Clone buffer because PDF.js worker may detach transferred ArrayBuffers
-          const bufferForPdfJs = fileObj.arrayBuffer.slice(0);
-          const bufferForPdfLib = fileObj.arrayBuffer.slice(0);
+          const pdfJsCopy = fileObj.arrayBuffer.slice(0);
+          const pdfLibCopy = fileObj.arrayBuffer.slice(0);
 
-          const pdfJsDoc = await pdfjsLib.getDocument({ data: bufferForPdfJs }).promise;
-          const pdfLibDoc = await PDFLib.PDFDocument.load(bufferForPdfLib, { ignoreEncryption: true });
+          const pdfJsDoc = await pdfjsLib.getDocument({ data: pdfJsCopy }).promise;
+          const pdfLibDoc = await PDFLib.PDFDocument.load(pdfLibCopy);
 
           loadedDocs.push({
-            fileIndex: fIdx,
-            fileName: fileObj.name,
+            name: fileObj.name,
             pdfJsDoc,
             pdfLibDoc,
-            numPages: pdfJsDoc.numPages
+            numPages: pdfJsDoc.numPages,
           });
           totalPages += pdfJsDoc.numPages;
         }
@@ -794,240 +806,338 @@
           throw new Error('The uploaded PDF file(s) contain 0 pages.');
         }
 
-        // Extract Courier + SKU from every page in chunks so the UI never freezes
-        const allPagesMeta = [];
-        const seenLabelKeys = new Set();
-        let duplicatesSkipped = 0;
-        let processedPages = 0;
-        let globalOrder = 0;
+        if (state.licenseMode === 'demo' && totalPages > 15) {
+          throw new Error(`Free Demo allows up to 15 labels per batch (your PDF has ${totalPages} pages). Activate a full License Key for unlimited labels.`);
+        }
 
-        for (const doc of loadedDocs) {
-          for (let pageNum = 1; pageNum <= doc.numPages; pageNum++) {
-            const page = await doc.pdfJsDoc.getPage(pageNum);
+        const extractedRecords = [];
+        const seenOrderKeys = new Set();
+        let duplicatesRemoved = 0;
+        let processedCount = 0;
+        const CHUNK_SIZE = 15;
+
+        for (let docIdx = 0; docIdx < loadedDocs.length; docIdx++) {
+          const docEntry = loadedDocs[docIdx];
+          for (let pageNum = 1; pageNum <= docEntry.numPages; pageNum++) {
+            const page = await docEntry.pdfJsDoc.getPage(pageNum);
             const viewport = page.getViewport({ scale: 1.0 });
             const textContent = await page.getTextContent();
-            const { fullText, lines } = reconstructLinesFromTextItems(textContent.items);
+            const { courier, sku, uniqueOrderKey } = extractLabelMetadata(
+              textContent,
+              viewport,
+              state.separateValmoPlus
+            );
 
-            const courier = detectTopRightCourier(textContent.items, viewport, state.separateValmoPlus);
-            const sku = extractCoordinateSKU(textContent.items, viewport, fullText, lines);
-            const uniqueKey = extractUniqueLabelKey(fullText, courier, sku);
-
-            // Prevent duplicate labels from ever entering the print/export queue
-            if (uniqueKey && seenLabelKeys.has(uniqueKey)) {
-              duplicatesSkipped++;
+            // Prevent duplicate labels from entering the output PDFs
+            if (uniqueOrderKey && seenOrderKeys.has(uniqueOrderKey)) {
+              duplicatesRemoved++;
             } else {
-              if (uniqueKey) seenLabelKeys.add(uniqueKey);
-              allPagesMeta.push({
-                fileIndex: doc.fileIndex,
-                pageIndex: pageNum - 1, // 0-based for pdf-lib
-                originalOrder: globalOrder++,
+              if (uniqueOrderKey) {
+                seenOrderKeys.add(uniqueOrderKey);
+              }
+              extractedRecords.push({
+                docIdx,
+                pageIndex: pageNum - 1,
+                originalOrder: processedCount,
                 courier,
-                sku
+                sku,
               });
             }
 
-            processedPages++;
-            if (processedPages % 15 === 0 || processedPages === totalPages) {
-              const pct = Math.round((processedPages / totalPages) * 65);
+            processedCount++;
+            if (processedCount % CHUNK_SIZE === 0 || processedCount === totalPages) {
+              const pct = 5 + (processedCount / totalPages) * 55;
               const elapsedSec = ((performance.now() - startTime) / 1000).toFixed(1);
               updateProgress(
                 pct,
-                'Step 1 & 2: Detecting Couriers, SKUs & Removing Duplicates...',
-                `Analyzed ${processedPages} of ${totalPages} pages${duplicatesSkipped > 0 ? ` (${duplicatesSkipped} duplicate skipped)` : ''}`,
+                'Step 1 & 2: Detecting Top-Right Couriers & SKUs...',
+                `Analyzed ${processedCount} of ${totalPages} labels (${duplicatesRemoved} duplicates skipped)`,
                 `${elapsedSec}s elapsed`
               );
-              // Yield to browser paint loop
               await new Promise(r => setTimeout(r, 0));
             }
           }
         }
 
-        state.duplicatesRemoved = duplicatesSkipped;
+        state.duplicatesRemoved = duplicatesRemoved;
 
-        // Step 1 Grouping: Group by Courier Partner
-        const courierMap = new Map();
-        for (const item of allPagesMeta) {
-          if (!courierMap.has(item.courier)) {
-            courierMap.set(item.courier, []);
+        // Group records by Courier Partner
+        const partnerMap = new Map();
+        for (const rec of extractedRecords) {
+          if (!partnerMap.has(rec.courier)) {
+            partnerMap.set(rec.courier, []);
           }
-          courierMap.get(item.courier).push(item);
+          partnerMap.get(rec.courier).push(rec);
         }
 
-        // Sort partner groups by label count descending
-        const partnerEntries = Array.from(courierMap.entries()).sort((a, b) => {
-          return b[1].length - a[1].length;
+        const sortedPartnerNames = Array.from(partnerMap.keys()).sort((a, b) => {
+          const pa = getCourierStyle(a).priority;
+          const pb = getCourierStyle(b).priority;
+          if (pa !== pb) return pa - pb;
+          return a.localeCompare(b);
         });
 
-        // Step 2 Sorting: Within each Courier Partner, sort A-Z by SKU (case-insensitive, preserving original order on tie)
-        const groupedResults = [];
-        let builtPartners = 0;
+        const baseFileName = state.files.length === 1
+          ? state.files[0].name.replace(/\.pdf$/i, '').replace(/[^a-zA-Z0-9_-]+/g, '_')
+          : 'Meesho_Batch';
 
-        for (const [courierName, pages] of partnerEntries) {
-          pages.sort((a, b) => {
-            const cmp = a.sku.localeCompare(b.sku, undefined, { sensitivity: 'base', numeric: true });
+        const groupedResults = [];
+        let builtPages = 0;
+        const uniqueProcessedPages = extractedRecords.length;
+
+        for (let pIdx = 0; pIdx < sortedPartnerNames.length; pIdx++) {
+          const courierName = sortedPartnerNames[pIdx];
+          const records = partnerMap.get(courierName);
+
+          // Step 2: Sort A-Z by SKU (stable sort)
+          records.sort((a, b) => {
+            const cmp = a.sku.localeCompare(b.sku, undefined, { numeric: true, sensitivity: 'base' });
             if (cmp !== 0) return cmp;
             return a.originalOrder - b.originalOrder;
           });
 
-          // Build SKU breakdown map (preserving sorted A-Z order)
-          const skuCountMap = new Map();
-          for (const p of pages) {
-            skuCountMap.set(p.sku, (skuCountMap.get(p.sku) || 0) + 1);
+          const skuCountsMap = new Map();
+          for (const r of records) {
+            skuCountsMap.set(r.sku, (skuCountsMap.get(r.sku) || 0) + 1);
           }
-
-          // Generate Sorted PDF for this Courier Partner using pdf-lib
-          updateProgress(
-            65 + Math.round((builtPartners / partnerEntries.length) * 33),
-            `Generating Sorted PDF for ${courierName}...`,
-            `Assembling ${pages.length} SKU-sorted labels (${state.outputMode === 'thermal' ? '4x6 Thermal Crop' : 'Original A4'})`
-          );
-          await new Promise(r => setTimeout(r, 0));
+          const skuBreakdown = Array.from(skuCountsMap.entries()).map(([sku, count]) => ({ sku, count }));
 
           const outPdf = await PDFLib.PDFDocument.create();
-
-          // Group consecutive page indices by source fileIndex for fast batch copyPages
-          let i = 0;
-          while (i < pages.length) {
-            const currentFileIdx = pages[i].fileIndex;
-            const batchIndices = [];
-            while (i < pages.length && pages[i].fileIndex === currentFileIdx) {
-              batchIndices.push(pages[i].pageIndex);
-              i++;
+          const pagesByDoc = new Map();
+          records.forEach((rec, sortedPos) => {
+            if (!pagesByDoc.has(rec.docIdx)) {
+              pagesByDoc.set(rec.docIdx, []);
             }
+            pagesByDoc.get(rec.docIdx).push({ pageIndex: rec.pageIndex, sortedPos });
+          });
 
-            const srcDoc = loadedDocs[currentFileIdx].pdfLibDoc;
-            const copiedPages = await outPdf.copyPages(srcDoc, batchIndices);
+          const copiedPagesOrdered = new Array(records.length);
+          for (const [docIdx, items] of pagesByDoc.entries()) {
+            const srcDoc = loadedDocs[docIdx].pdfLibDoc;
+            const indicesToCopy = items.map(it => it.pageIndex);
+            const copied = await outPdf.copyPages(srcDoc, indicesToCopy);
+            copied.forEach((cpPage, i) => {
+              copiedPagesOrdered[items[i].sortedPos] = cpPage;
+            });
+          }
 
-            for (const copiedPage of copiedPages) {
-              if (state.outputMode === 'thermal') {
-                // Crop top ~46% of A4 page where the Meesho 4x6 shipping label sits
-                const { width, height } = copiedPage.getSize();
-                const cropHeight = height * 0.46;
-                const cropBottom = height - cropHeight;
-                copiedPage.setCropBox(0, cropBottom, width, cropHeight);
-                copiedPage.setMediaBox(0, cropBottom, width, cropHeight);
-              }
-              outPdf.addPage(copiedPage);
+          for (let i = 0; i < copiedPagesOrdered.length; i++) {
+            const page = copiedPagesOrdered[i];
+            if (state.outputMode === 'thermal') {
+              const { width, height } = page.getSize();
+              const cropBottom = height * 0.515;
+              const cropHeight = height - cropBottom;
+              page.setCropBox(0, cropBottom, width, cropHeight);
+              page.setMediaBox(0, cropBottom, width, cropHeight);
+            }
+            outPdf.addPage(page);
+
+            builtPages++;
+            if (builtPages % 40 === 0 || builtPages === uniqueProcessedPages) {
+              const pct = 60 + (builtPages / uniqueProcessedPages) * 38;
+              updateProgress(
+                pct,
+                `Generating Sorted PDF for ${courierName}...`,
+                `Assembled ${builtPages} of ${uniqueProcessedPages} sorted labels`
+              );
+              await new Promise(r => setTimeout(r, 0));
             }
           }
 
           const pdfBytes = await outPdf.save();
-          const safeName = courierName.replace(/[^A-Za-z0-9]+/g, '_');
-          const suffix = state.outputMode === 'thermal' ? '_4x6' : '';
-          const fileName = `MEESHO_${safeName}_SKU_Sorted${suffix}.pdf`;
+          const modeSuffix = state.outputMode === 'thermal' ? '_4x6' : '';
+          const outputFileName = `${baseFileName}_${courierName}_SKU_Sorted${modeSuffix}.pdf`;
 
           groupedResults.push({
-            courierName,
-            fileName,
-            totalLabels: pages.length,
-            uniqueSkus: skuCountMap.size,
-            skuBreakdown: Array.from(skuCountMap.entries()).map(([sku, count]) => ({ sku, count })),
-            pdfBytes
+            courier: courierName,
+            totalLabels: records.length,
+            uniqueSkus: skuBreakdown.length,
+            skuBreakdown,
+            pdfBytes,
+            outputFileName,
           });
-
-          builtPartners++;
         }
 
         state.groupedPartners = groupedResults;
 
-        const uniqueExportedCount = allPagesMeta.length;
-        const totalTimeSec = ((performance.now() - startTime) / 1000).toFixed(2);
-        updateProgress(100, 'Completed!', `Sorted ${uniqueExportedCount} unique labels in ${totalTimeSec}s`);
+        const totalTime = ((performance.now() - startTime) / 1000).toFixed(2);
+        updateProgress(100, 'Sorting Complete!', `Processed ${uniqueProcessedPages} unique labels in ${totalTime}s`, `${totalTime}s total`);
+
+        renderDashboard();
+        els.btnReset.classList.remove('hidden');
+
+        if (duplicatesRemoved > 0) {
+          showToast(
+            'success',
+            `${duplicatesRemoved} Duplicate Label(s) Automatically Blocked`,
+            `Sorted ${uniqueProcessedPages} unique labels across ${groupedResults.length} courier partners in ${totalTime}s.`
+          );
+        } else {
+          showToast(
+            'success',
+            `Ready! ${uniqueProcessedPages} Labels Sorted in ${totalTime}s`,
+            `Split into ${groupedResults.length} courier PDF(s) and sorted A–Z by SKU.`
+          );
+        }
 
         setTimeout(() => {
-          dom.progressSection.classList.add('hidden');
-          renderResultsDashboard(uniqueExportedCount, totalTimeSec);
-        }, 250);
-
+          els.progressSection.classList.add('hidden');
+        }, 700);
       } catch (err) {
-        console.error('PDF Processing Error:', err);
-        dom.progressSection.classList.add('hidden');
-        showToast(
-          'error',
-          'Could not process PDF file(s)',
-          err.message || 'Please ensure you uploaded valid, uncorrupted Meesho shipping label PDFs.'
-        );
+        console.error(err);
+        els.progressSection.classList.add('hidden');
+        showToast('error', 'Failed to Process PDF', err.message || 'Please ensure the uploaded file is a valid Meesho shipping label PDF.');
       } finally {
         state.isProcessing = false;
       }
     }
 
-    function updateProgress(percent, title, detail, speed = '') {
-      dom.progressPercent.textContent = `${percent}%`;
-      dom.progressBar.style.width = `${percent}%`;
-      if (title) dom.progressTitle.textContent = title;
-      if (detail) dom.progressDetail.textContent = detail;
-      dom.progressSpeed.textContent = speed;
+    // =========================================================================
+    // 5. DASHBOARD RENDERING, DIRECT PRINTING & DOUBLE-PRINT PREVENTION
+    // =========================================================================
+    function triggerBlobDownload(bytes, filename, mimeType = 'application/pdf') {
+      const blob = new Blob([bytes], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
     }
 
-    // =========================================================================
-    // 5. UI RENDERING (CARDS, SKU BREAKDOWN, PICKING MANIFEST)
-    // =========================================================================
-    function renderResultsDashboard(totalPages, elapsedSec) {
-      dom.resultsSection.classList.remove('hidden');
-      dom.btnReset.classList.remove('hidden');
+    function executeCourierPrint(idx) {
+      const group = state.groupedPartners[idx];
+      if (!group) return;
 
-      // Calculate global unique SKUs across all partners
-      const globalSkus = new Set();
-      state.groupedPartners.forEach(g => g.skuBreakdown.forEach(item => globalSkus.add(item.sku)));
+      const statusBadge = document.getElementById(`print-status-badge-${idx}`);
+      if (statusBadge) {
+        statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200';
+        statusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span><span>Opening Printer...</span>`;
+      }
 
-      dom.statTotalLabels.textContent = totalPages.toLocaleString();
-      dom.statTotalCouriers.textContent = state.groupedPartners.length;
-      dom.statTotalSkus.textContent = globalSkus.size.toLocaleString();
-      dom.statOutputMode.textContent = state.outputMode === 'thermal' ? '4x6 Thermal Crop' : 'Original A4';
+      const blob = new Blob([group.pdfBytes], { type: 'application/pdf' });
+      const pdfUrl = URL.createObjectURL(blob);
 
-      // Render Courier Partner Cards
-      dom.courierCardsGrid.innerHTML = '';
+      const frame = els.hiddenPrintFrame;
+      frame.onload = () => {
+        try {
+          frame.contentWindow.focus();
+          frame.contentWindow.print();
+        } catch (err) {
+          window.open(pdfUrl, '_blank');
+        }
 
-      state.groupedPartners.forEach((group, idx) => {
-        const style = COURIER_STYLES[group.courierName] || COURIER_STYLES['Default'];
-        const printInfo = state.printHistory[group.courierName];
+        const prev = state.printHistory[group.courier] || { count: 0 };
+        const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        state.printHistory[group.courier] = {
+          count: prev.count + 1,
+          lastPrintedAt: nowStr,
+        };
+        renderDashboard();
+      };
+
+      frame.src = pdfUrl;
+    }
+
+    function handleCourierPrintRequest(idx) {
+      const group = state.groupedPartners[idx];
+      if (!group) return;
+
+      const history = state.printHistory[group.courier];
+      if (history && history.count > 0) {
+        state.pendingReprintIdx = idx;
+        els.reprintConfirmText.innerHTML = `You have already printed <strong>${escapeHtml(group.courier)}</strong> (${group.totalLabels} labels) <strong>${history.count} time(s)</strong> (last at ${escapeHtml(history.lastPrintedAt)}).<br><br>Are you sure you want to print it again?`;
+        els.reprintConfirmModal.classList.remove('hidden');
+        return;
+      }
+
+      executeCourierPrint(idx);
+    }
+
+    els.btnCancelReprint.addEventListener('click', () => {
+      state.pendingReprintIdx = null;
+      els.reprintConfirmModal.classList.add('hidden');
+    });
+
+    els.btnConfirmReprint.addEventListener('click', () => {
+      const idx = state.pendingReprintIdx;
+      state.pendingReprintIdx = null;
+      els.reprintConfirmModal.classList.add('hidden');
+      if (idx !== null) {
+        executeCourierPrint(idx);
+      }
+    });
+
+    function renderDashboard() {
+      const groups = state.groupedPartners;
+      if (!groups || groups.length === 0) return;
+
+      const totalLabels = groups.reduce((acc, g) => acc + g.totalLabels, 0);
+      const allUniqueSkus = new Set();
+      groups.forEach(g => g.skuBreakdown.forEach(item => allUniqueSkus.add(item.sku)));
+
+      els.statTotalLabels.textContent = totalLabels.toLocaleString();
+      els.statTotalCouriers.textContent = groups.length;
+      els.statTotalSkus.textContent = allUniqueSkus.size.toLocaleString();
+      els.statDuplicatesRemoved.textContent = state.duplicatesRemoved.toLocaleString();
+      els.statOutputMode.textContent = state.outputMode === 'thermal' ? '4x6 Thermal Crop' : 'Original A4';
+
+      els.courierCardsGrid.innerHTML = '';
+
+      groups.forEach((group, idx) => {
+        const style = getCourierStyle(group.courier);
+        const printInfo = state.printHistory[group.courier];
         const isPrinted = Boolean(printInfo && printInfo.count > 0);
 
         const card = document.createElement('div');
-        card.id = `courier-card-${idx}`;
-        card.className = `bg-white rounded-2xl border ${isPrinted ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-slate-200'} shadow-xs overflow-hidden flex flex-col justify-between transition hover:border-slate-300`;
+        card.className = `bg-white rounded-2xl border ${isPrinted ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-slate-200'} shadow-xs hover:shadow-md transition-shadow flex flex-col overflow-hidden`;
 
         const skuRowsHtml = group.skuBreakdown
           .map(
-            (row, rIdx) => `
-            <tr class="${rIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'} border-b border-slate-100 last:border-0">
-              <td class="py-2 px-3 text-xs font-mono font-semibold text-slate-800 break-all">${escapeHtml(row.sku)}</td>
-              <td class="py-2 px-3 text-xs font-bold text-slate-900 text-right tabular-nums">${row.count}</td>
-            </tr>
-          `
+            (item) => `
+            <tr class="border-b border-slate-100 last:border-0 hover:bg-slate-50/80">
+              <td class="py-2 px-3 font-mono text-xs text-slate-800 break-all">${escapeHtml(item.sku)}</td>
+              <td class="py-2 px-3 text-right font-bold text-xs text-slate-900 tabular-nums">${item.count}</td>
+            </tr>`
           )
           .join('');
 
-        const statusBadgeHtml = isPrinted
-          ? `<span id="print-status-${idx}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-               <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        const printBadgeHtml = isPrinted
+          ? `<span id="print-status-badge-${idx}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+               <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
                <span>Printed (${printInfo.count}x) &bull; ${escapeHtml(printInfo.lastPrintedAt)}</span>
              </span>`
-          : `<span id="print-status-${idx}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
-               <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+          : `<span id="print-status-badge-${idx}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+               <span class="w-2 h-2 rounded-full bg-slate-400"></span>
                <span>Not Printed Yet</span>
              </span>`;
 
+        const printBtnClass = isPrinted
+          ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+          : 'bg-slate-900 hover:bg-slate-800 text-white';
+
         card.innerHTML = `
-          <div class="p-5 space-y-4">
-            <!-- Top Row: Courier Badge, Print Status & Action Buttons -->
+          <div class="p-5 flex flex-col gap-4 flex-1">
+            <!-- Card Top Row -->
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div class="space-y-1.5">
                 <div class="flex flex-wrap items-center gap-2">
-                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold border ${style.bg} ${style.text} ${style.border}">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border ${style.badgeBg} ${style.badgeText} ${style.badgeBorder}">
                     <span class="w-2 h-2 rounded-full ${style.dot}"></span>
-                    <span>${escapeHtml(group.courierName)}</span>
-                  </div>
-                  ${statusBadgeHtml}
+                    ${escapeHtml(group.courier)}
+                  </span>
+                  ${printBadgeHtml}
                 </div>
-                <p class="text-[11px] font-mono text-slate-500 truncate max-w-[240px] sm:max-w-[300px]" title="${escapeHtml(group.fileName)}">
-                  ${escapeHtml(group.fileName)}
+                <p class="text-[11px] text-slate-400 font-mono truncate max-w-[260px]" title="${escapeHtml(group.outputFileName)}">
+                  ${escapeHtml(group.outputFileName)}
                 </p>
               </div>
 
+              <!-- Print + Download Actions -->
               <div class="flex items-center gap-2 shrink-0">
-                <button type="button" data-print-idx="${idx}" id="btn-print-single-${idx}" class="btn-print-single inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl ${isPrinted ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-slate-900 hover:bg-slate-800'} text-white text-xs font-semibold shadow-xs transition cursor-pointer">
+                <button type="button" data-print-idx="${idx}" class="btn-print-single inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl ${printBtnClass} text-xs font-semibold shadow-xs transition cursor-pointer">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
                   </svg>
@@ -1043,32 +1153,32 @@
               </div>
             </div>
 
-            <!-- Metrics Strip -->
-            <div class="grid grid-cols-2 gap-3 pt-1">
-              <div class="rounded-xl bg-slate-50 border border-slate-100 px-3.5 py-2.5">
-                <span class="text-[11px] text-slate-500 block">Unique Labels</span>
-                <span class="text-lg font-extrabold text-slate-900 tabular-nums">${group.totalLabels}</span>
+            <!-- Stats Row -->
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-slate-50 rounded-xl px-3.5 py-2.5 border border-slate-100">
+                <span class="text-[11px] text-slate-500 font-medium">Total Labels</span>
+                <p class="text-xl font-extrabold text-slate-900 tabular-nums">${group.totalLabels}</p>
               </div>
-              <div class="rounded-xl bg-slate-50 border border-slate-100 px-3.5 py-2.5">
-                <span class="text-[11px] text-slate-500 block">Unique SKUs</span>
-                <span class="text-lg font-extrabold text-indigo-600 tabular-nums">${group.uniqueSkus}</span>
+              <div class="bg-slate-50 rounded-xl px-3.5 py-2.5 border border-slate-100">
+                <span class="text-[11px] text-slate-500 font-medium">Unique SKUs</span>
+                <p class="text-xl font-extrabold text-indigo-600 tabular-nums">${group.uniqueSkus}</p>
               </div>
             </div>
 
-            <!-- Collapsible SKU Breakdown Table -->
-            <div class="border border-slate-200 rounded-xl overflow-hidden">
-              <button type="button" data-toggle-sku="${idx}" class="w-full px-3.5 py-2.5 bg-slate-50 hover:bg-slate-100/80 flex items-center justify-between text-xs font-semibold text-slate-700 transition cursor-pointer">
+            <!-- Collapsible SKU Breakdown -->
+            <details class="group/details border border-slate-200 rounded-xl overflow-hidden bg-slate-50/50" open>
+              <summary class="px-3.5 py-2.5 text-xs font-semibold text-slate-700 flex items-center justify-between cursor-pointer select-none hover:bg-slate-100/70">
                 <span>SKU-Wise Quantity Breakdown (A–Z)</span>
-                <svg class="w-4 h-4 text-slate-500 transition-transform duration-200" data-chevron="${idx}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 text-slate-400 group-open/details:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
-              </button>
-              <div id="sku-table-wrap-${idx}" class="max-h-56 overflow-y-auto border-t border-slate-200">
+              </summary>
+              <div class="max-h-48 overflow-y-auto bg-white border-t border-slate-200">
                 <table class="w-full text-left border-collapse">
-                  <thead class="bg-slate-100/70 text-[11px] font-semibold text-slate-500 uppercase sticky top-0">
+                  <thead class="bg-slate-50 sticky top-0 text-[10px] uppercase tracking-wider text-slate-500 border-b border-slate-200">
                     <tr>
-                      <th class="py-2 px-3">SKU Code (Sorted A–Z)</th>
-                      <th class="py-2 px-3 text-right">Labels</th>
+                      <th class="py-1.5 px-3 font-semibold">SKU Code (Sorted A–Z)</th>
+                      <th class="py-1.5 px-3 text-right font-semibold">Labels</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1076,464 +1186,223 @@
                   </tbody>
                 </table>
               </div>
-            </div>
+            </details>
           </div>
         `;
 
-        dom.courierCardsGrid.appendChild(card);
+        els.courierCardsGrid.appendChild(card);
       });
 
-      // Attach listeners to print buttons, download buttons & collapsible SKU tables
       document.querySelectorAll('.btn-print-single').forEach(btn => {
         btn.addEventListener('click', () => {
           const idx = Number(btn.getAttribute('data-print-idx'));
-          handlePrintRequest(idx);
+          handleCourierPrintRequest(idx);
         });
       });
 
       document.querySelectorAll('.btn-download-single').forEach(btn => {
         btn.addEventListener('click', () => {
           const idx = Number(btn.getAttribute('data-download-idx'));
-          downloadPartnerPdf(idx);
+          const group = state.groupedPartners[idx];
+          if (group) {
+            triggerBlobDownload(group.pdfBytes, group.outputFileName);
+          }
         });
       });
 
-      document.querySelectorAll('[data-toggle-sku]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const idx = btn.getAttribute('data-toggle-sku');
-          const wrap = document.getElementById(`sku-table-wrap-${idx}`);
-          const chevron = document.querySelector(`[data-chevron="${idx}"]`);
-          wrap.classList.toggle('hidden');
-          chevron.classList.toggle('rotate-180');
-        });
-      });
-
-      const dupNote = state.duplicatesRemoved > 0
-        ? ` (${state.duplicatesRemoved} duplicate label${state.duplicatesRemoved > 1 ? 's' : ''} automatically skipped so nothing prints twice!)`
-        : '';
-
-      showToast(
-        'success',
-        `Ready! ${totalPages} unique labels grouped into ${state.groupedPartners.length} courier PDF(s) in ${elapsedSec}s${dupNote}`,
-        'Use the Print PDF button on each courier card to print directly and track live print status.'
-      );
+      els.resultsSection.classList.remove('hidden');
     }
 
-    function renderPickingManifest() {
-      const nowStr = new Date().toLocaleString('en-IN', {
-        dateStyle: 'medium',
-        timeStyle: 'short'
-      });
+    // =========================================================================
+    // 6. BULK DOWNLOADS (ZIP & SEPARATE) + PICKING MANIFEST
+    // =========================================================================
+    els.btnDownloadZip.addEventListener('click', async () => {
+      if (!state.groupedPartners.length) return;
+      const originalText = els.btnDownloadZip.innerHTML;
+      els.btnDownloadZip.disabled = true;
+      els.btnDownloadZip.innerHTML = '<span>Zipping PDFs...</span>';
 
-      const totalLabels = state.groupedPartners.reduce((sum, g) => sum + g.totalLabels, 0);
+      try {
+        const zip = new JSZip();
+        for (const group of state.groupedPartners) {
+          zip.file(group.outputFileName, group.pdfBytes);
+        }
+        const zipBlob = await zip.generateAsync({ type: 'blob' });
+        const dateTag = new Date().toISOString().slice(0, 10);
+        triggerBlobDownload(zipBlob, `Meesho_Courier_SKU_Sorted_${dateTag}.zip`, 'application/zip');
+      } finally {
+        els.btnDownloadZip.disabled = false;
+        els.btnDownloadZip.innerHTML = originalText;
+      }
+    });
+
+    els.btnDownloadAllSeparate.addEventListener('click', async () => {
+      if (!state.groupedPartners.length) return;
+      for (let i = 0; i < state.groupedPartners.length; i++) {
+        const group = state.groupedPartners[i];
+        triggerBlobDownload(group.pdfBytes, group.outputFileName);
+        await new Promise(r => setTimeout(r, 250));
+      }
+    });
+
+    els.btnOpenManifest.addEventListener('click', () => {
+      if (!state.groupedPartners.length) return;
+      const dateStr = new Date().toLocaleString();
+      const totalLabels = state.groupedPartners.reduce((s, g) => s + g.totalLabels, 0);
 
       let html = `
-        <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="border-b-2 border-slate-900 pb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-lg font-extrabold text-slate-900">MEESHO WAREHOUSE PICKING MANIFEST</h2>
-            <p class="text-xs text-slate-500">Generated on ${escapeHtml(nowStr)} &bull; Total Packets: <strong>${totalLabels}</strong></p>
+            <h2 class="text-xl font-extrabold text-slate-900">WAREHOUSE SKU PICKING MANIFEST</h2>
+            <p class="text-xs text-slate-600">Generated: ${escapeHtml(dateStr)} &bull; Total Unique Labels: <strong>${totalLabels}</strong> &bull; Duplicates Blocked: <strong>${state.duplicatesRemoved}</strong></p>
           </div>
-          <div class="text-xs font-semibold text-slate-700 bg-slate-100 px-3 py-1.5 rounded-lg">
-            Couriers: ${state.groupedPartners.map(g => `${g.courierName} (${g.totalLabels})`).join(' | ')}
+          <div class="text-right text-xs text-slate-600">
+            <p>Format: <strong>${state.outputMode === 'thermal' ? '4x6 Thermal Label' : 'Original A4'}</strong></p>
           </div>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
       `;
 
       for (const group of state.groupedPartners) {
+        const rows = group.skuBreakdown
+          .map(
+            (item, i) => `
+            <tr class="border-b border-slate-200">
+              <td class="py-1.5 px-3 text-slate-500 text-xs">${i + 1}</td>
+              <td class="py-1.5 px-3 font-mono font-semibold text-slate-900 text-xs">${escapeHtml(item.sku)}</td>
+              <td class="py-1.5 px-3 text-right font-bold text-slate-900 text-xs">${item.count}</td>
+              <td class="py-1.5 px-3 text-center text-slate-400 text-xs">[ &nbsp;&nbsp; ]</td>
+            </tr>`
+          )
+          .join('');
+
         html += `
           <div class="border border-slate-300 rounded-xl overflow-hidden break-inside-avoid">
-            <div class="bg-slate-900 text-white px-4 py-2.5 flex items-center justify-between">
-              <span class="font-bold text-sm">${escapeHtml(group.courierName)}</span>
-              <span class="text-xs font-semibold bg-white/15 px-2.5 py-0.5 rounded-full">${group.totalLabels} Labels &bull; ${group.uniqueSkus} SKUs</span>
+            <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-300 flex items-center justify-between">
+              <span class="font-extrabold text-slate-900 text-sm">COURIER: ${escapeHtml(group.courier.toUpperCase())}</span>
+              <span class="text-xs font-bold text-slate-700">${group.totalLabels} Labels &bull; ${group.uniqueSkus} Unique SKUs</span>
             </div>
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="bg-slate-100 border-b border-slate-300 text-slate-700">
-                  <th class="py-2 px-3 w-8">#</th>
-                  <th class="py-2 px-3">SKU (A–Z)</th>
-                  <th class="py-2 px-3 text-right">Qty</th>
-                  <th class="py-2 px-3 text-center w-14">Picked</th>
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase text-slate-600">
+                <tr>
+                  <th class="py-1.5 px-3 w-12">#</th>
+                  <th class="py-1.5 px-3">SKU Code (A–Z)</th>
+                  <th class="py-1.5 px-3 text-right w-24">Qty</th>
+                  <th class="py-1.5 px-3 text-center w-24">Picked</th>
                 </tr>
               </thead>
-              <tbody>
-                ${group.skuBreakdown
-                  .map(
-                    (row, i) => `
-                  <tr class="border-b border-slate-200 last:border-0">
-                    <td class="py-1.5 px-3 text-slate-500">${i + 1}</td>
-                    <td class="py-1.5 px-3 font-mono font-semibold text-slate-900 break-all">${escapeHtml(row.sku)}</td>
-                    <td class="py-1.5 px-3 text-right font-bold text-slate-900">${row.count}</td>
-                    <td class="py-1.5 px-3 text-center"><span class="inline-block w-4 h-4 border border-slate-400 rounded-xs"></span></td>
-                  </tr>
-                `
-                  )
-                  .join('')}
-              </tbody>
+              <tbody>${rows}</tbody>
             </table>
           </div>
         `;
       }
 
-      html += `</div>`;
-      dom.printManifestArea.innerHTML = html;
-    }
+      els.printManifestArea.innerHTML = html;
+      els.manifestModal.classList.remove('hidden');
+    });
+
+    els.btnCloseManifest.addEventListener('click', () => {
+      els.manifestModal.classList.add('hidden');
+    });
+
+    els.btnPrintManifest.addEventListener('click', () => {
+      window.print();
+    });
 
     // =========================================================================
-    // 6. DIRECT PDF PRINTING (WITH DUPLICATE-PRINT GUARD) & FILE DOWNLOADS
+    // 7. FILE UPLOAD & OPTION EVENT HANDLERS
     // =========================================================================
-    function handlePrintRequest(index) {
-      const group = state.groupedPartners[index];
-      if (!group) return;
-
-      const existing = state.printHistory[group.courierName];
-      if (existing && existing.count > 0) {
-        // Prevent accidental double printing with a clear inline confirmation modal
-        openDuplicatePrintGuardModal(index, group, existing);
-        return;
-      }
-
-      executeDirectPdfPrint(index);
-    }
-
-    function openDuplicatePrintGuardModal(index, group, existing) {
-      state.pendingReprintIdx = index;
-      let modal = document.getElementById('reprint-guard-modal');
-      if (!modal) {
-        modal = document.createElement('div');
-        modal.id = 'reprint-guard-modal';
-        modal.className = 'fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4';
-        modal.innerHTML = `
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full p-6 space-y-4">
-            <div class="flex items-start gap-3">
-              <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-base font-bold text-slate-900">Already Printed — Duplicate Guard</h3>
-                <p id="reprint-guard-text" class="text-xs text-slate-600 mt-1 leading-relaxed"></p>
-              </div>
-            </div>
-            <div class="flex items-center justify-end gap-2.5 pt-2">
-              <button type="button" id="btn-cancel-reprint" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">
-                Cancel (Do Not Reprint)
-              </button>
-              <button type="button" id="btn-confirm-reprint" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold cursor-pointer">
-                Print Again Anyway
-              </button>
-            </div>
-          </div>
-        `;
-        document.body.appendChild(modal);
-
-        document.getElementById('btn-cancel-reprint').addEventListener('click', () => {
-          modal.classList.add('hidden');
-          state.pendingReprintIdx = null;
-        });
-
-        document.getElementById('btn-confirm-reprint').addEventListener('click', () => {
-          modal.classList.add('hidden');
-          if (state.pendingReprintIdx !== null) {
-            const targetIdx = state.pendingReprintIdx;
-            state.pendingReprintIdx = null;
-            executeDirectPdfPrint(targetIdx);
-          }
-        });
-      }
-
-      document.getElementById('reprint-guard-text').innerHTML =
-        `<strong>${escapeHtml(group.courierName)}</strong> (${group.totalLabels} labels) was already sent to the printer <strong>${existing.count} time(s)</strong> (last at <strong>${escapeHtml(existing.lastPrintedAt)}</strong>). Do you really want to print it again?`;
-      modal.classList.remove('hidden');
-    }
-
-    function executeDirectPdfPrint(index) {
-      const group = state.groupedPartners[index];
-      if (!group) return;
-
-      const statusBadge = document.getElementById(`print-status-${index}`);
-      const printBtn = document.getElementById(`btn-print-single-${index}`);
-
-      // Show "Printing..." status immediately
-      if (statusBadge) {
-        statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200';
-        statusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-indigo-600 animate-ping"></span><span>Sending to Printer...</span>`;
-      }
-
-      const blob = new Blob([group.pdfBytes], { type: 'application/pdf' });
-      const blobUrl = URL.createObjectURL(blob);
-
-      // Remove any stale print iframe
-      const oldFrame = document.getElementById('hidden-pdf-print-frame');
-      if (oldFrame) oldFrame.remove();
-
-      const iframe = document.createElement('iframe');
-      iframe.id = 'hidden-pdf-print-frame';
-      iframe.style.position = 'fixed';
-      iframe.style.right = '0';
-      iframe.style.bottom = '0';
-      iframe.style.width = '0';
-      iframe.style.height = '0';
-      iframe.style.border = '0';
-      iframe.src = blobUrl;
-
-      iframe.onload = () => {
-        try {
-          iframe.contentWindow.focus();
-          iframe.contentWindow.print();
-        } catch (e) {
-          // Fallback: open in a clean tab if browser blocks iframe PDF print
-          const win = window.open(blobUrl, '_blank');
-          if (win) win.print();
-        }
-
-        // Update print status indicator & history
-        const nowTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
-        const prevCount = state.printHistory[group.courierName]?.count || 0;
-        const newCount = prevCount + 1;
-        state.printHistory[group.courierName] = {
-          count: newCount,
-          lastPrintedAt: nowTime
-        };
-
-        const cardEl = document.getElementById(`courier-card-${index}`);
-        if (cardEl) {
-          cardEl.classList.remove('border-slate-200');
-          cardEl.classList.add('border-emerald-300', 'ring-1', 'ring-emerald-100');
-        }
-
-        if (statusBadge) {
-          statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
-          statusBadge.innerHTML = `
-            <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            <span>Printed (${newCount}x) &bull; ${escapeHtml(nowTime)}</span>
-          `;
-        }
-
-        if (printBtn) {
-          printBtn.classList.remove('bg-slate-900', 'hover:bg-slate-800');
-          printBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
-          printBtn.querySelector('span').textContent = 'Printed';
-        }
-      };
-
-      document.body.appendChild(iframe);
-    }
-
-    function triggerBlobDownload(blob, filename) {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 10000);
-    }
-
-    function downloadPartnerPdf(index) {
-      const group = state.groupedPartners[index];
-      if (!group) return;
-      const blob = new Blob([group.pdfBytes], { type: 'application/pdf' });
-      triggerBlobDownload(blob, group.fileName);
-    }
-
-    async function downloadAllSeparately() {
-      for (let i = 0; i < state.groupedPartners.length; i++) {
-        downloadPartnerPdf(i);
-        // Slight stagger so browser allows multiple simultaneous downloads cleanly
-        await new Promise(r => setTimeout(r, 300));
-      }
-    }
-
-    async function downloadAllAsZip() {
-      if (state.groupedPartners.length === 0) return;
-
-      const btn = dom.btnDownloadZip;
-      const originalHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = `<span>Creating ZIP...</span>`;
-
-      try {
-        const zip = new JSZip();
-        for (const group of state.groupedPartners) {
-          zip.file(group.fileName, group.pdfBytes);
-        }
-
-        const zipBlob = await zip.generateAsync({ type: 'blob' });
-        const dateTag = new Date().toISOString().slice(0, 10);
-        triggerBlobDownload(zipBlob, `MEESHO_Courier_SKU_Sorted_${dateTag}.zip`);
-      } catch (err) {
-        showToast('error', 'ZIP Generation Failed', err.message || 'Unable to bundle PDFs into ZIP.');
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = originalHtml;
-      }
-    }
-
-    // =========================================================================
-    // 7. FILE INPUT, DRAG & DROP, AND OPTION CONTROLS
-    // =========================================================================
-    async function handleIncomingFileList(fileList) {
+    async function handleIncomingFiles(fileList) {
       const pdfFiles = Array.from(fileList).filter(
         f => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')
       );
 
       if (pdfFiles.length === 0) {
-        showToast('error', 'Invalid File Type', 'Please upload valid PDF (.pdf) files downloaded from Meesho Seller Panel.');
+        showToast('error', 'Invalid File Type', 'Please upload one or more PDF (.pdf) files.');
         return;
       }
 
       for (const file of pdfFiles) {
-        const arrayBuffer = await file.arrayBuffer();
-        state.files.push({
-          name: file.name,
-          arrayBuffer
-        });
+        const buffer = await file.arrayBuffer();
+        state.files.push({ name: file.name, arrayBuffer: buffer });
       }
 
-      updateSelectedFilesBar();
+      els.selectedFilesBar.classList.remove('hidden');
+      els.selectedFilesBar.classList.add('flex');
+      const namesPreview = state.files.map(f => f.name).join(', ');
+      els.selectedFilesLabel.textContent = `${state.files.length} PDF file(s) loaded: ${namesPreview}`;
+
       await processAllFiles();
     }
 
-    function updateSelectedFilesBar() {
-      if (state.files.length === 0) {
-        dom.selectedFilesBar.classList.add('hidden');
-        dom.selectedFilesBar.classList.remove('flex');
-        return;
-      }
-      dom.selectedFilesBar.classList.remove('hidden');
-      dom.selectedFilesBar.classList.add('flex');
-      const names = state.files.map(f => f.name).join(', ');
-      dom.selectedFilesLabel.textContent = `${state.files.length} PDF file(s) loaded: ${names}`;
-    }
+    els.dropZone.addEventListener('click', () => els.fileInput.click());
+    els.btnAddMore.addEventListener('click', () => els.fileInput.click());
 
-    // Drop zone interactions
-    dom.dropZone.addEventListener('click', () => dom.fileInput.click());
-    dom.btnAddMore.addEventListener('click', () => dom.fileInput.click());
-
-    dom.fileInput.addEventListener('change', e => {
+    els.fileInput.addEventListener('change', (e) => {
       if (e.target.files && e.target.files.length > 0) {
-        handleIncomingFileList(e.target.files);
-        dom.fileInput.value = '';
+        handleIncomingFiles(e.target.files);
+        e.target.value = '';
       }
     });
 
     ['dragenter', 'dragover'].forEach(evtName => {
-      dom.dropZone.addEventListener(evtName, e => {
+      els.dropZone.addEventListener(evtName, (e) => {
         e.preventDefault();
         e.stopPropagation();
-        dom.dropZone.classList.add('border-indigo-500', 'bg-indigo-50/50');
+        els.dropZone.classList.add('border-indigo-500', 'bg-indigo-50/50');
       });
     });
 
     ['dragleave', 'drop'].forEach(evtName => {
-      dom.dropZone.addEventListener(evtName, e => {
+      els.dropZone.addEventListener(evtName, (e) => {
         e.preventDefault();
         e.stopPropagation();
-        dom.dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/50');
+        els.dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/50');
       });
     });
 
-    dom.dropZone.addEventListener('drop', e => {
-      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-        handleIncomingFileList(e.dataTransfer.files);
+    els.dropZone.addEventListener('drop', (e) => {
+      if (e.dataTransfer && e.dataTransfer.files.length > 0) {
+        handleIncomingFiles(e.dataTransfer.files);
       }
     });
 
-    // Output Size Toggle (Original A4 vs 4x6 Thermal Crop)
-    document.querySelectorAll('.size-option-btn').forEach(btn => {
+    els.sizeOptionBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        const selectedMode = btn.getAttribute('data-mode');
-        if (selectedMode === state.outputMode) return;
+        const mode = btn.getAttribute('data-mode');
+        if (state.outputMode === mode) return;
+        state.outputMode = mode;
 
-        state.outputMode = selectedMode;
-        document.querySelectorAll('.size-option-btn').forEach(b => {
-          if (b.getAttribute('data-mode') === selectedMode) {
+        els.sizeOptionBtns.forEach(b => {
+          if (b.getAttribute('data-mode') === mode) {
             b.className = 'size-option-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-xs transition cursor-pointer';
           } else {
             b.className = 'size-option-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
           }
         });
 
-        // Automatically re-generate if files are already uploaded
-        if (state.files.length > 0) {
+        if (state.files.length > 0 && !state.isProcessing) {
           processAllFiles();
         }
       });
     });
 
-    // Optional ValmoPlus Separation Toggle
-    dom.chkSeparateValmoPlus.addEventListener('change', e => {
-      state.separateValmoPlus = e.target.checked;
-      if (state.files.length > 0) {
+    els.chkSeparateValmoPlus.addEventListener('change', () => {
+      state.separateValmoPlus = els.chkSeparateValmoPlus.checked;
+      if (state.files.length > 0 && !state.isProcessing) {
         processAllFiles();
       }
     });
 
-    // Bulk Download & Manifest Buttons
-    dom.btnDownloadZip.addEventListener('click', downloadAllAsZip);
-    dom.btnDownloadAllSeparate.addEventListener('click', downloadAllSeparately);
-
-    dom.btnOpenManifest.addEventListener('click', () => {
-      renderPickingManifest();
-      dom.manifestModal.classList.remove('hidden');
-    });
-
-    dom.btnCloseManifest.addEventListener('click', () => {
-      dom.manifestModal.classList.add('hidden');
-    });
-
-    dom.manifestModal.addEventListener('click', e => {
-      if (e.target === dom.manifestModal) {
-        dom.manifestModal.classList.add('hidden');
-      }
-    });
-
-    dom.btnPrintManifest.addEventListener('click', () => {
-      window.print();
-    });
-
-    // Reset button
-    dom.btnReset.addEventListener('click', () => {
+    els.btnReset.addEventListener('click', () => {
       state.files = [];
       state.groupedPartners = [];
       state.duplicatesRemoved = 0;
       state.printHistory = {};
-      updateSelectedFilesBar();
-      dom.resultsSection.classList.add('hidden');
-      dom.btnReset.classList.add('hidden');
+      els.selectedFilesBar.classList.add('hidden');
+      els.resultsSection.classList.add('hidden');
+      els.btnReset.classList.add('hidden');
       hideToast();
     });
-
-    // =========================================================================
-    // 8. TOAST / NOTIFICATION & SECURITY HELPERS
-    // =========================================================================
-    function showToast(type, title, message) {
-      dom.toastContainer.classList.remove(
-        'hidden',
-        'bg-emerald-50', 'border-emerald-200', 'text-emerald-900',
-        'bg-rose-50', 'border-rose-200', 'text-rose-900'
-      );
-
-      if (type === 'error') {
-        dom.toastContainer.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-900');
-        dom.toastIcon.innerHTML = `<svg class="w-5 h-5 text-rose-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
-      } else {
-        dom.toastContainer.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
-        dom.toastIcon.innerHTML = `<svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
-      }
-
-      dom.toastTitle.textContent = title;
-      dom.toastMessage.textContent = message;
-    }
-
-    function hideToast() {
-      dom.toastContainer.classList.add('hidden');
-    }
-
-    dom.toastClose.addEventListener('click', hideToast);
 
     function escapeHtml(str) {
       return String(str)
@@ -1543,6 +1412,180 @@
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
     }
+
+    // =========================================================================
+    // 8. ANTI-SHARE DEVICE FINGERPRINT & CRYPTOGRAPHIC LICENSE KEY SYSTEM
+    // =========================================================================
+    async function sha256Hex(message) {
+      const msgBuffer = new TextEncoder().encode(message);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+    }
+
+    async function computeDeviceId() {
+      const fingerprintParts = [
+        navigator.userAgent || '',
+        navigator.language || '',
+        navigator.platform || '',
+        String(navigator.hardwareConcurrency || ''),
+        `${screen.width}x${screen.height}x${screen.colorDepth}`,
+        Intl.DateTimeFormat().resolvedOptions().timeZone || ''
+      ].join('|');
+
+      const fullHash = await sha256Hex(fingerprintParts);
+      return `DEV-${fullHash.slice(0, 4)}-${fullHash.slice(4, 8)}`;
+    }
+
+    async function generateSignedKey(secret, deviceId, expiryYyyymmdd) {
+      const cleanDev = deviceId.trim().toUpperCase();
+      const cleanExp = String(expiryYyyymmdd).trim();
+      const sigHash = await sha256Hex(`${secret.trim()}::${cleanDev}::${cleanExp}`);
+      const sig = sigHash.slice(0, 12);
+      return `MSH-${cleanExp}-${sig.slice(0, 4)}-${sig.slice(4, 8)}-${sig.slice(8, 12)}`;
+    }
+
+    async function verifyLicenseKey(rawKey, deviceId) {
+      const normalized = rawKey.trim().toUpperCase();
+      const match = normalized.match(/^MSH-(\d{8})-([A-F0-9]{4})-([A-F0-9]{4})-([A-F0-9]{4})$/);
+      if (!match) {
+        return { valid: false, reason: 'Invalid key format. Expected MSH-YYYYMMDD-XXXX-XXXX-XXXX.' };
+      }
+
+      const expiryStr = match[1];
+      const expectedKey = await generateSignedKey(MASTER_SELLER_SECRET, deviceId, expiryStr);
+      if (normalized !== expectedKey) {
+        return {
+          valid: false,
+          reason: 'This License Key is invalid or belongs to a different Device ID.'
+        };
+      }
+
+      const yyyy = Number(expiryStr.slice(0, 4));
+      const mm = Number(expiryStr.slice(4, 6)) - 1;
+      const dd = Number(expiryStr.slice(6, 8));
+      const expiryDate = new Date(yyyy, mm, dd, 23, 59, 59);
+      if (new Date() > expiryDate) {
+        return {
+          valid: false,
+          reason: `This License Key expired on ${expiryStr.slice(6, 8)}/${expiryStr.slice(4, 6)}/${expiryStr.slice(0, 4)}. Please renew.`
+        };
+      }
+
+      return {
+        valid: true,
+        expiryFormatted: `${expiryStr.slice(6, 8)}/${expiryStr.slice(4, 6)}/${expiryStr.slice(0, 4)}`
+      };
+    }
+
+    function copyTextSafely(text, btnEl, defaultLabel) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      if (btnEl) {
+        btnEl.textContent = 'Copied!';
+        setTimeout(() => { btnEl.textContent = defaultLabel; }, 1500);
+      }
+    }
+
+    async function initLicenseGate() {
+      state.deviceId = await computeDeviceId();
+      const devDisplay = document.getElementById('display-device-id');
+      if (devDisplay) devDisplay.textContent = state.deviceId;
+
+      const gateModal = document.getElementById('license-gate-modal');
+      const keyInput = document.getElementById('input-license-key');
+      const errMsg = document.getElementById('license-error-msg');
+      const statusText = document.getElementById('license-status-text');
+
+      try {
+        const savedKey = window.localStorage.getItem('meesho_sorter_license_key');
+        if (savedKey) {
+          const check = await verifyLicenseKey(savedKey, state.deviceId);
+          if (check.valid) {
+            state.licenseMode = 'licensed';
+            state.licenseExpiry = check.expiryFormatted;
+            gateModal.classList.add('hidden');
+            if (statusText) statusText.textContent = `Active till ${check.expiryFormatted}`;
+          }
+        }
+      } catch (e) {}
+
+      document.getElementById('btn-copy-device-id').addEventListener('click', (e) => {
+        copyTextSafely(state.deviceId, e.currentTarget, 'Copy ID');
+      });
+
+      document.getElementById('btn-activate-license').addEventListener('click', async () => {
+        errMsg.classList.add('hidden');
+        const check = await verifyLicenseKey(keyInput.value, state.deviceId);
+        if (!check.valid) {
+          errMsg.textContent = check.reason;
+          errMsg.classList.remove('hidden');
+          return;
+        }
+        state.licenseMode = 'licensed';
+        state.licenseExpiry = check.expiryFormatted;
+        try {
+          window.localStorage.setItem('meesho_sorter_license_key', keyInput.value.trim().toUpperCase());
+        } catch (e) {}
+        gateModal.classList.add('hidden');
+        if (statusText) statusText.textContent = `Active till ${check.expiryFormatted}`;
+        showToast('success', 'License Activated!', `Full unlimited access unlocked for this device until ${check.expiryFormatted}.`);
+      });
+
+      document.getElementById('btn-demo-trial').addEventListener('click', () => {
+        state.licenseMode = 'demo';
+        gateModal.classList.add('hidden');
+        if (statusText) statusText.textContent = 'Free Demo (Max 15 Labels)';
+        showToast('success', 'Free Demo Mode Enabled', 'You can test up to 15 labels per batch. Activate a License Key for unlimited labels.');
+      });
+
+      // Seller Admin Key Generator Modal Handlers
+      const adminModal = document.getElementById('admin-keygen-modal');
+      const openAdmin = () => adminModal.classList.remove('hidden');
+      document.getElementById('btn-admin-keygen').addEventListener('click', openAdmin);
+      document.getElementById('btn-gate-open-admin').addEventListener('click', openAdmin);
+      document.getElementById('btn-close-admin').addEventListener('click', () => adminModal.classList.add('hidden'));
+
+      document.getElementById('btn-fill-my-device').addEventListener('click', () => {
+        document.getElementById('admin-target-device').value = state.deviceId;
+      });
+
+      document.getElementById('btn-generate-customer-key').addEventListener('click', async () => {
+        const secret = document.getElementById('admin-master-secret').value.trim();
+        const targetDev = document.getElementById('admin-target-device').value.trim().toUpperCase();
+        const days = Number(document.getElementById('admin-plan-days').value || 365);
+
+        if (secret !== MASTER_SELLER_SECRET) {
+          showToast('error', 'Wrong Master Secret PIN', 'Please enter the exact MASTER_SELLER_SECRET set in your code.');
+          return;
+        }
+        if (!/^DEV-[A-F0-9]{4}-[A-F0-9]{4}$/.test(targetDev)) {
+          showToast('error', 'Invalid Device ID', 'Customer Device ID must look like DEV-XXXX-XXXX.');
+          return;
+        }
+
+        const expDate = new Date();
+        expDate.setDate(expDate.getDate() + days);
+        const yyyy = expDate.getFullYear();
+        const mm = String(expDate.getMonth() + 1).padStart(2, '0');
+        const dd = String(expDate.getDate()).padStart(2, '0');
+
+        const generatedKey = await generateSignedKey(secret, targetDev, `${yyyy}${mm}${dd}`);
+        document.getElementById('generated-key-output').textContent = generatedKey;
+        document.getElementById('generated-key-box').classList.remove('hidden');
+      });
+
+      document.getElementById('btn-copy-generated-key').addEventListener('click', (e) => {
+        const keyTxt = document.getElementById('generated-key-output').textContent;
+        copyTextSafely(keyTxt, e.currentTarget, 'Copy Key');
+      });
+    }
+
+    initLicenseGate();
   </script>
 </body>
 </html>
