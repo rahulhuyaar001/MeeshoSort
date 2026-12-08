@@ -459,7 +459,7 @@
 
     // PUBLIC VERIFICATION KEY ONLY (100% Safe on Public GitHub — Cannot generate keys!)
     // Replace this object with the Public Key copied from your private seller-admin-keygen.html
-    const SELLER_PUBLIC_KEY_JWK = {"kty":"EC","crv":"P-256","x":"REPLACE_WITH_YOUR_PUBLIC_KEY_X","y":"REPLACE_WITH_YOUR_PUBLIC_KEY_Y","ext":true};
+    const SELLER_PUBLIC_KEY_JWK = {"crv":"P-256","ext":true,"key_ops":["verify"],"kty":"EC","x":"Zb3IAr54ZI3HP0DrmytaMleG4qo8bx2WDJZxHOoafg4","y":"fWiykU4YSnN5gytq0bmd4FF_hdTWz5Wpfm4poN58Mgs"};
 
     const COURIER_META = {
       'Valmo':       { badgeBg: 'bg-purple-50',  badgeText: 'text-purple-700',  badgeBorder: 'border-purple-200', dot: 'bg-purple-600',  priority: 1 },
