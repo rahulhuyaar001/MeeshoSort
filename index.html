@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Meesho 2-Step Shipping Label Sorter — Courier & SKU Organizer</title>
+  <title>Meesho 2-Step Shipping Label Sorter — Courier, SKU &amp; Fake Order Detector</title>
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -66,28 +66,37 @@
 
   <!-- Top Navigation Header -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
         <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-sm shadow-indigo-200 shrink-0">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
           </svg>
         </div>
-        <div>
+        <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">Meesho 2-Step Label Sorter Pro</h1>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <h1 class="text-sm sm:text-lg font-bold text-slate-900 tracking-tight truncate">Meesho 2-Step Label Sorter Pro</h1>
+            <span class="hidden lg:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
               100% Local &amp; Private
             </span>
           </div>
-          <p class="text-xs text-slate-500">Top-Right Courier Split &bull; A–Z SKU Sort &bull; Multi-Qty Alert &bull; 4-in-1 A4 &bull; Scanner Verify</p>
+          <p class="text-[11px] sm:text-xs text-slate-500 truncate">Courier Split &bull; A–Z SKU Sort &bull; Fake Order Detector &bull; 4-in-1 A4 &bull; Scanner Verify</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-3">
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <!-- NEW: Fake Order Detector Button -->
+        <button id="btn-open-fraud" type="button" class="relative inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl transition cursor-pointer" title="Detect Fake Orders, Same Name/Address & Uneven Orders">
+          <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+          </svg>
+          <span class="hidden md:inline">Fake Detector</span>
+          <span id="header-fraud-badge" class="hidden inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold tabular-nums">0</span>
+        </button>
+
         <button id="btn-open-scanner" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-xl transition cursor-pointer" title="Scan AWB Barcode to verify courier & prevent wrong handover">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 00-1 1v2a1 1 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
           </svg>
           <span class="hidden md:inline">Barcode Verify</span>
         </button>
@@ -117,7 +126,7 @@
           <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
-          <span>New Upload</span>
+          <span class="hidden sm:inline">New Upload</span>
         </button>
       </div>
     </div>
@@ -136,16 +145,16 @@
         </div>
       </div>
       <div class="flex items-center gap-3">
-        <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0">2</span>
+        <span class="w-7 h-7 rounded-lg bg-rose-100 text-rose-700 font-bold text-xs flex items-center justify-center shrink-0">2</span>
         <div>
-          <p class="text-xs font-semibold text-slate-900">Top-Right Courier Split</p>
-          <p class="text-[11px] text-slate-500">Valmo, Shadowfax, Delhivery, XpressBees...</p>
+          <p class="text-xs font-semibold text-slate-900">Fake &amp; Uneven Order Scan</p>
+          <p class="text-[11px] text-slate-500">Flags same name/address, bulk qty &amp; high-risk COD</p>
         </div>
       </div>
       <div class="flex items-center gap-3">
         <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0">3</span>
         <div>
-          <p class="text-xs font-semibold text-slate-900">SKU A–Z Sort &amp; Safe Print</p>
+          <p class="text-xs font-semibold text-slate-900">Courier Split &amp; SKU A–Z Print</p>
           <p class="text-[11px] text-slate-500">1-click Print + Printed status tracking</p>
         </div>
       </div>
@@ -222,6 +231,7 @@
         <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11px] text-slate-500">
           <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Supports Multiple PDFs</span>
           <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Zero Duplicate Labels</span>
+          <span class="px-2.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 font-semibold">Auto Fake Order Detection</span>
           <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Handles 500+ Pages Fast</span>
         </div>
       </div>
@@ -252,7 +262,7 @@
           </div>
           <div>
             <h3 id="progress-title" class="text-sm font-bold text-slate-900">Analyzing Shipping Labels...</h3>
-            <p id="progress-subtitle" class="text-xs text-slate-500">Reading top-right courier header &amp; SKU details</p>
+            <p id="progress-subtitle" class="text-xs text-slate-500">Reading courier header, SKU, customer name &amp; address</p>
           </div>
         </div>
         <span id="progress-percent" class="text-sm font-extrabold text-indigo-600 tabular-nums">0%</span>
@@ -282,9 +292,30 @@
 
     <!-- Results Dashboard -->
     <section id="results-section" class="hidden space-y-6">
+      <!-- NEW: Inline Fake / Uneven Order Alert Strip (Auto-shown when risk detected) -->
+      <div id="fraud-alert-banner" class="hidden rounded-2xl border-2 border-rose-300 bg-rose-50/90 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+            </svg>
+          </div>
+          <div>
+            <h3 id="fraud-banner-title" class="text-sm sm:text-base font-extrabold text-rose-900">Fake / Suspicious Orders Detected!</h3>
+            <p id="fraud-banner-subtitle" class="text-xs text-rose-800 mt-0.5 leading-relaxed"></p>
+          </div>
+        </div>
+        <button id="btn-view-fraud-report" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer shrink-0">
+          <span>Inspect Flagged Orders</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
       <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          <div class="grid grid-cols-2 sm:grid-cols-6 gap-3 flex-1">
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 flex-1">
             <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
               <p class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Unique Orders</p>
               <p id="stat-total-labels" class="text-xl font-extrabold text-slate-900 mt-1 tabular-nums">0</p>
@@ -309,6 +340,10 @@
               <p class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Dupes Blocked</p>
               <p id="stat-duplicates-removed" class="text-xl font-extrabold text-rose-600 mt-1 tabular-nums">0</p>
             </div>
+            <button type="button" id="stat-fraud-card" class="text-left bg-rose-50/90 hover:bg-rose-100/90 rounded-xl p-3 border border-rose-200 transition cursor-pointer">
+              <p class="text-[10px] font-bold text-rose-800 uppercase tracking-wider">Fake / Risk</p>
+              <p id="stat-fraud-count" class="text-xl font-extrabold text-rose-600 mt-1 tabular-nums">0</p>
+            </button>
           </div>
           <span id="stat-output-mode" class="hidden">Original A4</span>
 
@@ -348,6 +383,142 @@
 
   </main>
 
+  <!-- NEW: Fake / Suspicious & Uneven Order Detector Modal -->
+  <div id="fraud-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-rose-200 shadow-2xl max-w-6xl w-full max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-rose-100 flex flex-wrap items-center justify-between gap-3 bg-rose-50/70 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Fake &amp; Uneven Order Detector</h3>
+            <p class="text-xs text-slate-600">Detects same name &amp; address duplicates, same address / different name, uneven quantities, high-value COD &amp; suspicious addresses.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-export-fraud-csv" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Export CSV</span>
+          </button>
+          <button id="btn-close-fraud" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/70 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 flex-1 overflow-y-auto space-y-5 text-xs">
+        <!-- Summary KPI Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+          <div class="bg-rose-50 border border-rose-200 rounded-xl p-3.5">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-rose-800">Total Flagged</p>
+            <p id="fraud-kpi-total" class="text-xl font-extrabold text-rose-700 mt-1 tabular-nums">0</p>
+          </div>
+          <div class="bg-orange-50 border border-orange-200 rounded-xl p-3.5">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-orange-800">Same Name &amp; Addr</p>
+            <p id="fraud-kpi-same-both" class="text-xl font-extrabold text-orange-700 mt-1 tabular-nums">0</p>
+          </div>
+          <div class="bg-fuchsia-50 border border-fuchsia-200 rounded-xl p-3.5">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-fuchsia-800">Same Addr / Diff Name</p>
+            <p id="fraud-kpi-same-addr" class="text-xl font-extrabold text-fuchsia-700 mt-1 tabular-nums">0</p>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-amber-800">Uneven Qty / Value</p>
+            <p id="fraud-kpi-uneven" class="text-xl font-extrabold text-amber-700 mt-1 tabular-nums">0</p>
+          </div>
+          <div class="bg-slate-900 text-white rounded-xl p-3.5 col-span-2 sm:col-span-1">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-rose-300">COD Risk Value</p>
+            <p id="fraud-kpi-cod-risk" class="text-lg font-extrabold text-white mt-1 tabular-nums">₹0</p>
+          </div>
+        </div>
+
+        <!-- Detection Sensitivity Settings & Search -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="inline-flex items-center gap-2 font-semibold text-slate-700">
+              <span>Uneven Qty Alert ≥</span>
+              <select id="fraud-qty-threshold" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-900 focus:ring-2 focus:ring-rose-500">
+                <option value="2">2 pcs</option>
+                <option value="3" selected>3 pcs</option>
+                <option value="4">4 pcs</option>
+                <option value="5">5 pcs</option>
+                <option value="10">10 pcs</option>
+              </select>
+            </label>
+
+            <label class="inline-flex items-center gap-2 font-semibold text-slate-700">
+              <span>High COD Value ≥</span>
+              <select id="fraud-cod-threshold" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-900 focus:ring-2 focus:ring-rose-500">
+                <option value="1000">₹1,000</option>
+                <option value="1500" selected>₹1,500</option>
+                <option value="2000">₹2,000</option>
+                <option value="3000">₹3,000</option>
+                <option value="5000">₹5,000</option>
+              </select>
+            </label>
+
+            <label class="inline-flex items-center gap-1.5 font-semibold text-slate-700 cursor-pointer select-none">
+              <input id="fraud-chk-same-name-pin" type="checkbox" checked class="w-4 h-4 rounded border-slate-300 text-rose-600 focus:ring-rose-500" />
+              <span>Flag Same Name + Pincode</span>
+            </label>
+          </div>
+
+          <input id="fraud-search-input" type="text" placeholder="Search name, address, pincode, AWB..." class="w-full sm:w-64 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-rose-500" />
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5" id="fraud-filter-tabs">
+            <button type="button" data-fraud-tab="ALL" class="fraud-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white cursor-pointer">All Flagged</button>
+            <button type="button" data-fraud-tab="SAME_NAME_ADDR" class="fraud-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Same Name &amp; Address</button>
+            <button type="button" data-fraud-tab="SAME_ADDR_DIFF_NAME" class="fraud-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Same Addr / Diff Name</button>
+            <button type="button" data-fraud-tab="SAME_NAME_PIN" class="fraud-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Same Name &amp; Pincode</button>
+            <button type="button" data-fraud-tab="UNEVEN" class="fraud-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Uneven Qty / Value</button>
+            <button type="button" data-fraud-tab="SUSPICIOUS_ADDR" class="fraud-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Suspicious Address</button>
+          </div>
+          <span id="fraud-batch-stats-note" class="text-[11px] text-slate-500"></span>
+        </div>
+
+        <!-- Duplicate / Same Name & Address Cluster View -->
+        <div id="fraud-groups-container" class="space-y-3"></div>
+
+        <!-- Flagged Orders Detailed Table -->
+        <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white">
+          <div class="bg-slate-50 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
+            <h4 class="font-extrabold text-slate-900 text-xs uppercase tracking-wider">Detailed Flagged Orders List</h4>
+            <span id="fraud-table-count" class="text-[11px] font-semibold text-slate-500">0 orders</span>
+          </div>
+          <div class="max-h-96 overflow-auto">
+            <table class="w-full text-left border-collapse min-w-[820px]">
+              <thead class="bg-slate-100 sticky top-0 z-10 border-b border-slate-200 text-[10px] uppercase tracking-wider text-slate-600">
+                <tr>
+                  <th class="py-2.5 px-3">Risk</th>
+                  <th class="py-2.5 px-3">Customer Name &amp; Address</th>
+                  <th class="py-2.5 px-3">AWB / Order No.</th>
+                  <th class="py-2.5 px-3">Courier / SKU</th>
+                  <th class="py-2.5 px-3 text-center">Qty</th>
+                  <th class="py-2.5 px-3 text-right">Amount / Mode</th>
+                  <th class="py-2.5 px-3">Detection Reasons</th>
+                </tr>
+              </thead>
+              <tbody id="fraud-table-tbody" class="divide-y divide-slate-100 text-[11px]">
+                <tr>
+                  <td colspan="7" class="py-8 text-center text-slate-400">Upload a Meesho PDF to automatically run the Fake &amp; Uneven Order Detector.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Double-Print Prevention Confirmation Modal -->
   <div id="reprint-confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl border border-amber-200 shadow-2xl max-w-md w-full p-6 space-y-4">
@@ -379,7 +550,7 @@
       <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-indigo-50/40 shrink-0">
         <div>
           <h3 class="text-base font-extrabold text-slate-900">Live Barcode / AWB Dispatch Verifier</h3>
-          <p class="text-xs text-slate-500">Scan packet barcode — matching AWB automatically ticks (✅) in the live list below</p>
+          <p class="text-xs text-slate-500">Scan packet barcode — matching AWB automatically ticks (✅) &amp; warns if flagged as Fake/Risk</p>
         </div>
         <button id="btn-close-scanner" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/60 cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -618,6 +789,21 @@
       separateValmoPlus: false,
       groupedPartners: [],
       allExtractedRecords: [],
+      fraudReport: {
+        flaggedOrders: [],
+        flaggedByScanId: new Map(),
+        sameNameAddrGroups: [],
+        sameAddrDiffNameGroups: [],
+        sameNamePinGroups: [],
+        avgAmount: 0,
+        medianAmount: 0,
+        codRiskValue: 0,
+      },
+      fraudActiveTab: 'ALL',
+      fraudSearchQuery: '',
+      fraudQtyThreshold: 3,
+      fraudCodThreshold: 1500,
+      fraudCheckSameNamePin: true,
       scannedHandovers: new Set(),
       scannerCourierFilter: 'ALL',
       scannerStatusFilter: 'ALL',
@@ -632,7 +818,7 @@
       licenseExpiryMs: 0,
     };
 
-    // PUBLIC VERIFICATION KEY (Matches the Admin Key Generator below)
+    // PUBLIC VERIFICATION KEY (Matches the Admin Key Generator)
     const SELLER_PUBLIC_KEY_JWK = {"crv":"P-256","ext":true,"key_ops":["verify"],"kty":"EC","x":"ZkGJX24NIawkWhsLxJ3RCw91793xzfgqIuUCMsBKaGM","y":"qVqz-YBWb9DXEiFWOsMU9jCiAYCkFa0i0lgfcy7W5rA"};
 
     // =========================================================================
@@ -668,6 +854,8 @@
       statMultiQty: document.getElementById('stat-multi-qty'),
       statPrepaidCod: document.getElementById('stat-prepaid-cod'),
       statDuplicatesRemoved: document.getElementById('stat-duplicates-removed'),
+      statFraudCard: document.getElementById('stat-fraud-card'),
+      statFraudCount: document.getElementById('stat-fraud-count'),
       statOutputMode: document.getElementById('stat-output-mode'),
       courierCardsGrid: document.getElementById('courier-cards-grid'),
       btnDownloadZip: document.getElementById('btn-download-zip'),
@@ -706,6 +894,30 @@
       salesTabBatch: document.getElementById('sales-tab-batch'),
       salesTabToday: document.getElementById('sales-tab-today'),
       salesDashboardBody: document.getElementById('sales-dashboard-body'),
+      // Fraud Detector elements
+      btnOpenFraud: document.getElementById('btn-open-fraud'),
+      headerFraudBadge: document.getElementById('header-fraud-badge'),
+      fraudAlertBanner: document.getElementById('fraud-alert-banner'),
+      fraudBannerTitle: document.getElementById('fraud-banner-title'),
+      fraudBannerSubtitle: document.getElementById('fraud-banner-subtitle'),
+      btnViewFraudReport: document.getElementById('btn-view-fraud-report'),
+      fraudModal: document.getElementById('fraud-modal'),
+      btnCloseFraud: document.getElementById('btn-close-fraud'),
+      btnExportFraudCsv: document.getElementById('btn-export-fraud-csv'),
+      fraudKpiTotal: document.getElementById('fraud-kpi-total'),
+      fraudKpiSameBoth: document.getElementById('fraud-kpi-same-both'),
+      fraudKpiSameAddr: document.getElementById('fraud-kpi-same-addr'),
+      fraudKpiUneven: document.getElementById('fraud-kpi-uneven'),
+      fraudKpiCodRisk: document.getElementById('fraud-kpi-cod-risk'),
+      fraudQtyThreshold: document.getElementById('fraud-qty-threshold'),
+      fraudCodThreshold: document.getElementById('fraud-cod-threshold'),
+      fraudChkSameNamePin: document.getElementById('fraud-chk-same-name-pin'),
+      fraudSearchInput: document.getElementById('fraud-search-input'),
+      fraudTabBtns: document.querySelectorAll('.fraud-tab-btn'),
+      fraudBatchStatsNote: document.getElementById('fraud-batch-stats-note'),
+      fraudGroupsContainer: document.getElementById('fraud-groups-container'),
+      fraudTableCount: document.getElementById('fraud-table-count'),
+      fraudTableTbody: document.getElementById('fraud-table-tbody'),
     };
 
     function showToast(type, title, message) {
@@ -735,7 +947,7 @@
     }
 
     // =========================================================================
-    // 3. COURIER STYLING & EXTRACTION ENGINE
+    // 3. COURIER STYLING & EXTRACTION ENGINE (INCLUDING CUSTOMER NAME/ADDRESS)
     // =========================================================================
     const COURIER_STYLES = {
       Valmo:       { priority: 1, badgeBg: 'bg-purple-50',  badgeText: 'text-purple-700',  badgeBorder: 'border-purple-200',  dot: 'bg-purple-600' },
@@ -790,6 +1002,131 @@
         .filter(tok => tok && !/^[A-Z0-9]{2,5}[-_/][A-Z0-9]+$/i.test(tok) && !/^\d+$/.test(tok));
       const fallbackName = tokens.slice(0, 2).join('').replace(/[^a-zA-Z0-9]/g, '');
       return fallbackName || 'UnknownPartner';
+    }
+
+    function normalizeCustomerName(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/\b(mr|mrs|ms|miss|shri|smt|dr|md|mohd)\b\.?/g, ' ')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function normalizeCustomerAddress(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/\b(house|h\s*no|flat|floor|plot|room|near|opp|opposite|behind|beside|road|rd|street|st|lane|gali|nagar|colony|sector|sec|district|dist|post|po|village|vill|taluka|tehsil|india|pin|pincode|state)\b/g, ' ')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function groupItemsIntoLines(lineItems) {
+      const sorted = [...lineItems].sort((a, b) => (Math.abs(b.y - a.y) > 4 ? b.y - a.y : a.x - b.x));
+      const lines = [];
+      for (const it of sorted) {
+        const lastLine = lines[lines.length - 1];
+        if (!lastLine || Math.abs(lastLine.y - it.y) > 5) {
+          lines.push({ y: it.y, items: [it] });
+        } else {
+          lastLine.items.push(it);
+        }
+      }
+      return lines.map(l =>
+        l.items.sort((a, b) => a.x - b.x).map(i => i.str).join(' ').replace(/\s+/g, ' ').trim()
+      ).filter(Boolean);
+    }
+
+    function extractCustomerDetails(items, w, h) {
+      let customerName = '';
+      let customerAddress = '';
+      let pincode = '';
+
+      // Primary: Top-left "Customer Address" block on Meesho shipping label
+      const custHeader = items.find(
+        it => /Customer\s*Address/i.test(it.str) && it.x < w * 0.45 && it.y >= h * 0.55
+      );
+
+      if (custHeader) {
+        const returnHeader = items.find(
+          it => /If\s*undelivered|return\s*to/i.test(it.str) && it.x < w * 0.45 && it.y < custHeader.y
+        );
+        const prodHeader = items.find(
+          it => /Product\s*Details/i.test(it.str) && it.y < custHeader.y && it.y >= h * 0.50
+        );
+        const stopY = Math.max(
+          returnHeader ? returnHeader.y + 4 : 0,
+          prodHeader ? prodHeader.y + 6 : 0,
+          custHeader.y - 145
+        );
+
+        const blockItems = items.filter(
+          it =>
+            it.x < w * 0.44 &&
+            it.y < custHeader.y - 2 &&
+            it.y > stopY &&
+            !/^Customer\s*Address$/i.test(it.str)
+        );
+
+        const lines = groupItemsIntoLines(blockItems);
+        if (lines.length > 0) {
+          customerName = lines[0].replace(/^(To|Name)\s*[:\-]\s*/i, '').trim();
+          customerAddress = lines.slice(1).join(', ').trim();
+          if (!customerAddress && lines[0].includes(',')) {
+            const parts = lines[0].split(',');
+            customerName = parts[0].trim();
+            customerAddress = parts.slice(1).join(',').trim();
+          }
+        }
+      }
+
+      // Fallback: Tax Invoice "BILL TO / SHIP TO" block in bottom half
+      if (!customerName || !customerAddress) {
+        const shipHeader = items.find(
+          it => /BILL\s*TO|SHIP\s*TO/i.test(it.str) && it.y < h * 0.52
+        );
+        if (shipHeader) {
+          const invoiceItems = items.filter(
+            it =>
+              it.x >= shipHeader.x - 10 &&
+              it.x < w * 0.55 &&
+              it.y < shipHeader.y - 2 &&
+              it.y > shipHeader.y - 110 &&
+              !/Place\s*of\s*Supply|Original\s*For\s*Recipient/i.test(it.str)
+          );
+          const invLines = groupItemsIntoLines(invoiceItems);
+          if (invLines.length > 0) {
+            if (!customerName) customerName = invLines[0].trim();
+            if (!customerAddress) customerAddress = invLines.slice(1).join(', ').trim();
+          }
+        }
+      }
+
+      // Extract 6-digit Indian pincode
+      const combinedAddr = `${customerName} ${customerAddress}`;
+      const pinMatch = combinedAddr.match(/\b([1-9]\d{5})\b/);
+      if (pinMatch) {
+        pincode = pinMatch[1];
+      }
+
+      // Clean unwanted noise from customer name/address
+      customerAddress = customerAddress
+        .replace(/\bIf\s*undelivered.*$/i, '')
+        .replace(/\bPrepaid:.*$/i, '')
+        .replace(/\bCOD:.*$/i, '')
+        .replace(/\s+,/g, ',')
+        .replace(/,+/g, ',')
+        .replace(/^,\s*|,\s*$/g, '')
+        .trim();
+
+      return {
+        customerName: customerName || 'Unknown Customer',
+        customerAddress: customerAddress || '',
+        pincode,
+        normName: normalizeCustomerName(customerName),
+        normAddress: normalizeCustomerAddress(customerAddress),
+      };
     }
 
     function extractLabelMetadata(textContent, viewport, separateValmoPlus) {
@@ -885,8 +1222,499 @@
         if (fallbackTotalMatch) totalAmount = parseFloat(fallbackTotalMatch[1].replace(/,/g, '')) || 0;
       }
 
-      return { courier, sku, uniqueOrderKey, orderNo, awbCode, paymentType, qty, totalAmount };
+      // Extract Customer Name, Address & Pincode for Fake Order Detection
+      const customer = extractCustomerDetails(items, w, h);
+
+      return {
+        courier,
+        sku,
+        uniqueOrderKey,
+        orderNo,
+        awbCode,
+        paymentType,
+        qty,
+        totalAmount,
+        customerName: customer.customerName,
+        customerAddress: customer.customerAddress,
+        pincode: customer.pincode,
+        normName: customer.normName,
+        normAddress: customer.normAddress,
+      };
     }
+
+    // =========================================================================
+    // 3B. FAKE ORDER, SAME NAME/ADDRESS & UNEVEN ORDER DETECTOR ENGINE
+    // =========================================================================
+    function analyzeFakeAndUnevenOrders(records) {
+      const qtyLimit = Math.max(2, Number(state.fraudQtyThreshold) || 3);
+      const codLimit = Math.max(500, Number(state.fraudCodThreshold) || 1500);
+      const checkNamePin = Boolean(state.fraudCheckSameNamePin);
+
+      const amounts = records.map(r => r.totalAmount || 0).filter(a => a > 0).sort((a, b) => a - b);
+      const avgAmount = amounts.length ? amounts.reduce((s, v) => s + v, 0) / amounts.length : 0;
+      const medianAmount = amounts.length
+        ? (amounts.length % 2 === 1
+            ? amounts[Math.floor(amounts.length / 2)]
+            : (amounts[amounts.length / 2 - 1] + amounts[amounts.length / 2]) / 2)
+        : 0;
+
+      // Grouping maps
+      const nameAddrMap = new Map();
+      const addrOnlyMap = new Map();
+      const namePinMap = new Map();
+
+      for (const r of records) {
+        const hasName = r.normName && r.normName.length >= 2 && r.customerName !== 'Unknown Customer';
+        const hasAddr = r.normAddress && r.normAddress.length >= 10;
+
+        if (hasName && hasAddr) {
+          const key = `${r.normName}||${r.normAddress.slice(0, 60)}`;
+          if (!nameAddrMap.has(key)) nameAddrMap.set(key, []);
+          nameAddrMap.get(key).push(r);
+        }
+
+        if (hasAddr) {
+          const aKey = r.normAddress.slice(0, 60);
+          if (!addrOnlyMap.has(aKey)) addrOnlyMap.set(aKey, []);
+          addrOnlyMap.get(aKey).push(r);
+        }
+
+        if (hasName && r.pincode) {
+          const npKey = `${r.normName}||${r.pincode}`;
+          if (!namePinMap.has(npKey)) namePinMap.set(npKey, []);
+          namePinMap.get(npKey).push(r);
+        }
+      }
+
+      const sameNameAddrGroups = [];
+      const sameNameAddrIds = new Map();
+      for (const [, list] of nameAddrMap.entries()) {
+        if (list.length >= 2) {
+          const totalQty = list.reduce((s, x) => s + x.qty, 0);
+          const totalAmt = list.reduce((s, x) => s + (x.totalAmount || 0), 0);
+          const codCount = list.filter(x => x.paymentType === 'COD').length;
+          sameNameAddrGroups.push({
+            type: 'SAME_NAME_ADDR',
+            customerName: list[0].customerName,
+            customerAddress: list[0].customerAddress,
+            pincode: list[0].pincode,
+            orders: list,
+            totalQty,
+            totalAmt,
+            codCount,
+          });
+          for (const rec of list) sameNameAddrIds.set(rec.scanId, list.length);
+        }
+      }
+
+      const sameAddrDiffNameGroups = [];
+      const sameAddrDiffNameIds = new Map();
+      for (const [, list] of addrOnlyMap.entries()) {
+        if (list.length >= 2) {
+          const uniqueNames = new Set(list.map(x => x.normName).filter(Boolean));
+          if (uniqueNames.size >= 2) {
+            const totalQty = list.reduce((s, x) => s + x.qty, 0);
+            const totalAmt = list.reduce((s, x) => s + (x.totalAmount || 0), 0);
+            const codCount = list.filter(x => x.paymentType === 'COD').length;
+            sameAddrDiffNameGroups.push({
+              type: 'SAME_ADDR_DIFF_NAME',
+              customerName: Array.from(new Set(list.map(x => x.customerName))).join(' / '),
+              customerAddress: list[0].customerAddress,
+              pincode: list[0].pincode,
+              orders: list,
+              totalQty,
+              totalAmt,
+              codCount,
+            });
+            for (const rec of list) sameAddrDiffNameIds.set(rec.scanId, uniqueNames.size);
+          }
+        }
+      }
+
+      const sameNamePinGroups = [];
+      const sameNamePinIds = new Map();
+      if (checkNamePin) {
+        for (const [, list] of namePinMap.entries()) {
+          if (list.length >= 2) {
+            // Skip if ALL orders in this group are already grouped as exact Same Name & Address
+            const allAlreadyExact = list.every(x => sameNameAddrIds.has(x.scanId) && sameNameAddrIds.get(x.scanId) === list.length);
+            if (allAlreadyExact) continue;
+            const totalQty = list.reduce((s, x) => s + x.qty, 0);
+            const totalAmt = list.reduce((s, x) => s + (x.totalAmount || 0), 0);
+            const codCount = list.filter(x => x.paymentType === 'COD').length;
+            sameNamePinGroups.push({
+              type: 'SAME_NAME_PIN',
+              customerName: list[0].customerName,
+              customerAddress: list.map(x => x.customerAddress).filter(Boolean)[0] || '',
+              pincode: list[0].pincode,
+              orders: list,
+              totalQty,
+              totalAmt,
+              codCount,
+            });
+            for (const rec of list) sameNamePinIds.set(rec.scanId, list.length);
+          }
+        }
+      }
+
+      const dummyRegex = /\b(test|testing|fake|dummy|asdf|qwerty|abcde|xxxx|zzzz|none|null|nil|no\s*address|sample|demo|12345|00000)\b/i;
+      const flaggedOrders = [];
+      const flaggedByScanId = new Map();
+      let codRiskValue = 0;
+
+      for (const r of records) {
+        const reasons = [];
+        const tags = new Set();
+        let score = 0;
+
+        if (sameNameAddrIds.has(r.scanId)) {
+          const cnt = sameNameAddrIds.get(r.scanId);
+          reasons.push(`Same Name & Address (${cnt} orders)`);
+          tags.add('SAME_NAME_ADDR');
+          score += cnt >= 3 ? 65 : 45;
+          if (r.paymentType === 'COD') score += 15;
+        }
+
+        if (sameAddrDiffNameIds.has(r.scanId)) {
+          const diffNames = sameAddrDiffNameIds.get(r.scanId);
+          reasons.push(`Same Address, ${diffNames} Diff Names`);
+          tags.add('SAME_ADDR_DIFF_NAME');
+          score += 60;
+          if (r.paymentType === 'COD') score += 15;
+        }
+
+        if (sameNamePinIds.has(r.scanId) && !sameNameAddrIds.has(r.scanId)) {
+          const cnt = sameNamePinIds.get(r.scanId);
+          reasons.push(`Same Name + Pincode ${r.pincode} (${cnt} orders)`);
+          tags.add('SAME_NAME_PIN');
+          score += 35;
+        }
+
+        if (r.qty >= qtyLimit) {
+          reasons.push(`Uneven High Qty (${r.qty} pcs)`);
+          tags.add('UNEVEN');
+          score += r.qty >= 5 ? 55 : 35;
+          if (r.paymentType === 'COD') score += 15;
+        }
+
+        if (r.paymentType === 'COD' && (r.totalAmount || 0) >= codLimit) {
+          reasons.push(`High COD Value (${formatINR(r.totalAmount)})`);
+          tags.add('UNEVEN');
+          score += (r.totalAmount || 0) >= codLimit * 1.6 ? 50 : 35;
+        } else if (
+          avgAmount > 0 &&
+          (r.totalAmount || 0) >= Math.max(800, Math.max(avgAmount, medianAmount) * 2.5)
+        ) {
+          reasons.push(`Abnormal Order Value (${formatINR(r.totalAmount)})`);
+          tags.add('UNEVEN');
+          score += 30;
+        }
+
+        // Suspicious / Incomplete name or address
+        const addrNoPin = (r.customerAddress || '').replace(/\b[1-9]\d{5}\b/g, '').trim();
+        const combinedText = `${r.customerName || ''} ${r.customerAddress || ''}`;
+        if (dummyRegex.test(combinedText)) {
+          reasons.push('Suspicious/Dummy Text in Address');
+          tags.add('SUSPICIOUS_ADDR');
+          score += 60;
+        }
+        if (/(.)\1{4,}/.test(combinedText.replace(/\s+/g, ''))) {
+          reasons.push('Repeated Characters (Gibberish)');
+          tags.add('SUSPICIOUS_ADDR');
+          score += 45;
+        }
+        if (r.customerName !== 'Unknown Customer' && r.normName && r.normName.length <= 2) {
+          reasons.push('Unusually Short Name');
+          tags.add('SUSPICIOUS_ADDR');
+          score += 30;
+        }
+        if (r.customerAddress && addrNoPin.length < 16) {
+          reasons.push('Incomplete / Very Short Address');
+          tags.add('SUSPICIOUS_ADDR');
+          score += 35;
+        }
+        if (r.customerAddress && !r.pincode) {
+          reasons.push('Missing 6-Digit Pincode');
+          tags.add('SUSPICIOUS_ADDR');
+          score += 25;
+        }
+
+        if (reasons.length > 0) {
+          const riskLevel = score >= 60 ? 'HIGH' : (score >= 35 ? 'MEDIUM' : 'LOW');
+          const entry = {
+            record: r,
+            reasons,
+            tags: Array.from(tags),
+            score,
+            riskLevel,
+          };
+          flaggedOrders.push(entry);
+          flaggedByScanId.set(r.scanId, entry);
+          if (r.paymentType === 'COD') codRiskValue += (r.totalAmount || 0);
+        }
+      }
+
+      flaggedOrders.sort((a, b) => b.score - a.score || (b.record.totalAmount || 0) - (a.record.totalAmount || 0));
+
+      state.fraudReport = {
+        flaggedOrders,
+        flaggedByScanId,
+        sameNameAddrGroups,
+        sameAddrDiffNameGroups,
+        sameNamePinGroups,
+        avgAmount,
+        medianAmount,
+        codRiskValue,
+      };
+
+      updateFraudBadgesAndBanner();
+    }
+
+    function updateFraudBadgesAndBanner() {
+      const rep = state.fraudReport;
+      const totalFlagged = rep.flaggedOrders.length;
+
+      if (els.statFraudCount) els.statFraudCount.textContent = totalFlagged.toLocaleString();
+
+      if (totalFlagged > 0) {
+        els.headerFraudBadge.textContent = totalFlagged;
+        els.headerFraudBadge.classList.remove('hidden');
+
+        const parts = [];
+        if (rep.sameNameAddrGroups.length) parts.push(`${rep.sameNameAddrGroups.length} Same Name & Address group(s)`);
+        if (rep.sameAddrDiffNameGroups.length) parts.push(`${rep.sameAddrDiffNameGroups.length} Same Address / Diff Name group(s)`);
+        if (rep.sameNamePinGroups.length) parts.push(`${rep.sameNamePinGroups.length} Same Name & Pincode match(es)`);
+        const unevenCnt = rep.flaggedOrders.filter(o => o.tags.includes('UNEVEN')).length;
+        if (unevenCnt) parts.push(`${unevenCnt} Uneven Qty/Value order(s)`);
+        const suspCnt = rep.flaggedOrders.filter(o => o.tags.includes('SUSPICIOUS_ADDR')).length;
+        if (suspCnt) parts.push(`${suspCnt} Suspicious Address order(s)`);
+
+        els.fraudBannerTitle.textContent = `⚠️ ${totalFlagged} Fake / Risky Order(s) Detected!`;
+        els.fraudBannerSubtitle.innerHTML = `${parts.map(escapeHtml).join(' &bull; ')} &mdash; Total COD Risk Value: <strong>${formatINR(rep.codRiskValue)}</strong>`;
+        els.fraudAlertBanner.classList.remove('hidden');
+      } else {
+        els.headerFraudBadge.classList.add('hidden');
+        els.fraudAlertBanner.classList.add('hidden');
+      }
+    }
+
+    function renderFraudModal() {
+      const rep = state.fraudReport;
+      const totalFlagged = rep.flaggedOrders.length;
+      const sameBothCount = rep.flaggedOrders.filter(o => o.tags.includes('SAME_NAME_ADDR')).length;
+      const sameAddrDiffCount = rep.flaggedOrders.filter(o => o.tags.includes('SAME_ADDR_DIFF_NAME')).length;
+      const unevenCount = rep.flaggedOrders.filter(o => o.tags.includes('UNEVEN')).length;
+
+      els.fraudKpiTotal.textContent = totalFlagged;
+      els.fraudKpiSameBoth.textContent = `${rep.sameNameAddrGroups.length} (${sameBothCount})`;
+      els.fraudKpiSameAddr.textContent = `${rep.sameAddrDiffNameGroups.length} (${sameAddrDiffCount})`;
+      els.fraudKpiUneven.textContent = unevenCount;
+      els.fraudKpiCodRisk.textContent = formatINR(rep.codRiskValue);
+
+      if (rep.avgAmount > 0) {
+        els.fraudBatchStatsNote.textContent = `Batch Avg Order: ${formatINR(rep.avgAmount)} • Median: ${formatINR(rep.medianAmount)}`;
+      } else {
+        els.fraudBatchStatsNote.textContent = '';
+      }
+
+      // Active tab styling
+      els.fraudTabBtns.forEach(btn => {
+        const isActive = btn.getAttribute('data-fraud-tab') === state.fraudActiveTab;
+        btn.className = isActive
+          ? 'fraud-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white cursor-pointer'
+          : 'fraud-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+      });
+
+      const q = state.fraudSearchQuery.trim().toLowerCase();
+
+      // Render Duplicate Cluster Cards (for ALL, SAME_NAME_ADDR, SAME_ADDR_DIFF_NAME, SAME_NAME_PIN)
+      let groupsToShow = [];
+      if (state.fraudActiveTab === 'ALL') {
+        groupsToShow = [...rep.sameAddrDiffNameGroups, ...rep.sameNameAddrGroups, ...rep.sameNamePinGroups];
+      } else if (state.fraudActiveTab === 'SAME_NAME_ADDR') {
+        groupsToShow = rep.sameNameAddrGroups;
+      } else if (state.fraudActiveTab === 'SAME_ADDR_DIFF_NAME') {
+        groupsToShow = rep.sameAddrDiffNameGroups;
+      } else if (state.fraudActiveTab === 'SAME_NAME_PIN') {
+        groupsToShow = rep.sameNamePinGroups;
+      }
+
+      if (q) {
+        groupsToShow = groupsToShow.filter(g => {
+          const hay = `${g.customerName} ${g.customerAddress} ${g.pincode} ${g.orders.map(o => `${o.awbCode} ${o.orderNo} ${o.sku}`).join(' ')}`.toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      if (groupsToShow.length > 0) {
+        els.fraudGroupsContainer.innerHTML = `
+          <h4 class="font-extrabold text-slate-900 text-xs uppercase tracking-wider">Duplicate Customer &amp; Address Clusters (${groupsToShow.length})</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${groupsToShow.map(g => {
+              const labelMap = {
+                SAME_NAME_ADDR: { title: 'Same Name & Address', cls: 'border-orange-300 bg-orange-50/70', badge: 'bg-orange-600 text-white' },
+                SAME_ADDR_DIFF_NAME: { title: 'Same Address • Different Names', cls: 'border-fuchsia-300 bg-fuchsia-50/70', badge: 'bg-fuchsia-600 text-white' },
+                SAME_NAME_PIN: { title: 'Same Name & Pincode', cls: 'border-amber-300 bg-amber-50/70', badge: 'bg-amber-600 text-white' },
+              };
+              const meta = labelMap[g.type];
+              return `
+                <div class="rounded-xl border ${meta.cls} p-3.5 space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${meta.badge}">${meta.title}</span>
+                    <span class="text-[11px] font-extrabold text-slate-900 tabular-nums">${g.orders.length} Orders &bull; ${g.totalQty} pcs &bull; ${formatINR(g.totalAmt)}</span>
+                  </div>
+                  <div>
+                    <p class="font-bold text-slate-900 text-xs">${escapeHtml(g.customerName)}</p>
+                    <p class="text-[11px] text-slate-600 line-clamp-2">${escapeHtml(g.customerAddress || 'Address not parsed')}${g.pincode ? ` — <strong>${escapeHtml(g.pincode)}</strong>` : ''}</p>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5 pt-1">
+                    ${g.orders.map(o => `
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white border border-slate-200 font-mono text-[10px] text-slate-800">
+                        ${escapeHtml(o.courier)} &bull; ${escapeHtml(o.awbCode || o.orderNo || 'N/A')} &bull; <strong>${escapeHtml(o.paymentType)}</strong>
+                      </span>
+                    `).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        els.fraudGroupsContainer.innerHTML = '';
+      }
+
+      // Filter Table Rows
+      let visibleRows = rep.flaggedOrders.filter(item => {
+        if (state.fraudActiveTab !== 'ALL' && !item.tags.includes(state.fraudActiveTab)) return false;
+        if (q) {
+          const r = item.record;
+          const hay = `${r.customerName} ${r.customerAddress} ${r.pincode} ${r.awbCode} ${r.orderNo} ${r.sku} ${r.courier} ${item.reasons.join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      els.fraudTableCount.textContent = `${visibleRows.length} order(s)`;
+
+      if (state.allExtractedRecords.length === 0) {
+        els.fraudTableTbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">Upload a Meesho PDF to automatically run the Fake &amp; Uneven Order Detector.</td></tr>`;
+        return;
+      }
+
+      if (visibleRows.length === 0) {
+        els.fraudTableTbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-emerald-700 font-semibold">✅ No suspicious or uneven orders found in this view!</td></tr>`;
+        return;
+      }
+
+      els.fraudTableTbody.innerHTML = visibleRows.map(item => {
+        const r = item.record;
+        const riskBadge = item.riskLevel === 'HIGH'
+          ? '<span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-600 text-white">HIGH</span>'
+          : (item.riskLevel === 'MEDIUM'
+              ? '<span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500 text-white">MED</span>'
+              : '<span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-500 text-white">LOW</span>');
+
+        return `
+          <tr class="${item.riskLevel === 'HIGH' ? 'bg-rose-50/40 hover:bg-rose-50' : 'hover:bg-slate-50'}">
+            <td class="py-2.5 px-3 align-top">${riskBadge}</td>
+            <td class="py-2.5 px-3 align-top max-w-[230px]">
+              <p class="font-bold text-slate-900">${escapeHtml(r.customerName)}</p>
+              <p class="text-[10px] text-slate-500 leading-snug mt-0.5">${escapeHtml(r.customerAddress || 'Address not available')}</p>
+              ${r.pincode ? `<span class="inline-block mt-0.5 px-1.5 py-0.5 rounded bg-slate-100 text-[10px] font-mono font-semibold text-slate-700">PIN: ${escapeHtml(r.pincode)}</span>` : ''}
+            </td>
+            <td class="py-2.5 px-3 align-top font-mono">
+              <p class="font-bold text-slate-900">${escapeHtml(r.awbCode || 'N/A')}</p>
+              ${r.orderNo ? `<p class="text-[10px] text-slate-400">${escapeHtml(r.orderNo)}</p>` : ''}
+            </td>
+            <td class="py-2.5 px-3 align-top">
+              <p class="font-bold text-indigo-700">${escapeHtml(r.courier)}</p>
+              <p class="font-mono text-[10px] text-slate-600 break-all">${escapeHtml(r.sku)}</p>
+            </td>
+            <td class="py-2.5 px-3 align-top text-center font-extrabold ${r.qty >= state.fraudQtyThreshold ? 'text-rose-700' : 'text-slate-800'}">${r.qty}</td>
+            <td class="py-2.5 px-3 align-top text-right tabular-nums">
+              <p class="font-extrabold text-slate-900">${formatINR(r.totalAmount || 0)}</p>
+              <span class="inline-block mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-bold ${r.paymentType === 'COD' ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-800'}">${escapeHtml(r.paymentType)}</span>
+            </td>
+            <td class="py-2.5 px-3 align-top">
+              <div class="flex flex-wrap gap-1">
+                ${item.reasons.map(rs => `<span class="inline-flex px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-200 text-[10px] font-semibold">${escapeHtml(rs)}</span>`).join('')}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportFraudCsv() {
+      const rows = state.fraudReport.flaggedOrders;
+      if (!rows.length) {
+        showToast('error', 'No Flagged Orders', 'There are no suspicious or uneven orders to export.');
+        return;
+      }
+      const headers = ['Risk Level', 'Customer Name', 'Address', 'Pincode', 'AWB Code', 'Order No', 'Courier', 'SKU', 'Qty', 'Amount (INR)', 'Payment Mode', 'Detection Reasons'];
+      const csvEscape = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const lines = [headers.map(csvEscape).join(',')];
+      for (const item of rows) {
+        const r = item.record;
+        lines.push([
+          item.riskLevel,
+          r.customerName,
+          r.customerAddress,
+          r.pincode,
+          r.awbCode,
+          r.orderNo,
+          r.courier,
+          r.sku,
+          r.qty,
+          r.totalAmount || 0,
+          r.paymentType,
+          item.reasons.join(' | '),
+        ].map(csvEscape).join(','));
+      }
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      triggerBlobDownload(blob, `Meesho_Fake_Order_Report_${new Date().toISOString().slice(0, 10)}.csv`, 'text/csv');
+    }
+
+    function openFraudModal() {
+      renderFraudModal();
+      els.fraudModal.classList.remove('hidden');
+    }
+
+    els.btnOpenFraud.addEventListener('click', openFraudModal);
+    els.btnViewFraudReport.addEventListener('click', openFraudModal);
+    els.statFraudCard.addEventListener('click', openFraudModal);
+    els.btnCloseFraud.addEventListener('click', () => els.fraudModal.classList.add('hidden'));
+    els.btnExportFraudCsv.addEventListener('click', exportFraudCsv);
+
+    els.fraudTabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.fraudActiveTab = btn.getAttribute('data-fraud-tab');
+        renderFraudModal();
+      });
+    });
+
+    els.fraudSearchInput.addEventListener('input', () => {
+      state.fraudSearchQuery = els.fraudSearchInput.value || '';
+      renderFraudModal();
+    });
+
+    els.fraudQtyThreshold.addEventListener('change', () => {
+      state.fraudQtyThreshold = Number(els.fraudQtyThreshold.value) || 3;
+      analyzeFakeAndUnevenOrders(state.allExtractedRecords);
+      renderFraudModal();
+    });
+
+    els.fraudCodThreshold.addEventListener('change', () => {
+      state.fraudCodThreshold = Number(els.fraudCodThreshold.value) || 1500;
+      analyzeFakeAndUnevenOrders(state.allExtractedRecords);
+      renderFraudModal();
+    });
+
+    els.fraudChkSameNamePin.addEventListener('change', () => {
+      state.fraudCheckSameNamePin = els.fraudChkSameNamePin.checked;
+      analyzeFakeAndUnevenOrders(state.allExtractedRecords);
+      renderFraudModal();
+    });
 
     // =========================================================================
     // 4. MAIN PROCESSING PIPELINE
@@ -894,7 +1722,6 @@
     async function processAllFiles() {
       if (state.files.length === 0 || state.isProcessing) return;
 
-      // Re-verify subscription expiration right before processing
       if (state.licenseMode === 'licensed' && state.licenseExpiryMs && Date.now() > state.licenseExpiryMs) {
         state.licenseMode = 'locked';
         openLicenseGate(true, `Your subscription expired on ${state.licenseExpiry}. Please renew your License Key.`);
@@ -972,6 +1799,11 @@
                 paymentType: meta.paymentType,
                 qty: meta.qty,
                 totalAmount: meta.totalAmount,
+                customerName: meta.customerName,
+                customerAddress: meta.customerAddress,
+                pincode: meta.pincode,
+                normName: meta.normName,
+                normAddress: meta.normAddress,
               });
             }
 
@@ -981,7 +1813,7 @@
               const elapsedSec = ((performance.now() - startTime) / 1000).toFixed(1);
               updateProgress(
                 pct,
-                'Step 1 & 2: Detecting Couriers, SKUs, Qty & COD/Prepaid...',
+                'Step 1 & 2: Detecting Couriers, SKUs, Customer Address & Fake Risks...',
                 `Analyzed ${processedCount} of ${totalPages} labels (${duplicatesRemoved} duplicates skipped)`,
                 `${elapsedSec}s elapsed`
               );
@@ -992,6 +1824,10 @@
 
         state.duplicatesRemoved = duplicatesRemoved;
         state.allExtractedRecords = extractedRecords;
+
+        // Run Fake Order, Same Name/Address & Uneven Order Detection
+        analyzeFakeAndUnevenOrders(extractedRecords);
+
         renderLiveScannerUI();
         recordDailyAnalytics(extractedRecords);
 
@@ -1041,11 +1877,13 @@
           let codCount = 0;
           let multiQtyCount = 0;
           let courierSalesTotal = 0;
+          let courierRiskCount = 0;
 
           for (const r of records) {
             if (r.paymentType === 'COD') codCount++;
             else prepaidCount++;
             if (r.qty > 1) multiQtyCount++;
+            if (state.fraudReport.flaggedByScanId.has(r.scanId)) courierRiskCount++;
             courierSalesTotal += (r.totalAmount || 0);
 
             const prev = skuCountsMap.get(r.sku) || { count: 0, totalPieces: 0, totalSales: 0, hasMultiQty: false };
@@ -1160,6 +1998,7 @@
             prepaidCount,
             codCount,
             multiQtyCount,
+            riskCount: courierRiskCount,
             totalSales: courierSalesTotal,
             skuBreakdown,
             pdfBytes,
@@ -1175,7 +2014,10 @@
         renderDashboard();
         els.btnReset.classList.remove('hidden');
 
-        if (duplicatesRemoved > 0) {
+        const riskTotal = state.fraudReport.flaggedOrders.length;
+        if (riskTotal > 0) {
+          showToast('success', `Ready! ${uniqueProcessedPages} Labels Sorted • ${riskTotal} Fake/Risky Flagged`, `Click "Inspect Flagged Orders" to review same name/address or uneven orders before printing.`);
+        } else if (duplicatesRemoved > 0) {
           showToast('success', `${duplicatesRemoved} Duplicate Label(s) Automatically Blocked`, `Sorted ${uniqueProcessedPages} unique labels across ${groupedResults.length} courier partners in ${totalTime}s.`);
         } else {
           showToast('success', `Ready! ${uniqueProcessedPages} Labels Sorted in ${totalTime}s`, `Split into ${groupedResults.length} courier PDF(s) and sorted A–Z by SKU.`);
@@ -1289,6 +2131,7 @@
       els.statPrepaidCod.textContent = `${totalPrepaid} / ${totalCod}`;
       els.statDuplicatesRemoved.textContent = state.duplicatesRemoved.toLocaleString();
       els.statOutputMode.textContent = modeNames[state.outputMode] || 'Original A4';
+      updateFraudBadgesAndBanner();
 
       els.courierCardsGrid.innerHTML = '';
 
@@ -1337,6 +2180,10 @@
           ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">⚠️ ${group.multiQtyCount} Multi-Qty</span>`
           : '';
 
+        const riskBadgeHtml = group.riskCount > 0
+          ? `<button type="button" data-open-fraud="1" class="btn-card-fraud inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 cursor-pointer">🚨 ${group.riskCount} Fake Risk</button>`
+          : '';
+
         const printBtnClass = isPrinted
           ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
           : 'bg-slate-900 hover:bg-slate-800 text-white';
@@ -1352,6 +2199,7 @@
                   </span>
                   ${printBadgeHtml}
                   ${multiQtyBadgeHtml}
+                  ${riskBadgeHtml}
                 </div>
                 <p class="text-[11px] text-slate-400 font-mono truncate max-w-[260px]" title="${escapeHtml(group.outputFileName)}">
                   ${escapeHtml(group.outputFileName)}
@@ -1431,6 +2279,10 @@
         });
       });
 
+      document.querySelectorAll('.btn-card-fraud').forEach(btn => {
+        btn.addEventListener('click', openFraudModal);
+      });
+
       els.resultsSection.classList.remove('hidden');
     }
 
@@ -1475,7 +2327,7 @@
         <div class="border-b-2 border-slate-900 pb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-xl font-extrabold text-slate-900">WAREHOUSE SKU PICKING MANIFEST</h2>
-            <p class="text-xs text-slate-600">Generated: ${escapeHtml(dateStr)} &bull; Total Unique Labels: <strong>${totalLabels}</strong> &bull; Duplicates Blocked: <strong>${state.duplicatesRemoved}</strong></p>
+            <p class="text-xs text-slate-600">Generated: ${escapeHtml(dateStr)} &bull; Total Unique Labels: <strong>${totalLabels}</strong> &bull; Duplicates Blocked: <strong>${state.duplicatesRemoved}</strong> &bull; Fake Risk Flagged: <strong>${state.fraudReport.flaggedOrders.length}</strong></p>
           </div>
           <div class="text-right text-xs text-slate-600">
             <p>Format: <strong>${escapeHtml(state.outputMode)}</strong></p>
@@ -1930,10 +2782,11 @@
       els.scannerLiveTbody.innerHTML = visibleRows.map(r => {
         const isChecked = state.scannedHandovers.has(r.scanId);
         const isJustScanned = state.lastScannedKey === r.scanId;
+        const fraudEntry = state.fraudReport.flaggedByScanId.get(r.scanId);
         const style = getCourierStyle(r.courier);
         const rowBg = isJustScanned
           ? 'bg-emerald-100/90 ring-1 ring-inset ring-emerald-400'
-          : (isChecked ? 'bg-emerald-50/60' : 'hover:bg-slate-50');
+          : (fraudEntry ? 'bg-rose-50/70 hover:bg-rose-50' : (isChecked ? 'bg-emerald-50/60' : 'hover:bg-slate-50'));
 
         return `
           <tr id="scan-row-${escapeHtml(r.scanId)}" class="${rowBg} transition-colors">
@@ -1942,6 +2795,7 @@
             </td>
             <td class="py-2 px-3 font-mono text-[11px] font-bold ${isChecked ? 'text-emerald-900' : 'text-slate-900'}">
               ${escapeHtml(r.awbCode || r.orderNo || 'N/A')}
+              ${fraudEntry ? `<span class="ml-1 inline-flex px-1.5 py-0.5 rounded bg-rose-600 text-white text-[9px] font-sans font-extrabold">RISK</span>` : ''}
               ${r.awbCode && r.orderNo ? `<div class="text-[10px] font-normal text-slate-400">${escapeHtml(r.orderNo)}</div>` : ''}
             </td>
             <td class="py-2 px-3">
@@ -2021,6 +2875,8 @@
       }
 
       const scanId = found.scanId;
+      const fraudEntry = state.fraudReport.flaggedByScanId.get(scanId);
+
       if (state.scannedHandovers.has(scanId)) {
         state.lastScannedKey = scanId;
         renderLiveScannerUI();
@@ -2035,10 +2891,13 @@
       state.lastScannedKey = scanId;
       renderLiveScannerUI();
 
-      els.scannerResultBox.className = 'rounded-xl border-2 border-emerald-400 bg-emerald-50 p-3.5 flex flex-col justify-center text-center space-y-1';
+      els.scannerResultBox.className = fraudEntry
+        ? 'rounded-xl border-2 border-rose-500 bg-rose-50 p-3.5 flex flex-col justify-center text-center space-y-1'
+        : 'rounded-xl border-2 border-emerald-400 bg-emerald-50 p-3.5 flex flex-col justify-center text-center space-y-1';
       els.scannerResultBox.innerHTML = `
-        <p class="text-sm font-extrabold text-emerald-800">✅ TICKED &amp; VERIFIED: ${escapeHtml(found.courier.toUpperCase())}</p>
-        <p class="text-xs font-semibold text-emerald-900">SKU: <span class="font-mono">${escapeHtml(found.sku)}</span> &bull; Qty: <strong>${found.qty}</strong> &bull; ${escapeHtml(found.paymentType)}</p>
+        <p class="text-sm font-extrabold ${fraudEntry ? 'text-rose-800' : 'text-emerald-800'}">✅ TICKED: ${escapeHtml(found.courier.toUpperCase())}</p>
+        <p class="text-xs font-semibold ${fraudEntry ? 'text-rose-900' : 'text-emerald-900'}">SKU: <span class="font-mono">${escapeHtml(found.sku)}</span> &bull; Qty: <strong>${found.qty}</strong> &bull; ${escapeHtml(found.paymentType)}</p>
+        ${fraudEntry ? `<p class="text-[11px] font-extrabold text-white bg-rose-600 rounded-md py-0.5 px-2 inline-block mx-auto">🚨 FAKE/RISK: ${escapeHtml(fraudEntry.reasons.join(', '))}</p>` : ''}
         ${found.qty > 1 ? `<p class="text-[11px] font-extrabold text-amber-900 bg-amber-200/90 rounded-md py-0.5 px-2 inline-block mx-auto">⚠️ CHECK PACKET: MULTI-QTY (${found.qty} ITEMS)</p>` : ''}`;
     });
 
@@ -2046,12 +2905,23 @@
       state.files = [];
       state.groupedPartners = [];
       state.allExtractedRecords = [];
+      state.fraudReport = {
+        flaggedOrders: [],
+        flaggedByScanId: new Map(),
+        sameNameAddrGroups: [],
+        sameAddrDiffNameGroups: [],
+        sameNamePinGroups: [],
+        avgAmount: 0,
+        medianAmount: 0,
+        codRiskValue: 0,
+      };
       state.scannedHandovers.clear();
       state.scannerCourierFilter = 'ALL';
       state.scannerStatusFilter = 'ALL';
       state.lastScannedKey = '';
       state.duplicatesRemoved = 0;
       state.printHistory = {};
+      updateFraudBadgesAndBanner();
       renderLiveScannerUI();
       els.selectedFilesBar.classList.add('hidden');
       els.resultsSection.classList.add('hidden');
@@ -2090,7 +2960,6 @@
       return bytes.buffer;
     }
 
-    // IndexedDB Backup Storage (Survives normal cache clears & remembers key permanently)
     function idbSetLicense(val) {
       return new Promise((resolve) => {
         try {
@@ -2140,7 +3009,6 @@
       return keyStr;
     }
 
-    // STABLE DEVICE ID: Does NOT change when Chrome updates or window resizes!
     async function computeDeviceId() {
       let savedAnchor = null;
       try { savedAnchor = window.localStorage.getItem(DEVICE_ANCHOR_KEY); } catch (e) {}
@@ -2149,7 +3017,6 @@
         return savedAnchor;
       }
 
-      // Hardware & OS level stable properties (browser version excluded)
       const stableParts = [
         navigator.platform || '',
         String(navigator.hardwareConcurrency || ''),
@@ -2208,7 +3075,6 @@
         const yyyy = Number(expiryStr.slice(0, 4));
         const mm = Number(expiryStr.slice(4, 6)) - 1;
         const dd = Number(expiryStr.slice(6, 8));
-        // Valid until 11:59:59 PM on the expiry date
         const expiryDate = new Date(yyyy, mm, dd, 23, 59, 59, 999);
         const expiryFormatted = `${expiryStr.slice(6, 8)}/${expiryStr.slice(4, 6)}/${expiryStr.slice(0, 4)}`;
 
@@ -2258,7 +3124,6 @@
         expiredBanner.classList.add('hidden');
       }
 
-      // Allow closing modal only if currently licensed or in demo mode
       if (state.licenseMode === 'licensed' || state.licenseMode === 'demo') {
         closeBtn.classList.remove('hidden');
       } else {
@@ -2279,7 +3144,6 @@
       const statusText = document.getElementById('license-status-text');
       const badgeBtn = document.getElementById('btn-license-badge');
 
-      // 1. Auto-check saved license on startup (No need to enter password again!)
       const savedKey = await loadPersistedLicense();
       if (savedKey) {
         const check = await verifyEcdsaLicenseKey(savedKey, state.deviceId);
@@ -2291,7 +3155,6 @@
           statusText.textContent = `Active till ${check.expiryFormatted}`;
           badgeBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer';
         } else if (check.expired) {
-          // Subscription ended -> Lock automatically!
           state.licenseMode = 'locked';
           statusText.textContent = `Expired (${check.expiryFormatted})`;
           badgeBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition cursor-pointer';
@@ -2301,7 +3164,6 @@
         statusText.textContent = 'Not Activated';
       }
 
-      // 2. Live Expiry Watcher: Automatically locks the exact moment subscription expires
       setInterval(() => {
         if (state.licenseMode === 'licensed' && state.licenseExpiryMs && Date.now() > state.licenseExpiryMs) {
           state.licenseMode = 'locked';
